@@ -4,8 +4,6 @@ var background = (function() {
     if (arg == null || typeof arg === "function") return { main: arg };
     return arg;
   }
-  const browser$1 = globalThis.browser?.runtime?.id ? globalThis.browser : globalThis.chrome;
-  const browser = browser$1;
   var has = Object.prototype.hasOwnProperty;
   function dequal(foo, bar) {
     var ctor, len;
@@ -232,6 +230,7 @@ var background = (function() {
       return this._semaphore.cancel();
     }
   }
+  const browser$1 = globalThis.browser?.runtime?.id ? globalThis.browser : globalThis.chrome;
   const storage = createStorage();
   function createStorage() {
     const drivers = {
@@ -2829,14 +2828,6 @@ var background = (function() {
   ];
   function formatUnits(value, unit) {
     let decimals = 18;
-    {
-      decimals = getNumber(unit, "unit");
-    }
-    return FixedNumber.fromValue(value, decimals, { decimals, width: 512 }).toString();
-  }
-  function parseUnits$1(value, unit) {
-    assertArgument(typeof value === "string", "value must be a string", "value", value);
-    let decimals = 18;
     if (typeof unit === "string") {
       const index = names.indexOf(unit);
       assertArgument(index >= 0, "invalid unit", "unit", unit);
@@ -2844,7 +2835,7 @@ var background = (function() {
     } else if (unit != null) {
       decimals = getNumber(unit, "unit");
     }
-    return FixedNumber.fromString(value, { decimals, width: 512 }).value;
+    return FixedNumber.fromValue(value, decimals, { decimals, width: 512 }).toString();
   }
   function formatEther(wei) {
     return formatUnits(wei, 18);
@@ -18542,7 +18533,7 @@ var background = (function() {
       "name": "Tether USD",
       "symbol": "(USDT)",
       "priceUsd": "1.00",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xB8c77482e45F1F44dE1745F52C74426C631bDD52",
@@ -18550,7 +18541,7 @@ var background = (function() {
       "name": "BNB",
       "symbol": "(BNB)",
       "priceUsd": "1,117.4805",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
@@ -18558,7 +18549,7 @@ var background = (function() {
       "name": "USDC",
       "symbol": "(USDC)",
       "priceUsd": "0.9999",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84",
@@ -18566,7 +18557,7 @@ var background = (function() {
       "name": "stETH",
       "symbol": "(stETH)",
       "priceUsd": "3,951.99",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
@@ -18574,7 +18565,7 @@ var background = (function() {
       "name": "Wrapped liquid staked Ether 2.0",
       "symbol": "(wstETH)",
       "priceUsd": "4,812.22",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
@@ -18582,7 +18573,7 @@ var background = (function() {
       "name": "Wrapped BTC",
       "symbol": "(WBTC)",
       "priceUsd": "111,820.00",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xa2e3356610840701bdf5611a53974510ae27e2e1",
@@ -18590,7 +18581,7 @@ var background = (function() {
       "name": "Wrapped Binance Beacon ETH",
       "symbol": "(wBETH)",
       "priceUsd": "4,269.01",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
@@ -18598,7 +18589,7 @@ var background = (function() {
       "name": "Wrapped Ether",
       "symbol": "(WETH)",
       "priceUsd": "3,947.7172",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x514910771af9ca656af840dff83e8264ecf986ca",
@@ -18606,7 +18597,7 @@ var background = (function() {
       "name": "ChainLink Token",
       "symbol": "(LINK)",
       "priceUsd": "18.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee",
@@ -18614,7 +18605,7 @@ var background = (function() {
       "name": "Wrapped eETH",
       "symbol": "(weETH)",
       "priceUsd": "4,266.95",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4c9edd5852cd905f086c759e8383e09bff1e68b3",
@@ -18622,7 +18613,7 @@ var background = (function() {
       "name": "USDe",
       "symbol": "(USDe)",
       "priceUsd": "0.9995",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xdC035D45d973E3EC169d2276DDab16f1e407384F",
@@ -18630,7 +18621,7 @@ var background = (function() {
       "name": "USDS Stablecoin",
       "symbol": "(USDS)",
       "priceUsd": "0.9999",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2af5d2ad76741191d15dfe7bf6ac92d4bd912ca3",
@@ -18638,7 +18629,7 @@ var background = (function() {
       "name": "Bitfinex LEO Token",
       "symbol": "(LEO)",
       "priceUsd": "8.97",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
@@ -18646,7 +18637,7 @@ var background = (function() {
       "name": "Coinbase Wrapped BTC",
       "symbol": "(cbBTC)",
       "priceUsd": "111,796.00",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x95aD61b0a150d79219dCF64E1E6Cc01f0B64C4cE",
@@ -18654,7 +18645,7 @@ var background = (function() {
       "name": "SHIBA INU",
       "symbol": "(SHIB)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa0b73e1ff0b80914ab6fe0444e65848c4c34450b",
@@ -18662,7 +18653,7 @@ var background = (function() {
       "name": "Cronos Coin",
       "symbol": "(CRO)",
       "priceUsd": "0.1534",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x582d872a1b094fc48f5de31d3b73f2d9be47def1",
@@ -18670,7 +18661,7 @@ var background = (function() {
       "name": "Wrapped TON Coin",
       "symbol": "(TONCOIN)",
       "priceUsd": "2.15",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x3c3a81e81dc49a522a592e7622a7e711c06bf354",
@@ -18678,7 +18669,7 @@ var background = (function() {
       "name": "Mantle",
       "symbol": "(MNT)",
       "priceUsd": "1.66",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9D39A5DE30e57443BfF2A8307A4256c8797A3497",
@@ -18686,7 +18677,7 @@ var background = (function() {
       "name": "Staked USDe",
       "symbol": "(sUSDe)",
       "priceUsd": "1.20",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6b175474e89094c44da98b954eedeac495271d0f",
@@ -18694,7 +18685,7 @@ var background = (function() {
       "name": "Dai Stablecoin",
       "symbol": "(DAI)",
       "priceUsd": "0.9996",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x21c2c96dbfa137e23946143c71ac8330f9b44001",
@@ -18702,7 +18693,7 @@ var background = (function() {
       "name": "Polkadot (IBC)",
       "symbol": "(DOT)",
       "priceUsd": "3.05",
-      "decimal": null
+      "decimal": 10
     },
     {
       "id": "0x8d010bf9c26881788b4e6bf5fd1bdc358c8f90b8",
@@ -18710,7 +18701,7 @@ var background = (function() {
       "name": "Polkadot Token (Relay Chain)",
       "symbol": "(DOT)",
       "priceUsd": "3.05",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
@@ -18718,7 +18709,7 @@ var background = (function() {
       "name": "Uniswap",
       "symbol": "(UNI)",
       "priceUsd": "6.20",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xda5e1988097297dcdc1f90d4dfe7909e847cbef6",
@@ -18726,7 +18717,7 @@ var background = (function() {
       "name": "World Liberty Financial",
       "symbol": "(WLFI)",
       "priceUsd": "0.1344",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x75231f58b43240c9718dd58b4967c5114342a86c",
@@ -18734,7 +18725,7 @@ var background = (function() {
       "name": "OKB",
       "symbol": "(OKB)",
       "priceUsd": "166.67",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
@@ -18742,7 +18733,7 @@ var background = (function() {
       "name": "Aave Token",
       "symbol": "(AAVE)",
       "priceUsd": "227.45",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4da27a545c0c5b758a6ba100e3a049001de870f5",
@@ -18750,7 +18741,7 @@ var background = (function() {
       "name": "Staked Aave",
       "symbol": "(stkAAVE)",
       "priceUsd": "227.45",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD",
@@ -18758,7 +18749,7 @@ var background = (function() {
       "name": "Savings USDS",
       "symbol": "(sUSDS)",
       "priceUsd": "1.072",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xBc65ad17c5C0a2A4D159fa5a503f4992c7B545FE",
@@ -18766,7 +18757,7 @@ var background = (function() {
       "name": "Spark USDC Vault",
       "symbol": "(sUSDC)",
       "priceUsd": "1.072",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x57e114B691Db790C35207b2e685D4A43181e6061",
@@ -18774,7 +18765,7 @@ var background = (function() {
       "name": "Ethena",
       "symbol": "(ENA)",
       "priceUsd": "0.4656",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x54D2252757e1672EEaD234D27B1270728fF90581",
@@ -18782,7 +18773,7 @@ var background = (function() {
       "name": "BitgetToken",
       "symbol": "(BGB)",
       "priceUsd": "4.67",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6982508145454ce325ddbe47a25d4ec3d2311933",
@@ -18790,7 +18781,7 @@ var background = (function() {
       "name": "Pepe",
       "symbol": "(PEPE)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x85f17cf997934a597031b2e18a9ab6ebd4b9f6a4",
@@ -18798,7 +18789,7 @@ var background = (function() {
       "name": "NEAR",
       "symbol": "(NEAR)",
       "priceUsd": "2.24",
-      "decimal": null
+      "decimal": 24
     },
     {
       "id": "0x7712c34205737192402172409a8f7ccef8aa2aec",
@@ -18806,7 +18797,7 @@ var background = (function() {
       "name": "BlackRock USD Institutional Digital Liquidity Fund",
       "symbol": "(BUIDL)",
       "priceUsd": "1.00",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x6a9DA2D710BB9B700acde7Cb81F10F1fF8C89041",
@@ -18814,7 +18805,7 @@ var background = (function() {
       "name": "BlackRock USD Institutional Digital Liquidity Fund - I Class",
       "symbol": "(BUIDL-I)",
       "priceUsd": "1.00",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xbe90556468e5ee2a15da99a5c0e045ed0b142143",
@@ -18822,7 +18813,7 @@ var background = (function() {
       "name": "Jito Staked SOL (IBC)",
       "symbol": "(jitoSOL)",
       "priceUsd": "241.51",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xd1d82d3ab815e0b47e38ec2d666c5b8aa05ae501",
@@ -18830,7 +18821,7 @@ var background = (function() {
       "name": "Wrapped Solana (IBC)",
       "symbol": "(SOL)",
       "priceUsd": "194.70",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
@@ -18838,7 +18829,7 @@ var background = (function() {
       "name": "Ondo",
       "symbol": "(ONDO)",
       "priceUsd": "0.7255",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x68749665ff8d2d112fa859aa293f07a622782f38",
@@ -18846,7 +18837,7 @@ var background = (function() {
       "name": "Tether Gold",
       "symbol": "(XAUt)",
       "priceUsd": "4,123.21",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xFa2B947eEc368f42195f24F36d2aF29f7c24CeC2",
@@ -18854,7 +18845,7 @@ var background = (function() {
       "name": "Falcon USD",
       "symbol": "(USDf)",
       "priceUsd": "0.999",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x455e53CBB86018Ac2B8092FdCd39d8444aFFC3F6",
@@ -18862,7 +18853,7 @@ var background = (function() {
       "name": "Polygon Ecosystem Token",
       "symbol": "(POL)",
       "priceUsd": "0.1943",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x163f8c2467924be0ae7b5347228cabf260318753",
@@ -18870,7 +18861,7 @@ var background = (function() {
       "name": "Worldcoin",
       "symbol": "(WLD)",
       "priceUsd": "0.8805",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe66747a101bff2dba3697199dcce5b743b454759",
@@ -18878,7 +18869,7 @@ var background = (function() {
       "name": "GateChainToken",
       "symbol": "(GT)",
       "priceUsd": "15.61",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xC139190F447e929f090Edeb554D95AbB8b18aC1C",
@@ -18886,7 +18877,7 @@ var background = (function() {
       "name": "USDtb",
       "symbol": "(USDtb)",
       "priceUsd": "0.9998",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf34960d9d60be18cc1d5afc1a6f012a723a28811",
@@ -18894,7 +18885,7 @@ var background = (function() {
       "name": "KuCoin Token",
       "symbol": "(KCS)",
       "priceUsd": "13.7204",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xae78736cd615f374d3085123a210448e74fc6393",
@@ -18902,7 +18893,7 @@ var background = (function() {
       "name": "Rocket Pool ETH",
       "symbol": "(rETH)",
       "priceUsd": "4,523.35",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xB50721BCf8d664c30412Cfbc6cf7a15145234ad1",
@@ -18910,7 +18901,7 @@ var background = (function() {
       "name": "Arbitrum",
       "symbol": "(ARB)",
       "priceUsd": "0.3193",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf5e11df1ebcf78b6b6d26e04ff19cd786a1e81dc",
@@ -18918,7 +18909,7 @@ var background = (function() {
       "name": "BounceBit BTC",
       "symbol": "(BBTC)",
       "priceUsd": "110,311.7095",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa1290d69c65a6fe4df752f95823fae25cb99e5a7",
@@ -18926,7 +18917,7 @@ var background = (function() {
       "name": "rsETH",
       "symbol": "(rsETH)",
       "priceUsd": "4,166.1201",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8D983cb9388EaC77af0474fA441C4815500Cb7BB",
@@ -18934,7 +18925,7 @@ var background = (function() {
       "name": "Cosmos",
       "symbol": "(ATOM)",
       "priceUsd": "3.1569",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x519ddeff5d142fc177d95f24952ef3d2ede530bc",
@@ -18942,7 +18933,7 @@ var background = (function() {
       "name": "Cosmos Hub (IBC)",
       "symbol": "(ATOM)",
       "priceUsd": "3.1569",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xf1c9acdc66974dfb6decb12aa385b9cd01190e38",
@@ -18950,7 +18941,7 @@ var background = (function() {
       "name": "Staked ETH",
       "symbol": "(osETH)",
       "priceUsd": "4,175.67",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd850942ef8811f2a866692a623011bde52a462c1",
@@ -18958,7 +18949,7 @@ var background = (function() {
       "name": "VeChain",
       "symbol": "(VEN)",
       "priceUsd": "0.0172",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
@@ -18966,7 +18957,7 @@ var background = (function() {
       "name": "Paxos Gold",
       "symbol": "(PAXG)",
       "priceUsd": "4,110.79",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x56072C95FAA701256059aa122697B133aDEd9279",
@@ -18974,7 +18965,7 @@ var background = (function() {
       "name": "SKY Governance Token",
       "symbol": "(SKY)",
       "priceUsd": "0.058",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8236a87084f8b84306f72007f36f2618a5634494",
@@ -18982,7 +18973,7 @@ var background = (function() {
       "name": "Lombard Staked BTC",
       "symbol": "(LBTC)",
       "priceUsd": "111,593.00",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x80ac24aa929eaf5013f6436cda2a7ba190f5cc0b",
@@ -18990,7 +18981,7 @@ var background = (function() {
       "name": "Syrup USDC",
       "symbol": "(syrupUSDC)",
       "priceUsd": "1.13",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xbf5495Efe5DB9ce00f80364C8B423567e58d2110",
@@ -18998,7 +18989,7 @@ var background = (function() {
       "name": "ezETH",
       "symbol": "(Renzo Restaked ETH)",
       "priceUsd": "4,197.22",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6de037ef9ad2725eb40118bb1702ebb27e4aeb24",
@@ -19006,7 +18997,7 @@ var background = (function() {
       "name": "Render Token",
       "symbol": "(RNDR)",
       "priceUsd": "2.42",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xbdf43ecadc5cef51b7d1772f722e40596bc1788b",
@@ -19014,7 +19005,7 @@ var background = (function() {
       "name": "SEI",
       "symbol": "(SEI)",
       "priceUsd": "0.1963",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x013addc6512432304c055cec20bbb0f6aa5ed7d5",
@@ -19022,7 +19013,7 @@ var background = (function() {
       "name": "Sei (IBC)",
       "symbol": "(SEI)",
       "priceUsd": "0.1963",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x418708dd507a2f0cac24d31c60b350315f4c8009",
@@ -19030,7 +19021,7 @@ var background = (function() {
       "name": "Wrapped TRUMP",
       "symbol": "(WTRUMP)",
       "priceUsd": "5.93",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4a220e6096b25eadb88358cb44068a3248254675",
@@ -19038,7 +19029,7 @@ var background = (function() {
       "name": "Quant",
       "symbol": "(QNT)",
       "priceUsd": "80.77",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4aef9bd3fbb09d8f374436d9ec25711a1be9bacb",
@@ -19046,7 +19037,7 @@ var background = (function() {
       "name": "Bonk (IBC)",
       "symbol": "(BONK)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 5
     },
     {
       "id": "0xb62132e35a6c13ee1ee0f84dc5d40bad8d815206",
@@ -19054,7 +19045,7 @@ var background = (function() {
       "name": "Nexo",
       "symbol": "(NEXO)",
       "priceUsd": "1.14",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6e1A19F235bE7ED8E3369eF73b196C07257494DE",
@@ -19062,7 +19053,7 @@ var background = (function() {
       "name": "Wrapped Filecoin",
       "symbol": "(WFIL)",
       "priceUsd": "1.5585",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x58d97b57bb95320f9a05dc918aef65434969c2b2",
@@ -19070,7 +19061,7 @@ var background = (function() {
       "name": "Morpho Token",
       "symbol": "(MORPHO)",
       "priceUsd": "1.98",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf57e7e7c23978c3caec3c3548e3d615c346e79ff",
@@ -19078,7 +19069,7 @@ var background = (function() {
       "name": "Immutable X",
       "symbol": "(IMX)",
       "priceUsd": "0.53",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc5f0f7b66764F6ec8C8Dff7BA683102295E16409",
@@ -19086,7 +19077,7 @@ var background = (function() {
       "name": "First Digital USD",
       "symbol": "(FDUSD)",
       "priceUsd": "0.9988",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd5f7838f5c461feff7fe49ea5ebaf7728bb0adfa",
@@ -19094,7 +19085,7 @@ var background = (function() {
       "name": "mETH",
       "symbol": "(mETH)",
       "priceUsd": "4,255.01",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5cd8cd3c5e8780ccbc74277f22b099fefd04f5ef",
@@ -19102,7 +19093,7 @@ var background = (function() {
       "name": "Jupiter Staked SOL (IBC)",
       "symbol": "(jupSOL)",
       "priceUsd": "223.14",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xe343167631d89B6Ffc58B88d6b7fB0228795491D",
@@ -19110,7 +19101,7 @@ var background = (function() {
       "name": "Global Dollar",
       "symbol": "(USDG)",
       "priceUsd": "1.00",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xE0f63A424a4439cBE457D80E4f4b51aD25b2c56C",
@@ -19118,7 +19109,7 @@ var background = (function() {
       "name": "SPX6900",
       "symbol": "(SPX)",
       "priceUsd": "1.015",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x152649eA73beAb28c5b49B26eb48f7EAD6d4c898",
@@ -19126,7 +19117,7 @@ var background = (function() {
       "name": "PancakeSwap Token",
       "symbol": "(Cake)",
       "priceUsd": "2.70",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8292Bb45bf1Ee4d140127049757C2E0fF06317eD",
@@ -19134,7 +19125,7 @@ var background = (function() {
       "name": "RLUSD",
       "symbol": "(RLUSD)",
       "priceUsd": "0.9998",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xE7ae30C03395D66F30A26C49c91edAe151747911",
@@ -19142,7 +19133,7 @@ var background = (function() {
       "name": "clBTC",
       "symbol": "(clBTC)",
       "priceUsd": "111,240.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe28b3B32B6c345A34Ff64674606124Dd5Aceca30",
@@ -19150,7 +19141,7 @@ var background = (function() {
       "name": "Injective Token",
       "symbol": "(INJ)",
       "priceUsd": "8.4091",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5a98fcbea516cf06857215779fd812ca3bef1b32",
@@ -19158,7 +19149,7 @@ var background = (function() {
       "name": "Lido DAO Token",
       "symbol": "(LDO)",
       "priceUsd": "0.9135",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x756bfb452cfe36a5bc82e4f5f4261a89a18c242b",
@@ -19166,7 +19157,7 @@ var background = (function() {
       "name": "(Wormhole)",
       "symbol": "()",
       "priceUsd": "259.4625",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xda7fa7248f62e051cca4af2522439a61d3976462",
@@ -19174,7 +19165,7 @@ var background = (function() {
       "name": "Marinade Staked SOL (IBC)",
       "symbol": "(mSOL)",
       "priceUsd": "259.4625",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x1b19c19393e2d034d8ff31ff34c81252fcbbee92",
@@ -19182,7 +19173,7 @@ var background = (function() {
       "name": "Ondo Short-Term U.S. Government Bond Fund",
       "symbol": "(OUSG)",
       "priceUsd": "113.06",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x136471a34f6ef19fe571effc1ca711fdb8e49f2b",
@@ -19190,7 +19181,7 @@ var background = (function() {
       "name": "US Yield Coin",
       "symbol": "(USYC)",
       "priceUsd": "1.10",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x44ff8620b8cA30902395A7bD3F2407e1A091BF73",
@@ -19198,7 +19189,7 @@ var background = (function() {
       "name": "Virtual Protocol",
       "symbol": "(VIRTUAL)",
       "priceUsd": "1.1874",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x43415eB6ff9DB7E26A15b704e7A3eDCe97d31C4e",
@@ -19206,7 +19197,7 @@ var background = (function() {
       "name": "Superstate Short Duration US Government Securities Fund",
       "symbol": "(USTB)",
       "priceUsd": "10.87",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xD533a949740bb3306d119CC777fa900bA034cd52",
@@ -19214,7 +19205,7 @@ var background = (function() {
       "name": "Curve DAO Token",
       "symbol": "(CRV)",
       "priceUsd": "0.5311",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcf0c122c6b73ff809c693db761e7baebe62b6a2e",
@@ -19222,7 +19213,7 @@ var background = (function() {
       "name": "FLOKI",
       "symbol": "(FLOKI)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xcf5104d094e3864cfcbda43b82e1cefd26a016eb",
@@ -19230,7 +19221,7 @@ var background = (function() {
       "name": "Humanity",
       "symbol": "(H)",
       "priceUsd": "0.3715",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xA25031d21FB78aE17c86472823F6dd94507Fc6D6",
@@ -19238,7 +19229,7 @@ var background = (function() {
       "name": "LUCIDAI",
       "symbol": "(LUCIDAI)",
       "priceUsd": "0.3715",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x96F6eF951840721AdBF46Ac996b59E0235CB985C",
@@ -19246,7 +19237,7 @@ var background = (function() {
       "name": "Ondo U.S. Dollar Yield",
       "symbol": "(USDY)",
       "priceUsd": "1.096",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf3527ef8de265eaa3716fb312c12847bfba66cef",
@@ -19254,7 +19245,7 @@ var background = (function() {
       "name": "USDX",
       "symbol": "(USDX)",
       "priceUsd": "0.9987",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc944e90c64b2c07662a292be6244bdf05cda44a7",
@@ -19262,7 +19253,7 @@ var background = (function() {
       "name": "Graph Token",
       "symbol": "(GRT)",
       "priceUsd": "0.064",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xaea46A60368A7bD060eec7DF8CBa43b7EF41Ad85",
@@ -19270,7 +19261,7 @@ var background = (function() {
       "name": "Fetch",
       "symbol": "(FET)",
       "priceUsd": "0.2586",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x18084fba666a33d37592fa2633fd49a74dd93a88",
@@ -19278,7 +19269,7 @@ var background = (function() {
       "name": "tBTC v2",
       "symbol": "(tBTC)",
       "priceUsd": "111,852.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xA35b1B31Ce002FBF2058D22F30f95D405200A15b",
@@ -19286,7 +19277,7 @@ var background = (function() {
       "name": "ETHx",
       "symbol": "(ETHx)",
       "priceUsd": "4,241.19",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xFe0c30065B384F05761f15d0CC899D4F9F9Cc0eB",
@@ -19294,7 +19285,7 @@ var background = (function() {
       "name": "ether.fi governance token",
       "symbol": "(ETHFI)",
       "priceUsd": "1.015",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x73A15FeD60Bf67631dC6cd7Bc5B6e8da8190aCF5",
@@ -19302,7 +19293,7 @@ var background = (function() {
       "name": "Usual USD",
       "symbol": "(USD0)",
       "priceUsd": "0.9983",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xde4EE8057785A7e8e800Db58F9784845A5C2Cbd6",
@@ -19310,7 +19301,7 @@ var background = (function() {
       "name": "Dexe",
       "symbol": "(DEXE)",
       "priceUsd": "6.5561",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3883f5e181fccaf8410fa61e12b59bad963fb645",
@@ -19318,7 +19309,7 @@ var background = (function() {
       "name": "Theta Token",
       "symbol": "(THETA)",
       "priceUsd": "0.5476",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xBe9895146f7AF43049ca1c1AE358B0541Ea49704",
@@ -19326,7 +19317,7 @@ var background = (function() {
       "name": "Coinbase Wrapped Staked ETH",
       "symbol": "(cbETH)",
       "priceUsd": "4,350.37",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x808507121b80c02388fad14726482e061b8da827",
@@ -19334,7 +19325,7 @@ var background = (function() {
       "name": "Pendle",
       "symbol": "(PENDLE)",
       "priceUsd": "3.18",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcf7e6742266ad5a76ee042e26d3f766c34195e5f",
@@ -19342,7 +19333,7 @@ var background = (function() {
       "name": "dogwifhat (IBC)",
       "symbol": "(WIF)",
       "priceUsd": "0.5361",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x3845badAde8e6dFF049820680d1F14bD3903a5d0",
@@ -19350,7 +19341,7 @@ var background = (function() {
       "name": "SAND",
       "symbol": "(SAND)",
       "priceUsd": "0.2139",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xca14007eff0db1f8135f4c25b34de49ab0d42766",
@@ -19358,7 +19349,7 @@ var background = (function() {
       "name": "Starknet Token",
       "symbol": "(STRK)",
       "priceUsd": "0.1201",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc18360217d8f7ab5e7c516566761ea12ce7f9d72",
@@ -19366,7 +19357,7 @@ var background = (function() {
       "name": "Ethereum Name Service",
       "symbol": "(ENS)",
       "priceUsd": "15.47",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0000000000085d4780B73119b644AE5ecd22b376",
@@ -19374,7 +19365,7 @@ var background = (function() {
       "name": "TrueUSD",
       "symbol": "(TUSD)",
       "priceUsd": "0.9972",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc669928185dbce49d2230cc9b0979be6dc797957",
@@ -19382,7 +19373,7 @@ var background = (function() {
       "name": "BitTorrent",
       "symbol": "(BTT)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x35fa164735182de50811e8e2e824cfb9b6118ac2",
@@ -19390,7 +19381,7 @@ var background = (function() {
       "name": "ether.fi ETH",
       "symbol": "(eETH)",
       "priceUsd": "3,927.66",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xba9d4199fab4f26efe3551d490e3821486f135ba",
@@ -19398,7 +19389,7 @@ var background = (function() {
       "name": "SwissBorg",
       "symbol": "(CHSB)",
       "priceUsd": "0.4889",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x64d0f55Cd8C7133a9D7102b13987235F486F2224",
@@ -19406,7 +19397,7 @@ var background = (function() {
       "name": "SwissBorg Token",
       "symbol": "(BORG)",
       "priceUsd": "0.4889",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4f8e5de400de08b164e7421b3ee387f461becd1a",
@@ -19414,7 +19405,7 @@ var background = (function() {
       "name": "Usdd Stablecoin",
       "symbol": "(USDD)",
       "priceUsd": "0.9999",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0f5d2fb29fb7d3cfee444a200298f468908cc942",
@@ -19422,7 +19413,7 @@ var background = (function() {
       "name": "Decentraland",
       "symbol": "(MANA)",
       "priceUsd": "0.2415",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfd09cf7cfffa9932e33668311c4777cb9db3c9be",
@@ -19430,7 +19421,7 @@ var background = (function() {
       "name": "Wrapped Decentraland MANA",
       "symbol": "(wMANA)",
       "priceUsd": "0.2415",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5c147e74d63b1d31aa3fd78eb229b65161983b2b",
@@ -19438,7 +19429,7 @@ var background = (function() {
       "name": "Wrapped Flow",
       "symbol": "(WFLOW)",
       "priceUsd": "0.2741",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe6829d9a7ee3040e1276fa75293bde931859e8fa",
@@ -19446,7 +19437,7 @@ var background = (function() {
       "name": "cmETH",
       "symbol": "(cmETH)",
       "priceUsd": "4,253.99",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc011a73ee8576fb46f5e1c5751ca3b9fe0af2a6f",
@@ -19454,7 +19445,7 @@ var background = (function() {
       "name": "Synthetix Network Token",
       "symbol": "(SNX)",
       "priceUsd": "1.24",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd0dA9cBeA9C3852C5d63A95F9ABCC4f6eA0F9032",
@@ -19462,7 +19453,7 @@ var background = (function() {
       "name": "Synthetix Network Token",
       "symbol": "(SNX)",
       "priceUsd": "1.24",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x643C4E15d7d62Ad0aBeC4a9BD4b001aA3Ef52d66",
@@ -19470,7 +19461,7 @@ var background = (function() {
       "name": "Syrup Token",
       "symbol": "(SYRUP)",
       "priceUsd": "0.3782",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xec53bf9167f50cdeb3ae105f56099aaab9061f83",
@@ -19478,7 +19469,7 @@ var background = (function() {
       "name": "Eigen",
       "symbol": "(EIGEN)",
       "priceUsd": "1.075",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xbe0Ed4138121EcFC5c0E56B40517da27E6c5226B",
@@ -19486,7 +19477,7 @@ var background = (function() {
       "name": "Aethir Token",
       "symbol": "(ATH)",
       "priceUsd": "0.0291",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x198d14f2ad9ce69e76ea330b374de4957c3f850a",
@@ -19494,7 +19485,7 @@ var background = (function() {
       "name": "APENFT",
       "symbol": "(NFT)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x40D16FC0246aD3160Ccc09B8D0D3A2cD28aE6C2f",
@@ -19502,7 +19493,7 @@ var background = (function() {
       "name": "GHO Token",
       "symbol": "(GHO)",
       "priceUsd": "0.9997",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1a88df1cfe15af22b3c4c783d4e6f7f9e0c1885d",
@@ -19510,7 +19501,7 @@ var background = (function() {
       "name": "stk GHO",
       "symbol": "(stkGHO)",
       "priceUsd": "0.9997",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xaa7a9ca87d3694b5755f213b5d04094b8d0f0a6f",
@@ -19518,7 +19509,7 @@ var background = (function() {
       "name": "Trace",
       "symbol": "(TRAC)",
       "priceUsd": "0.8095",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x699ccf919c1dfdfa4c374292f42cadc9899bf753",
@@ -19526,7 +19517,7 @@ var background = (function() {
       "name": "Vision",
       "symbol": "(VSN)",
       "priceUsd": "0.1184",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0f3a12b78fee11ee088e454a0547bdbc5a253a6d",
@@ -19534,7 +19525,7 @@ var background = (function() {
       "name": "MERL",
       "symbol": "(MERL)",
       "priceUsd": "0.3905",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa0c56a8c0692bD10B3fA8f8bA79Cf5332B7107F9",
@@ -19542,7 +19533,7 @@ var background = (function() {
       "name": "MERL",
       "symbol": "(MERL)",
       "priceUsd": "0.3905",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfa1c09fc8b491b6a4d3ff53a10cad29381b3f949",
@@ -19550,7 +19541,7 @@ var background = (function() {
       "name": "Falcon Finance",
       "symbol": "(FF)",
       "priceUsd": "0.1622",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa0769f7A8fC65e47dE93797b4e21C073c117Fc80",
@@ -19558,7 +19549,7 @@ var background = (function() {
       "name": "Spiko EU T-Bills Money Market Fund",
       "symbol": "(EUTBL)",
       "priceUsd": "1.21",
-      "decimal": null
+      "decimal": 5
     },
     {
       "id": "0x4B948d64dE1F71fCd12fB586f4c776421a35b3eE",
@@ -19566,7 +19557,7 @@ var background = (function() {
       "name": "0G",
       "symbol": "(0G)",
       "priceUsd": "1.75",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x83F20F44975D03b1b09e64809B757c47f942BEeA",
@@ -19574,7 +19565,7 @@ var background = (function() {
       "name": "Savings Dai",
       "symbol": "(sDAI)",
       "priceUsd": "1.17",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x64aa3364f17a4d01c6f1751fd97c2bd3d7e7f1d5",
@@ -19582,7 +19573,7 @@ var background = (function() {
       "name": "Olympus",
       "symbol": "(OHM)",
       "priceUsd": "22.60",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xc00e94cb662c3520282e6f5717214004a7f26888",
@@ -19590,7 +19581,7 @@ var background = (function() {
       "name": "Compound",
       "symbol": "(COMP)",
       "priceUsd": "37.76",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8bE3460A480c80728a8C4D7a5D5303c85ba7B3b9",
@@ -19598,7 +19589,7 @@ var background = (function() {
       "name": "Staked ENA",
       "symbol": "(sENA)",
       "priceUsd": "0.4806",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x467Bccd9d29f223BcE8043b84E8C8B282827790F",
@@ -19606,7 +19597,7 @@ var background = (function() {
       "name": "Telcoin",
       "symbol": "(TEL)",
       "priceUsd": "0.0038",
-      "decimal": null
+      "decimal": 2
     },
     {
       "id": "0xe72b141df173b999ae7c1adcbf60cc9833ce56a8",
@@ -19614,7 +19605,7 @@ var background = (function() {
       "name": "ETHPlus",
       "symbol": "(ETH+)",
       "priceUsd": "4,174.50",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6f40d4a6237c257fff2db00fa0510deeecd303eb",
@@ -19622,7 +19613,7 @@ var background = (function() {
       "name": "Fluid",
       "symbol": "(FLUID)",
       "priceUsd": "4.53",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xD11c452fc99cF405034ee446803b6F6c1F6d5ED8",
@@ -19630,7 +19621,7 @@ var background = (function() {
       "name": "Treehouse ETH",
       "symbol": "(tETH)",
       "priceUsd": "4,824.73",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb0ffa8000886e57f86dd5264b9582b2ad87b2b91",
@@ -19638,7 +19629,7 @@ var background = (function() {
       "name": "Wormhole Token",
       "symbol": "(W)",
       "priceUsd": "0.0724",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6810e776880c02933d47db1b9fc05908e5386b96",
@@ -19646,7 +19637,7 @@ var background = (function() {
       "name": "Gnosis",
       "symbol": "(GNO)",
       "priceUsd": "129.98",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x320623b8e4ff03373931769a31fc52a4e78b5d70",
@@ -19654,7 +19645,7 @@ var background = (function() {
       "name": "Reserve Rights",
       "symbol": "(RSR)",
       "priceUsd": "0.0055",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3506424f91fd33084466f402d5d97f05f8e3b4af",
@@ -19662,7 +19653,7 @@ var background = (function() {
       "name": "chiliZ",
       "symbol": "(CHZ)",
       "priceUsd": "0.0324",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd9d920aa40f578ab794426f5c90f6c731d159def",
@@ -19670,7 +19661,7 @@ var background = (function() {
       "name": "xSolvBTC",
       "symbol": "(xSolvBTC)",
       "priceUsd": "110,634.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa2cd3d43c775978a96bdbf12d733d5a1ed94fb18",
@@ -19678,7 +19669,7 @@ var background = (function() {
       "name": "Onyxcoin",
       "symbol": "(XCN)",
       "priceUsd": "0.0089",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xac3e018457b222d93114458476f3e3416abbe38f",
@@ -19686,7 +19677,7 @@ var background = (function() {
       "name": "Staked Frax Ether",
       "symbol": "(sfrxETH)",
       "priceUsd": "4,462.84",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x853d955acef822db058eb8505911ed77f175b99e",
@@ -19694,7 +19685,7 @@ var background = (function() {
       "name": "Frax",
       "symbol": "(FRAX)",
       "priceUsd": "0.9965",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcccc62962d17b8914c62d74ffb843d73b2a3cccc",
@@ -19702,7 +19693,7 @@ var background = (function() {
       "name": "cap USD",
       "symbol": "(cUSD)",
       "priceUsd": "1.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1aBaEA1f7C830bD89Acc67eC4af516284b1bC33c",
@@ -19710,7 +19701,7 @@ var background = (function() {
       "name": "EURC",
       "symbol": "(EURC)",
       "priceUsd": "1.16",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x66a1E37c9b0eAddca17d3662D6c05F4DECf3e110",
@@ -19718,7 +19709,7 @@ var background = (function() {
       "name": "Resolv USD",
       "symbol": "(USR)",
       "priceUsd": "0.9997",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E",
@@ -19726,7 +19717,7 @@ var background = (function() {
       "name": "Curve.Fi USD Stablecoin",
       "symbol": "(crvUSD)",
       "priceUsd": "0.9998",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xbb0e17ef65f82ab018d8edd776e8dd940327b28b",
@@ -19734,7 +19725,7 @@ var background = (function() {
       "name": "Axie Infinity Shard",
       "symbol": "(AXS)",
       "priceUsd": "1.60",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7788a3538c5fc7f9c7c8a74eac4c898fc8d87d92",
@@ -19742,7 +19733,7 @@ var background = (function() {
       "name": "Staked USDX",
       "symbol": "(sUSDX)",
       "priceUsd": "1.11",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x62D0A8458eD7719FDAF978fe5929C6D342B0bFcE",
@@ -19750,7 +19741,7 @@ var background = (function() {
       "name": "Beam",
       "symbol": "(BEAM)",
       "priceUsd": "0.0051",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xccf4429db6322d5c611ee964527d42e5d685dd6a",
@@ -19758,7 +19749,7 @@ var background = (function() {
       "name": "Compound Wrapped BTC",
       "symbol": "(cWBTC)",
       "priceUsd": "2,244.77",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x0d8775f648430679a709e98d2b0cb6250d2887ef",
@@ -19766,7 +19757,7 @@ var background = (function() {
       "name": "BAT",
       "symbol": "(BAT)",
       "priceUsd": "0.1672",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x111111111117dc0aa78b770fa6a738034120c302",
@@ -19774,7 +19765,7 @@ var background = (function() {
       "name": "1INCH Token",
       "symbol": "(1INCH)",
       "priceUsd": "0.1771",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x712bd4beb54c6b958267d9db0259abdbb0bff606",
@@ -19782,7 +19773,7 @@ var background = (function() {
       "name": "UndeadServiceToken",
       "symbol": "(UDS)",
       "priceUsd": "2.38",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe53ec727dbdeb9e2d5456c3be40cff031ab40a55",
@@ -19790,7 +19781,7 @@ var background = (function() {
       "name": "SuperVerse",
       "symbol": "(SUPER)",
       "priceUsd": "0.3865",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x66a5cfb2e9c529f14fe6364ad1075df3a649c0a5",
@@ -19798,7 +19789,7 @@ var background = (function() {
       "name": "ZKsync",
       "symbol": "(ZK)",
       "priceUsd": "0.0327",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1202F5C7b4B9E47a1A484E8B270be34dbbC75055",
@@ -19806,7 +19797,7 @@ var background = (function() {
       "name": "Wrapped stUSR",
       "symbol": "(wstUSR)",
       "priceUsd": "1.12",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x58b6a8a3302369daec383334672404ee733ab239",
@@ -19814,7 +19805,7 @@ var background = (function() {
       "name": "Livepeer Token",
       "symbol": "(LPT)",
       "priceUsd": "5.05",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x48ab4e39ac59f4e88974804b04a991b3a402717f",
@@ -19822,7 +19813,7 @@ var background = (function() {
       "name": "Fidelity Digital Interest Token",
       "symbol": "(FDIT)",
       "priceUsd": "1.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x626e8036deb333b408be468f951bdb42433cbf18",
@@ -19830,7 +19821,7 @@ var background = (function() {
       "name": "AIOZ Network",
       "symbol": "(AIOZ)",
       "priceUsd": "0.1893",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4c1746a800d224393fe2470c70a35717ed4ea5f1",
@@ -19838,7 +19829,7 @@ var background = (function() {
       "name": "Plume",
       "symbol": "(PLUME)",
       "priceUsd": "0.0725",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa3ee21c306a700e682abcdfe9baa6a08f3820419",
@@ -19846,7 +19837,7 @@ var background = (function() {
       "name": "Gluwa Creditcoin Vesting Token",
       "symbol": "(G-CRE)",
       "priceUsd": "0.4574",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8238884Ec9668Ef77B90C6dfF4D1a9F4F4823BFe",
@@ -19854,7 +19845,7 @@ var background = (function() {
       "name": "OpenEden Open Dollar",
       "symbol": "(USDO)",
       "priceUsd": "0.9993",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x11eef04c884e24d9b7b4760e7476d06ddf797f36",
@@ -19862,7 +19853,7 @@ var background = (function() {
       "name": "MX Token",
       "symbol": "(MX)",
       "priceUsd": "2.40",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4e3fbd56cd56c3e72c1403e103b45db9da5b9d2b",
@@ -19870,7 +19861,7 @@ var background = (function() {
       "name": "Convex Token",
       "symbol": "(CVX)",
       "priceUsd": "2.2386",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf944e35f95e819e752f3ccb5faf40957d311e8c5",
@@ -19878,7 +19869,7 @@ var background = (function() {
       "name": "Moca",
       "symbol": "(MOCA)",
       "priceUsd": "0.0547",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x76A0e27618462bDAC7a29104bdcfFf4E6BFCea2D",
@@ -19886,7 +19877,7 @@ var background = (function() {
       "name": "SoSoValue",
       "symbol": "(SOSO)",
       "priceUsd": "0.7778",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x856c4Efb76C1D1AE02e20CEB03A2A6a08b0b8dC3",
@@ -19894,7 +19885,7 @@ var background = (function() {
       "name": "Origin Ether",
       "symbol": "(OETH)",
       "priceUsd": "3,951.74",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3103df8f05c4d8af16fd22ae63e406b97fec6938",
@@ -19902,7 +19893,7 @@ var background = (function() {
       "name": "WQtum",
       "symbol": "(WQTUM)",
       "priceUsd": "1.994",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x004e9c3ef86bc1ca1f0bb5c7662861ee93350568",
@@ -19910,7 +19901,7 @@ var background = (function() {
       "name": "uniBTC",
       "symbol": "(uniBTC)",
       "priceUsd": "111,206.00",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xff20817765cb7f73d4bde2e66e067e58d11095c2",
@@ -19918,7 +19909,7 @@ var background = (function() {
       "name": "Amp",
       "symbol": "(AMP)",
       "priceUsd": "0.0025",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3073f7aaa4db83f95e9fff17424f71d4751a3073",
@@ -19926,7 +19917,7 @@ var background = (function() {
       "name": "Movement",
       "symbol": "(MOVE)",
       "priceUsd": "0.073",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x467719ad09025fcc6cf6f8311755809d45a5e5f3",
@@ -19934,7 +19925,7 @@ var background = (function() {
       "name": "Axelar",
       "symbol": "(AXL)",
       "priceUsd": "0.1889",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xaD55aebc9b8c03FC43cd9f62260391c13c23e7c0",
@@ -19942,7 +19933,7 @@ var background = (function() {
       "name": "Compounding Open Dollar",
       "symbol": "(cUSDO)",
       "priceUsd": "1.029",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x12e2b8033420270db2f3b328e32370cb5b2ca134",
@@ -19950,7 +19941,7 @@ var background = (function() {
       "name": "SafePalToken",
       "symbol": "(SFP)",
       "priceUsd": "0.3841",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6985884C4392D348587B19cb9eAAf157F13271cd",
@@ -19958,7 +19949,7 @@ var background = (function() {
       "name": "LayerZero",
       "symbol": "(ZRO)",
       "priceUsd": "1.69",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb44d6c324a6c15127f1451465f1e1dbc39142a60",
@@ -19966,7 +19957,7 @@ var background = (function() {
       "name": "Kusama (IBC)",
       "symbol": "(KSM)",
       "priceUsd": "10.59",
-      "decimal": null
+      "decimal": 12
     },
     {
       "id": "0x7ecbb21346c501fd07eb165e406120fa32381c16",
@@ -19974,7 +19965,7 @@ var background = (function() {
       "name": "ECOREAL",
       "symbol": "(ECOREAL)",
       "priceUsd": "0.3192",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xdd3B11eF34cd511a2DA159034a05fcb94D806686",
@@ -19982,7 +19973,7 @@ var background = (function() {
       "name": "Rekt",
       "symbol": "(REKT)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6bef15d938d4e72056ac92ea4bdd0d76b1c4ad29",
@@ -19990,7 +19981,7 @@ var background = (function() {
       "name": "Succinct",
       "symbol": "(PROVE)",
       "priceUsd": "0.9274",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xaaee1a9723aadb7afa2810263653a34ba2c21c7a",
@@ -19998,7 +19989,7 @@ var background = (function() {
       "name": "Mog Coin",
       "symbol": "(Mog)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd7c49cee7e9188cca6ad8ff264c1da2e69d4cf3b",
@@ -20006,7 +19997,7 @@ var background = (function() {
       "name": "NXM",
       "symbol": "(NXM)",
       "priceUsd": "91.16",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfdffb411c4a70aa7c95d5c981a6fb4da867e1111",
@@ -20014,7 +20005,7 @@ var background = (function() {
       "name": "Sahara AI",
       "symbol": "(SAHARA)",
       "priceUsd": "0.0781",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7DD9c5Cba05E151C895FDe1CF355C9A1D5DA6429",
@@ -20022,7 +20013,7 @@ var background = (function() {
       "name": "Golem Network Token",
       "symbol": "(GLM)",
       "priceUsd": "0.179",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfc82bb4ba86045af6f327323a46e80412b91b27d",
@@ -20030,7 +20021,7 @@ var background = (function() {
       "name": "Token Prometeus Network",
       "symbol": "(PROM)",
       "priceUsd": "9.24",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x666d875c600aa06ac1cf15641361dec3b00432ef",
@@ -20038,7 +20029,7 @@ var background = (function() {
       "name": "BTSE Token",
       "symbol": "(BTSE)",
       "priceUsd": "1.038",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xa35923162c49cf95e6bf26623385eb431ad920d3",
@@ -20046,7 +20037,7 @@ var background = (function() {
       "name": "Turbo",
       "symbol": "(TURBO)",
       "priceUsd": "0.0024",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7ddc52c4de30e94be3a6a0a2b259b2850f421989",
@@ -20054,7 +20045,7 @@ var background = (function() {
       "name": "GoMining Token",
       "symbol": "(GMT)",
       "priceUsd": "0.4122",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe41d2489571d322189246dafa5ebde1f4699f498",
@@ -20062,7 +20053,7 @@ var background = (function() {
       "name": "ZRX",
       "symbol": "(ZRX)",
       "priceUsd": "0.1954",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x52a8845df664d76c69d2eea607cd793565af42b8",
@@ -20070,7 +20061,7 @@ var background = (function() {
       "name": "ApeX Token",
       "symbol": "(APEX)",
       "priceUsd": "1.26",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x697beac28b09e122c4332d163985e8a73121b97f",
@@ -20078,7 +20069,7 @@ var background = (function() {
       "name": "QRL",
       "symbol": "(QRL)",
       "priceUsd": "2.05",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x5afe3855358e112b5647b952709e6165e1c1eeee",
@@ -20086,7 +20077,7 @@ var background = (function() {
       "name": "Safe Token",
       "symbol": "(SAFE)",
       "priceUsd": "0.2506",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0bc529c00C6401aEF6D220BE8C6Ea1667F6Ad93e",
@@ -20094,7 +20085,7 @@ var background = (function() {
       "name": "yearn.finance",
       "symbol": "(YFI)",
       "priceUsd": "4,740.66",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x657e8c867d8b37dcc18fa4caead9c45eb088c642",
@@ -20102,7 +20093,7 @@ var background = (function() {
       "name": "ether.fi BTC",
       "symbol": "(eBTC)",
       "priceUsd": "112,047.00",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xd9fcd98c322942075a5c3860693e9f4f03aae07b",
@@ -20110,7 +20101,7 @@ var background = (function() {
       "name": "Euler",
       "symbol": "(EUL)",
       "priceUsd": "7.7643",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf3e621395fc714b90da337aa9108771597b4e696",
@@ -20118,7 +20109,7 @@ var background = (function() {
       "name": "Reward EUL",
       "symbol": "(rEUL)",
       "priceUsd": "7.7643",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe4880249745eAc5F1eD9d8F7DF844792D560e750",
@@ -20126,7 +20117,7 @@ var background = (function() {
       "name": "Spiko US T-Bills Money Market Fund",
       "symbol": "(USTBL)",
       "priceUsd": "1.062",
-      "decimal": null
+      "decimal": 5
     },
     {
       "id": "0x19Ebd191f7A24ECE672ba13A302212b5eF7F35cb",
@@ -20134,7 +20125,7 @@ var background = (function() {
       "name": "YieldFi yUSD",
       "symbol": "(yUSD)",
       "priceUsd": "1.13",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x05f4a42e251f2d52b8ed15e9fedaacfcef1fad27",
@@ -20142,7 +20133,7 @@ var background = (function() {
       "name": "Zilliqa",
       "symbol": "(ZIL)",
       "priceUsd": "0.0079",
-      "decimal": null
+      "decimal": 12
     },
     {
       "id": "0xfe18ae03741a5b84e39c295ac9c856ed7991c38e",
@@ -20150,7 +20141,7 @@ var background = (function() {
       "name": "Crypto.com Wrapped Staked ETH",
       "symbol": "(CDCETH)",
       "priceUsd": "4,176.6349",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcb1592591996765ec0efc1f92599a19767ee5ffa",
@@ -20158,7 +20149,7 @@ var background = (function() {
       "name": "BIO",
       "symbol": "(BIO)",
       "priceUsd": "0.086",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0c356b7fd36a5357e5a017ef11887ba100c9ab76",
@@ -20166,7 +20157,7 @@ var background = (function() {
       "name": "Kava.io",
       "symbol": "(KAVA)",
       "priceUsd": "0.139",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x15700b564ca08d9439c58ca5053166e8317aa138",
@@ -20174,7 +20165,7 @@ var background = (function() {
       "name": "deUSD",
       "symbol": "(deUSD)",
       "priceUsd": "0.9997",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xaf5191b0de278c7286d6c7cc6ab6bb8a73ba2cd6",
@@ -20182,7 +20173,7 @@ var background = (function() {
       "name": "StargateToken",
       "symbol": "(STG)",
       "priceUsd": "0.154",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x081f67afa0ccf8c7b17540767bbe95df2ba8d97f",
@@ -20190,7 +20181,7 @@ var background = (function() {
       "name": "CoinEx Token",
       "symbol": "(CET)",
       "priceUsd": "0.0571",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x986EE2B944c42D017F52Af21c4c69B84DBeA35d8",
@@ -20198,7 +20189,7 @@ var background = (function() {
       "name": "BitMartToken",
       "symbol": "(BMC)",
       "priceUsd": "0.4396",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe452e6ea2ddeb012e20db73bf5d3863a3ac8d77a",
@@ -20206,7 +20197,7 @@ var background = (function() {
       "name": "Wrapped Celo",
       "symbol": "(wCELO)",
       "priceUsd": "0.251",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x839e71613f9aa06e5701cf6de63e303616b0dde3",
@@ -20214,7 +20205,7 @@ var background = (function() {
       "name": "VVS",
       "symbol": "(VVS)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf0DB65D17e30a966C2ae6A21f6BBA71cea6e9754",
@@ -20222,7 +20213,7 @@ var background = (function() {
       "name": "Lombard",
       "symbol": "(BARD)",
       "priceUsd": "0.6476",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xdb25f211ab05b1c97d595516f45794528a807ad8",
@@ -20230,7 +20221,7 @@ var background = (function() {
       "name": "STASIS EURS Token",
       "symbol": "(EURS)",
       "priceUsd": "1.16",
-      "decimal": null
+      "decimal": 2
     },
     {
       "id": "0xD7EFB00d12C2c13131FD319336Fdf952525dA2af",
@@ -20238,7 +20229,7 @@ var background = (function() {
       "name": "Proton",
       "symbol": "(XPR)",
       "priceUsd": "0.0051",
-      "decimal": null
+      "decimal": 4
     },
     {
       "id": "0xc96de26018a54d51c097160568752c4e3bd6c364",
@@ -20246,7 +20237,7 @@ var background = (function() {
       "name": "FunctionBTC",
       "symbol": "(FBTC)",
       "priceUsd": "111,676.00",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xCdF7028ceAB81fA0C6971208e83fa7872994beE5",
@@ -20254,7 +20245,7 @@ var background = (function() {
       "name": "Threshold Network Token",
       "symbol": "(T)",
       "priceUsd": "0.0128",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x177d39ac676ed1c67a2b268ad7f1e58826e5b0af",
@@ -20262,7 +20253,7 @@ var background = (function() {
       "name": "CoinDash Token",
       "symbol": "(CDT)",
       "priceUsd": "0.2054",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8881562783028F5c1BCB985d2283D5E170D88888",
@@ -20270,7 +20261,7 @@ var background = (function() {
       "name": "Shuffle",
       "symbol": "(SHFL)",
       "priceUsd": "0.4045",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x00000000efe302beaa2b3e6e1b18d08d69a9012a",
@@ -20278,7 +20269,7 @@ var background = (function() {
       "name": "AUSD",
       "symbol": "(AUSD)",
       "priceUsd": "0.9997",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x4ddc2d193948926d02f9b1fe9e1daa0718270ed5",
@@ -20286,7 +20277,7 @@ var background = (function() {
       "name": "Compound Ether",
       "symbol": "(cETH)",
       "priceUsd": "79.48",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xde7d85157d9714eadf595045cc12ca4a5f3e2adb",
@@ -20294,7 +20285,7 @@ var background = (function() {
       "name": "STPT",
       "symbol": "(STPT)",
       "priceUsd": "0.0691",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5283d291dbcf85356a21ba090e6db59121208b44",
@@ -20302,7 +20293,7 @@ var background = (function() {
       "name": "Blur",
       "symbol": "(BLUR)",
       "priceUsd": "0.0517",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0649cef6d11ed6f88535462e147304d3fe5ae14d",
@@ -20310,7 +20301,7 @@ var background = (function() {
       "name": "Bitkub Token",
       "symbol": "(KUB)",
       "priceUsd": "1.49",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xdA7AD9dea9397cffdDAE2F8a052B82f1484252B3",
@@ -20318,7 +20309,7 @@ var background = (function() {
       "name": "River",
       "symbol": "(RIVER)",
       "priceUsd": "6.75",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5FA487BCa6158c64046B2813623e20755091DA0b",
@@ -20326,7 +20317,7 @@ var background = (function() {
       "name": "Theo Short Duration US Treasury Fund",
       "symbol": "(thBILL)",
       "priceUsd": "1.012",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xf091867ec603a6628ed83d274e835539d82e9cc8",
@@ -20334,7 +20325,7 @@ var background = (function() {
       "name": "Zeta",
       "symbol": "(ZETA)",
       "priceUsd": "0.1197",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe76C6c83af64e4C60245D8C7dE953DF673a7A33D",
@@ -20342,7 +20333,7 @@ var background = (function() {
       "name": "Rail",
       "symbol": "(RAIL)",
       "priceUsd": "2.23",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3593d125a4f7849a1b059e64f4517a86dd60c95d",
@@ -20350,7 +20341,7 @@ var background = (function() {
       "name": "MANTRA DAO",
       "symbol": "(OM)",
       "priceUsd": "0.1171",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x17418038ecF73BA4026c4f428547BF099706F27B",
@@ -20358,7 +20349,7 @@ var background = (function() {
       "name": "Apollo Diversified Credit Securitize Fund",
       "symbol": "(ACRED)",
       "priceUsd": "1,066.51",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xE868084cf08F3c3db11f4B73a95473762d9463f7",
@@ -20366,7 +20357,7 @@ var background = (function() {
       "name": "Yala stablecoin",
       "symbol": "(YU)",
       "priceUsd": "0.9993",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3432b6a60d23ca0dfca7761b7ab56459d9c964d0",
@@ -20374,7 +20365,7 @@ var background = (function() {
       "name": "Frax Share",
       "symbol": "(FXS)",
       "priceUsd": "1.38",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x26b80fbfc01b71495f477d5237071242e0d959d7",
@@ -20382,7 +20373,7 @@ var background = (function() {
       "name": "Wrapped ROSE (Wormhole)",
       "symbol": "(wROSE)",
       "priceUsd": "0.0165",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8c9532a60e0e7c6bbd2b2c1303f63ace1c3e9811",
@@ -20390,7 +20381,7 @@ var background = (function() {
       "name": "Renzo Restaked LST",
       "symbol": "(pzETH)",
       "priceUsd": "4,784.78",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcedbea37c8872c4171259cdfd5255cb8923cf8e7",
@@ -20398,7 +20389,7 @@ var background = (function() {
       "name": "Anoma",
       "symbol": "(XAN)",
       "priceUsd": "0.048",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4956b52aE2fF65D74CA2d61207523288e4528f96",
@@ -20406,7 +20397,7 @@ var background = (function() {
       "name": "Resolv Liquidity Provider Token",
       "symbol": "(RLP)",
       "priceUsd": "1.25",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xdef1ca1fb7fbcdc777520aa7f396b4e015f497ab",
@@ -20414,7 +20405,7 @@ var background = (function() {
       "name": "CoW Protocol Token",
       "symbol": "(COW)",
       "priceUsd": "0.2269",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x046eee2cc3188071c02bfc1745a6b17c656e3f3d",
@@ -20422,7 +20413,7 @@ var background = (function() {
       "name": "Rollbit Coin",
       "symbol": "(RLB)",
       "priceUsd": "0.063",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xDBB5Cf12408a3Ac17d668037Ce289f9eA75439D7",
@@ -20430,7 +20421,7 @@ var background = (function() {
       "name": "WorldMobileToken",
       "symbol": "(WMTX)",
       "priceUsd": "0.1518",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xcacd6fd266af91b8aed52accc382b4e165586e29",
@@ -20438,7 +20429,7 @@ var background = (function() {
       "name": "Frax USD",
       "symbol": "(frxUSD)",
       "priceUsd": "1.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6c6ee5e31d828de241282b9606c8e98ea48526e2",
@@ -20446,7 +20437,7 @@ var background = (function() {
       "name": "HoloToken",
       "symbol": "(HOT)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3010ccb5419F1EF26D40a7cd3F0d707a0fa127Dc",
@@ -20454,7 +20445,7 @@ var background = (function() {
       "name": "GEMS",
       "symbol": "(GEMS)",
       "priceUsd": "0.1941",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcccccccccc33d538dbc2ee4feab0a7a1ff4e8a94",
@@ -20462,7 +20453,7 @@ var background = (function() {
       "name": "Centrifuge",
       "symbol": "(CFG)",
       "priceUsd": "0.204",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1bab804803159ad84b8854581aa53ac72455614e",
@@ -20470,7 +20461,7 @@ var background = (function() {
       "name": "Syndicate",
       "symbol": "(SYND)",
       "priceUsd": "0.2393",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xbf2179859fc6d5bee9bf9158632dc51678a4100e",
@@ -20478,7 +20469,7 @@ var background = (function() {
       "name": "ELF",
       "symbol": "(ELF)",
       "priceUsd": "0.1403",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x00c83aecc790e8a4453e5dd3b0b4b3680501a7a7",
@@ -20486,7 +20477,7 @@ var background = (function() {
       "name": "SKALE",
       "symbol": "(SKL)",
       "priceUsd": "0.0183",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6fb3e0a217407efff7ca062d46c26e5d60a14d69",
@@ -20494,7 +20485,7 @@ var background = (function() {
       "name": "IoTeX Network",
       "symbol": "(IOTX)",
       "priceUsd": "0.0115",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x037a54aab062628c9bbae1fdb1583c195585fe41",
@@ -20502,7 +20493,7 @@ var background = (function() {
       "name": "LCX",
       "symbol": "(LCX)",
       "priceUsd": "0.1127",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x55296f69f40ea6d20e478533c15a6b08b654e758",
@@ -20510,7 +20501,7 @@ var background = (function() {
       "name": "XY Oracle",
       "symbol": "(XYO)",
       "priceUsd": "0.0076",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x767fe9edc9e0df98e07454847909b5e959d7ca0e",
@@ -20518,7 +20509,7 @@ var background = (function() {
       "name": "Illuvium",
       "symbol": "(ILV)",
       "priceUsd": "11.08",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x12652C6d93FDB6F4f37d48A8687783C782BB0d10",
@@ -20526,7 +20517,7 @@ var background = (function() {
       "name": "Entangle",
       "symbol": "(NTGL)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc43c6bfeda065fe2c4c11765bf838789bd0bb5de",
@@ -20534,7 +20525,7 @@ var background = (function() {
       "name": "Redstone",
       "symbol": "(RED)",
       "priceUsd": "0.3583",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x04Fa0d235C4abf4BcF4787aF4CF447DE572eF828",
@@ -20542,7 +20533,7 @@ var background = (function() {
       "name": "UMA Voting Token v1",
       "symbol": "(UMA)",
       "priceUsd": "1.17",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x085780639CC2cACd35E474e71f4d000e2405d8f6",
@@ -20550,7 +20541,7 @@ var background = (function() {
       "name": "f(x) USD",
       "symbol": "(fxUSD)",
       "priceUsd": "1.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe7c6bf469e97eeb0bfb74c8dbff5bd47d4c1c98a",
@@ -20558,7 +20549,7 @@ var background = (function() {
       "name": "HashKey Platform Token",
       "symbol": "(HSK)",
       "priceUsd": "0.3207",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6b3595068778dd592e39a122f4f5a5cf09c90fe2",
@@ -20566,7 +20557,7 @@ var background = (function() {
       "name": "SushiToken",
       "symbol": "(SUSHI)",
       "priceUsd": "0.5324",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1776e1f26f98b1a5df9cd347953a26dd3cb46671",
@@ -20574,7 +20565,7 @@ var background = (function() {
       "name": "Numeraire",
       "symbol": "(NMR)",
       "priceUsd": "12.73",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8290333cef9e6d528dd5618fb97a76f268f3edd4",
@@ -20582,7 +20573,7 @@ var background = (function() {
       "name": "Ankr Network",
       "symbol": "(ANKR)",
       "priceUsd": "0.0102",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x26aAd156Ba8eFA501b32B42Ffcdc8413F90e9C99",
@@ -20590,7 +20581,7 @@ var background = (function() {
       "name": "EDU Coin",
       "symbol": "(EDU)",
       "priceUsd": "0.1713",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf8173a39c56a554837C4C7f104153A005D284D11",
@@ -20598,7 +20589,7 @@ var background = (function() {
       "name": "EDU Coin",
       "symbol": "(EDU)",
       "priceUsd": "0.1712",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3bE775B699fee916E7De117994358fF8F48e4569",
@@ -20606,7 +20597,7 @@ var background = (function() {
       "name": "ViciCoin",
       "symbol": "(VCNT)",
       "priceUsd": "17.50",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd5cd84d6f044abe314ee7e414d37cae8773ef9d3",
@@ -20614,7 +20605,7 @@ var background = (function() {
       "name": "Harmony ONE",
       "symbol": "(1ONE)",
       "priceUsd": "0.0066",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x799a4202c12ca952cb311598a024c80ed371a41e",
@@ -20622,7 +20613,7 @@ var background = (function() {
       "name": "HarmonyOne",
       "symbol": "(ONE)",
       "priceUsd": "0.0066",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb131f4A55907B10d1F0A50d8ab8FA09EC342cd74",
@@ -20630,7 +20621,7 @@ var background = (function() {
       "name": "Memecoin",
       "symbol": "(MEME)",
       "priceUsd": "0.0017",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc059a531b4234d05e9ef4ac51028f7e6156e2cce",
@@ -20638,7 +20629,7 @@ var background = (function() {
       "name": "Staked Memecoin",
       "symbol": "(sMEME)",
       "priceUsd": "0.0017",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
@@ -20646,7 +20637,7 @@ var background = (function() {
       "name": "Kraken Wrapped Bitcoin",
       "symbol": "(kBTC)",
       "priceUsd": "111,636.00",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xabd4c63d2616a5201454168269031355f4764337",
@@ -20654,7 +20645,7 @@ var background = (function() {
       "name": "Orderly Network",
       "symbol": "(ORDER)",
       "priceUsd": "0.2874",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf951E335afb289353dc249e82926178EaC7DEd78",
@@ -20662,7 +20653,7 @@ var background = (function() {
       "name": "swETH",
       "symbol": "(swETH)",
       "priceUsd": "4,342.3029",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8ed97a637a790be1feff5e888d43629dc05408f6",
@@ -20670,7 +20661,7 @@ var background = (function() {
       "name": "Non-Playable Coin",
       "symbol": "(NPC)",
       "priceUsd": "0.0123",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x45e02bc2875a2914c4f585bbf92a6f28bc07cb70",
@@ -20678,7 +20669,7 @@ var background = (function() {
       "name": "MBG Token",
       "symbol": "(MBG)",
       "priceUsd": "0.71",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8f8221afbb33998d8584a2b05749ba73c37a938a",
@@ -20686,7 +20677,7 @@ var background = (function() {
       "name": "Request",
       "symbol": "(REQ)",
       "priceUsd": "0.1235",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0fd10b9899882a6f2fcb5c371e17e70fdee00c38",
@@ -20694,7 +20685,7 @@ var background = (function() {
       "name": "Pundi X Token",
       "symbol": "(PUNDIX)",
       "priceUsd": "0.3532",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0b38210ea11411557c13457D4dA7dC6ea731B88a",
@@ -20702,7 +20693,7 @@ var background = (function() {
       "name": "API3",
       "symbol": "(API3)",
       "priceUsd": "0.6933",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xba11d00c5f74255f56a5e366f4f77f5a186d7f55",
@@ -20710,7 +20701,7 @@ var background = (function() {
       "name": "BandToken",
       "symbol": "(BAND)",
       "priceUsd": "0.5417",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2a3bff78b79a009976eea096a51a948a3dc00e34",
@@ -20718,7 +20709,7 @@ var background = (function() {
       "name": "Wilder",
       "symbol": "(WILD)",
       "priceUsd": "0.2111",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2255718832bC9fD3bE1CaF75084F4803DA14FF01",
@@ -20726,7 +20717,7 @@ var background = (function() {
       "name": "VanEck Treasury Fund",
       "symbol": "(VBILL)",
       "priceUsd": "1.00",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x0fc2a55d5bd13033f1ee0cdd11f60f7efe66f467",
@@ -20734,7 +20725,7 @@ var background = (function() {
       "name": "Lagrange",
       "symbol": "(LA)",
       "priceUsd": "0.4589",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8ccedbAe4916b79da7F3F612EfB2EB93A2bFD6cF",
@@ -20742,7 +20733,7 @@ var background = (function() {
       "name": "MNEE USD Stablecoin",
       "symbol": "(MNEE)",
       "priceUsd": "0.999",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe3c408BD53c31C085a1746AF401A4042954ff740",
@@ -20750,7 +20741,7 @@ var background = (function() {
       "name": "GreenMetaverseToken",
       "symbol": "(GMT)",
       "priceUsd": "0.0277",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xa227cc36938f0c9e09ce0e64dfab226cad739447",
@@ -20758,7 +20749,7 @@ var background = (function() {
       "name": "Open",
       "symbol": "(OPEN)",
       "priceUsd": "0.3996",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7cf9a80db3b29ee8efe3710aadb7b95270572d47",
@@ -20766,7 +20757,7 @@ var background = (function() {
       "name": "Nillion",
       "symbol": "(NIL)",
       "priceUsd": "0.3172",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x8457CA5040ad67fdebbCC8EdCE889A335Bc0fbFB",
@@ -20774,7 +20765,7 @@ var background = (function() {
       "name": "AltLayer Token",
       "symbol": "(ALT)",
       "priceUsd": "0.0192",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x93a62ccfcf1efcb5f60317981f71ed6fb39f4ba2",
@@ -20782,7 +20773,7 @@ var background = (function() {
       "name": "Osmosis",
       "symbol": "(OSMO)",
       "priceUsd": "0.1146",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x69af81e73a73b40adf4f3d4223cd9b1ece623074",
@@ -20790,7 +20781,7 @@ var background = (function() {
       "name": "Mask Network",
       "symbol": "(MASK)",
       "priceUsd": "0.8574",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xbbbbca6a901c926f240b89eacb641d8aec7aeafd",
@@ -20798,7 +20789,7 @@ var background = (function() {
       "name": "LoopringCoin V2",
       "symbol": "(LRC)",
       "priceUsd": "0.0684",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf629cbd94d3791c9250152bd8dfbdf380e2a3b9c",
@@ -20806,7 +20797,7 @@ var background = (function() {
       "name": "EnjinCoin",
       "symbol": "(ENJ)",
       "priceUsd": "0.0446",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2b66aade1e9c062ff411bd47c44e0ad696d43bd9",
@@ -20814,7 +20805,7 @@ var background = (function() {
       "name": "USDa saving token",
       "symbol": "(sUSDa)",
       "priceUsd": "1.009",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcb46C550539ac3DB72dc7aF7c89B11c306C727c2",
@@ -20822,7 +20813,7 @@ var background = (function() {
       "name": "Poly Ontology Token",
       "symbol": "(pONT)",
       "priceUsd": "0.0908",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xddb3422497e61e13543bea06989c0789117555c5",
@@ -20830,7 +20821,7 @@ var background = (function() {
       "name": "COTI Token",
       "symbol": "(COTI)",
       "priceUsd": "0.0339",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x812Ba41e071C7b7fA4EBcFB62dF5F45f6fA853Ee",
@@ -20838,7 +20829,7 @@ var background = (function() {
       "name": "Neiro",
       "symbol": "(Neiro)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x66761fa41377003622aee3c7675fc7b5c1c2fac5",
@@ -20846,7 +20837,7 @@ var background = (function() {
       "name": "Clearpool",
       "symbol": "(CPOOL)",
       "priceUsd": "0.0978",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6e2a43be0b1d33b726f0ca3b8de60b3482b8b050",
@@ -20854,7 +20845,7 @@ var background = (function() {
       "name": "Arkham",
       "symbol": "(ARKM)",
       "priceUsd": "0.3616",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8ce9137d39326ad0cd6491fb5cc0cba0e089b6a9",
@@ -20862,7 +20853,7 @@ var background = (function() {
       "name": "Swipe",
       "symbol": "(SXP)",
       "priceUsd": "0.1222",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7ff7fa94b8b66ef313f7970d4eebd2cb3103a2c0",
@@ -20870,7 +20861,7 @@ var background = (function() {
       "name": "Vana",
       "symbol": "(VANA)",
       "priceUsd": "2.61",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4691937a7508860f876c9c0a2a617e7d9e945d4b",
@@ -20878,7 +20869,7 @@ var background = (function() {
       "name": "WOO",
       "symbol": "(WOO)",
       "priceUsd": "0.0415",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xFAe103DC9cf190eD75350761e95403b7b8aFa6c0",
@@ -20886,7 +20877,7 @@ var background = (function() {
       "name": "rswETH",
       "symbol": "(rswETH)",
       "priceUsd": "4,075.9795",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc20059e0317DE91738d13af027DfC4a50781b066",
@@ -20894,7 +20885,7 @@ var background = (function() {
       "name": "Spark",
       "symbol": "(SPK)",
       "priceUsd": "0.0416",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5F7827FDeb7c20b443265Fc2F40845B715385Ff2",
@@ -20902,7 +20893,7 @@ var background = (function() {
       "name": "EUR CoinVertible",
       "symbol": "(EURCV)",
       "priceUsd": "1.16",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xFc0B60E0DF5Dc9d4B72D957cA2d251ceE308019a",
@@ -20910,7 +20901,7 @@ var background = (function() {
       "name": "Shattered Legion",
       "symbol": "(SLG)",
       "priceUsd": "0.1537",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xCb21311d3B91b5324F6C11B4f5A656fcAcBff122",
@@ -20918,7 +20909,7 @@ var background = (function() {
       "name": "QuantixAI",
       "symbol": "(QAI)",
       "priceUsd": "92.225",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf469fbd2abcd6b9de8e169d128226c0fc90a012e",
@@ -20926,7 +20917,7 @@ var background = (function() {
       "name": "pumpBTC",
       "symbol": "(pumpBTC)",
       "priceUsd": "91,957.00",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x9c7beba8f6ef6643abd725e45a4e8387ef260649",
@@ -20934,7 +20925,7 @@ var background = (function() {
       "name": "Gravity",
       "symbol": "(G)",
       "priceUsd": "0.0073",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd33526068d116ce69f19a9ee46f0bd304f21a51f",
@@ -20942,7 +20933,7 @@ var background = (function() {
       "name": "Rocket Pool",
       "symbol": "(RPL)",
       "priceUsd": "3.34",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2eC37d45FCAE65D9787ECf71dc85a444968f6646",
@@ -20950,7 +20941,7 @@ var background = (function() {
       "name": "brBTC",
       "symbol": "(brBTC)",
       "priceUsd": "116,166.00",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x744d70fdbe2ba4cf95131626614a1763df805b9e",
@@ -20958,7 +20949,7 @@ var background = (function() {
       "name": "StatusNetwork",
       "symbol": "(SNT)",
       "priceUsd": "0.0181",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x26fb86579e371c7aedc461b2ddef0a8628c93d3b",
@@ -20966,7 +20957,7 @@ var background = (function() {
       "name": "BORA",
       "symbol": "(BORA)",
       "priceUsd": "0.0614",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x94efe52d17983e6545180fa46d14f344372e180f",
@@ -20974,7 +20965,7 @@ var background = (function() {
       "name": "eBORA",
       "symbol": "(eBORA)",
       "priceUsd": "0.0614",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x516d31321928700c6b4fb0db0c8c6bc5d6799787",
@@ -20982,7 +20973,7 @@ var background = (function() {
       "name": "SHX",
       "symbol": "(SHX)",
       "priceUsd": "0.0131",
-      "decimal": null
+      "decimal": 7
     },
     {
       "id": "0x88df592f8eb5d7bd38bfef7deb0fbc02cf3778a0",
@@ -20990,7 +20981,7 @@ var background = (function() {
       "name": "Tellor Tributes",
       "symbol": "(TRB)",
       "priceUsd": "25.37",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x57ab1e0003f623289cd798b1824be09a793e4bec",
@@ -20998,7 +20989,7 @@ var background = (function() {
       "name": "Resupply USD",
       "symbol": "(reUSD)",
       "priceUsd": "0.99",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x859b61216828ee568ea3a652d57158f525b2e583",
@@ -21006,7 +20997,7 @@ var background = (function() {
       "name": "Wrapped AI16Z",
       "symbol": "(WAI16Z)",
       "priceUsd": "0.0622",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfa1a856cfa3409cfa145fa4e20eb270df3eb21ab",
@@ -21014,7 +21005,7 @@ var background = (function() {
       "name": "IOSToken",
       "symbol": "(IOST)",
       "priceUsd": "0.0024",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9e32b13ce7f2e80a01932b42553652e053d6ed8e",
@@ -21022,7 +21013,7 @@ var background = (function() {
       "name": "Metis Token",
       "symbol": "(Metis)",
       "priceUsd": "10.07",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5c5b196abe0d54485975d1ec29617d42d9198326",
@@ -21030,7 +21021,7 @@ var background = (function() {
       "name": "Staked deUSD",
       "symbol": "(sdeUSD)",
       "priceUsd": "1.067",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa663b02cf0a4b149d2ad41910cb81e23e1c41c32",
@@ -21038,7 +21029,7 @@ var background = (function() {
       "name": "Staked FRAX",
       "symbol": "(sFRAX)",
       "priceUsd": "1.09",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1f573d6fb3f13d689ff844b4ce37794d79a7ff1c",
@@ -21046,7 +21037,7 @@ var background = (function() {
       "name": "Bancor",
       "symbol": "(BNT)",
       "priceUsd": "0.5973",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb23d80f5fefcddaa212212f028021b41ded428cf",
@@ -21054,7 +21045,7 @@ var background = (function() {
       "name": "Prime",
       "symbol": "(PRIME)",
       "priceUsd": "1.20",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xba100000625a3754423978a60c9317c58a424e3d",
@@ -21062,7 +21053,7 @@ var background = (function() {
       "name": "Balancer",
       "symbol": "(BAL)",
       "priceUsd": "1.005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xed04915c23f00a313a544955524eb7dbd823143d",
@@ -21070,7 +21061,7 @@ var background = (function() {
       "name": "Alchemy",
       "symbol": "(ACH)",
       "priceUsd": "0.013",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x64Bc2cA1Be492bE7185FAA2c8835d9b824c8a194",
@@ -21078,7 +21069,7 @@ var background = (function() {
       "name": "Big Time",
       "symbol": "(BIGTIME)",
       "priceUsd": "0.0334",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0bb217e40f8a5cb79adf04e1aab60e5abd0dfc1e",
@@ -21086,7 +21077,7 @@ var background = (function() {
       "name": "SwftCoin",
       "symbol": "(SWFTC)",
       "priceUsd": "0.0064",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x0d37af9d8ae74f35f3a38bd2a08fcb29890ca6d2",
@@ -21094,7 +21085,7 @@ var background = (function() {
       "name": "AIXBT",
       "symbol": "(AIXBT)",
       "priceUsd": "0.0636",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0000000000095413afc295d19edeb1ad7b71c952",
@@ -21102,7 +21093,7 @@ var background = (function() {
       "name": "LON Token",
       "symbol": "(LON)",
       "priceUsd": "0.512",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x967da4048cD07aB37855c090aAF366e4ce1b9F48",
@@ -21110,7 +21101,7 @@ var background = (function() {
       "name": "Ocean Token",
       "symbol": "(OCEAN)",
       "priceUsd": "0.3147",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7a58c0be72be218b41c608b7fe7c5bb630736c71",
@@ -21118,7 +21109,7 @@ var background = (function() {
       "name": "ConstitutionDAO",
       "symbol": "(PEOPLE)",
       "priceUsd": "0.0124",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x607F4C5BB672230e8672085532f7e901544a7375",
@@ -21126,7 +21117,7 @@ var background = (function() {
       "name": "RLC",
       "symbol": "(RLC)",
       "priceUsd": "0.8666",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x595832f8fc6bf59c85c527fec3740a1b7a361269",
@@ -21134,7 +21125,7 @@ var background = (function() {
       "name": "PowerLedger",
       "symbol": "(POWR)",
       "priceUsd": "0.1182",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xd084b83c305dafd76ae3e1b4e1f1fe2ecccb3988",
@@ -21142,7 +21133,7 @@ var background = (function() {
       "name": "Terra Virtua Kolect",
       "symbol": "(TVK)",
       "priceUsd": "0.0517",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xff56cc6b1e6ded347aa0b7676c85ab0b3d08b0fa",
@@ -21150,7 +21141,7 @@ var background = (function() {
       "name": "Orbs",
       "symbol": "(ORBS)",
       "priceUsd": "0.0131",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x24B4440c60B512eadd0D093367A46dbbE2f6540E",
@@ -21158,7 +21149,7 @@ var background = (function() {
       "name": "Global Currency Reserve",
       "symbol": "(GCR)",
       "priceUsd": "0.569",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6e6f6d696e61decd6605bd4a57836c5db6923340",
@@ -21166,7 +21157,7 @@ var background = (function() {
       "name": "Nomina",
       "symbol": "(NOM)",
       "priceUsd": "0.021",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8e870d67f660d95d5be530380d0ec0bd388289e1",
@@ -21174,7 +21165,7 @@ var background = (function() {
       "name": "Pax Dollar",
       "symbol": "(USDP)",
       "priceUsd": "1.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8A2279d4A90B6fe1C4B30fa660cC9f926797bAA2",
@@ -21182,7 +21173,7 @@ var background = (function() {
       "name": "Chroma",
       "symbol": "(CHR)",
       "priceUsd": "0.0715",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x8806926Ab68EB5a7b909DcAf6FdBe5d93271D6e2",
@@ -21190,7 +21181,7 @@ var background = (function() {
       "name": "Uquid Coin",
       "symbol": "(UQC)",
       "priceUsd": "4.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa21Af1050F7B26e0cfF45ee51548254C41ED6b5c",
@@ -21198,7 +21189,7 @@ var background = (function() {
       "name": "Osaka Protocol",
       "symbol": "(OSAK)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5f0e628b693018f639d10e4a4f59bd4d8b2b6b44",
@@ -21206,7 +21197,7 @@ var background = (function() {
       "name": "Whiteheart Token",
       "symbol": "(WHITE)",
       "priceUsd": "6,725.42",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x39bb259f66e1c59d5abef88375979b4d20d98022",
@@ -21214,7 +21205,7 @@ var background = (function() {
       "name": "WAX Token",
       "symbol": "(WAX)",
       "priceUsd": "0.0133",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xbafdabadcf19d0cfbbe0ab9c69cf050d86ff888c",
@@ -21222,7 +21213,7 @@ var background = (function() {
       "name": "Zedxion",
       "symbol": "(Zedxion)",
       "priceUsd": "0.4875",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa849eaae994fb86afa73382e9bd88c2b6b18dc71",
@@ -21230,7 +21221,7 @@ var background = (function() {
       "name": "Mass Vehicle Ledger Token",
       "symbol": "(MVL)",
       "priceUsd": "0.0022",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xB528edBef013aff855ac3c50b381f253aF13b997",
@@ -21238,7 +21229,7 @@ var background = (function() {
       "name": "Aevo",
       "symbol": "(AEVO)",
       "priceUsd": "0.0646",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf411903cbc70a74d22900a5de66a2dda66507255",
@@ -21246,7 +21237,7 @@ var background = (function() {
       "name": "VERA",
       "symbol": "(VRA)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x090185f2135308bad17527004364ebcc2d37e5f6",
@@ -21254,7 +21245,7 @@ var background = (function() {
       "name": "Spell Token",
       "symbol": "(SPELL)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xeb964a1a6fab73b8c72a0d15c7337fa4804f484d",
@@ -21262,7 +21253,7 @@ var background = (function() {
       "name": "Hemi",
       "symbol": "(HEMI)",
       "priceUsd": "0.06",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9e0f65f56120fcaebe2c0675377332ec60abb1ac",
@@ -21270,7 +21261,7 @@ var background = (function() {
       "name": "Coreum (IBC)",
       "symbol": "(COREUM)",
       "priceUsd": "0.0896",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x9Ce84F6A69986a83d92C324df10bC8E64771030f",
@@ -21278,7 +21269,7 @@ var background = (function() {
       "name": "Chintai Exchange Token",
       "symbol": "(CHEX)",
       "priceUsd": "0.0575",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb683d83a532e2cb7dfa5275eed3698436371cc9f",
@@ -21286,7 +21277,7 @@ var background = (function() {
       "name": "BTU Protocol",
       "symbol": "(BTU)",
       "priceUsd": "0.7172",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc0041ef357b183448b235a8ea73ce4e4ec8c265f",
@@ -21294,7 +21285,7 @@ var background = (function() {
       "name": "Cookie",
       "symbol": "(COOKIE)",
       "priceUsd": "0.0918",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x30a25cc9c9eade4d4d9e9349be6e68c3411367d3",
@@ -21302,7 +21293,7 @@ var background = (function() {
       "name": "Portal To Bitcoin",
       "symbol": "(PTB)",
       "priceUsd": "0.0314",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xC08e7E23C235073C6807C2EFE7021304cb7c2815",
@@ -21310,7 +21301,7 @@ var background = (function() {
       "name": "XUSD",
       "symbol": "(XUSD)",
       "priceUsd": "1.00",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x18aAA7115705e8be94bfFEBDE57Af9BFc265B998",
@@ -21318,7 +21309,7 @@ var background = (function() {
       "name": "Audius",
       "symbol": "(AUDIO)",
       "priceUsd": "0.0407",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x89d24a6b4ccb1b6faa2625fe562bdd9a23260359",
@@ -21326,7 +21317,7 @@ var background = (function() {
       "name": "Sai Stablecoin v1.0",
       "symbol": "(SAI)",
       "priceUsd": "20.76",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x579cea1889991f68acc35ff5c3dd0621ff29b0c9",
@@ -21334,7 +21325,7 @@ var background = (function() {
       "name": "Everipedia IQ",
       "symbol": "(IQ)",
       "priceUsd": "0.0024",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x868fced65edbf0056c4163515dd840e9f287a4c3",
@@ -21342,7 +21333,7 @@ var background = (function() {
       "name": "Sign",
       "symbol": "(SIGN)",
       "priceUsd": "0.0408",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4fabb145d64652a948d72533023f6e7a623c7c53",
@@ -21350,7 +21341,7 @@ var background = (function() {
       "name": "BUSD",
       "symbol": "(BUSD)",
       "priceUsd": "0.9993",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x000006c2A22ff4A44ff1f5d0F2ed65F781F55555",
@@ -21358,7 +21349,7 @@ var background = (function() {
       "name": "ZK Coin",
       "symbol": "(ZKC)",
       "priceUsd": "0.2726",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x14778860E937f509e651192a90589dE711Fb88a9",
@@ -21366,7 +21357,7 @@ var background = (function() {
       "name": "CyberConnect",
       "symbol": "(CYBER)",
       "priceUsd": "1.092",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0501b9188436e35bb10f35998c40adc079003866",
@@ -21374,7 +21365,7 @@ var background = (function() {
       "name": "AI Analysis Token",
       "symbol": "(AIAT)",
       "priceUsd": "0.3657",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xac3211a5025414af2866ff09c23fc18bc97e79b1",
@@ -21382,7 +21373,7 @@ var background = (function() {
       "name": "DOVU",
       "symbol": "(DOV)",
       "priceUsd": "0.0053",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2aeAbde1aB736c59E9A19BeD67681869eEF39526",
@@ -21390,7 +21381,7 @@ var background = (function() {
       "name": "Dovu",
       "symbol": "(DOVU[eth])",
       "priceUsd": "0.0053",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xa9b1eb5908cfc3cdf91f9b8b3a74108598009096",
@@ -21398,7 +21389,7 @@ var background = (function() {
       "name": "Bounce Token",
       "symbol": "(Auction)",
       "priceUsd": "7.50",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4DC26fC5854e7648a064a4ABD590bBE71724C277",
@@ -21406,7 +21397,7 @@ var background = (function() {
       "name": "Animecoin",
       "symbol": "(ANIME)",
       "priceUsd": "0.0096",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xaca92e438df0b2401ff60da7e4337b687a2435da",
@@ -21414,7 +21405,7 @@ var background = (function() {
       "name": "MetaMask USD",
       "symbol": "(mUSD)",
       "priceUsd": "0.9996",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xdeFA4e8a7bcBA345F687a2f1456F5Edd9CE97202",
@@ -21422,7 +21413,7 @@ var background = (function() {
       "name": "Kyber Network Crystal v2",
       "symbol": "(KNC)",
       "priceUsd": "0.3049",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2be5e8c109e2197D077D13A82dAead6a9b3433C5",
@@ -21430,7 +21421,7 @@ var background = (function() {
       "name": "Tokamak Network Token",
       "symbol": "(TON)",
       "priceUsd": "0.9513",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x06c84db1f9899e1203eF3c9F05B2300ba47e4023",
@@ -21438,7 +21429,7 @@ var background = (function() {
       "name": "BounceBit Token",
       "symbol": "(BB)",
       "priceUsd": "0.126",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x14862c03a0caccc1ab328b062e64e31b2a1afcd7",
@@ -21446,7 +21437,7 @@ var background = (function() {
       "name": "SEDA",
       "symbol": "(SEDA)",
       "priceUsd": "0.0836",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x340d2bde5eb28c1eed91b2f790723e3b160613b7",
@@ -21454,7 +21445,7 @@ var background = (function() {
       "name": "BLOCKv",
       "symbol": "(VEE)",
       "priceUsd": "0.0141",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc07e1300dc138601fa6b0b59f8d0fa477e690589",
@@ -21462,7 +21453,7 @@ var background = (function() {
       "name": "Quack AI Token",
       "symbol": "(Q)",
       "priceUsd": "0.0316",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5dc60C4D5e75D22588FA17fFEB90A63E535efCE0",
@@ -21470,7 +21461,7 @@ var background = (function() {
       "name": "dKargo",
       "symbol": "(DKA)",
       "priceUsd": "0.0102",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe9a95d175a5f4c9369f3b74222402eb1b837693b",
@@ -21478,7 +21469,7 @@ var background = (function() {
       "name": "ChangeNOW",
       "symbol": "(NOW)",
       "priceUsd": "0.5947",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xf7f00d598b2a651404993e93df7ae16c3c736f3c",
@@ -21486,7 +21477,7 @@ var background = (function() {
       "name": "Secret (IBC)",
       "symbol": "(SCRT)",
       "priceUsd": "0.1553",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xfab99fcf605fd8f4593edb70a43ba56542777777",
@@ -21494,7 +21485,7 @@ var background = (function() {
       "name": "ZEROBASE",
       "symbol": "(ZBT)",
       "priceUsd": "0.2629",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6dea81c8171d0ba574754ef6f8b412f2ed88c54d",
@@ -21502,7 +21493,7 @@ var background = (function() {
       "name": "LQTY",
       "symbol": "(LQTY)",
       "priceUsd": "0.5222",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7A486F809c952a6f8dEc8cb0Ff68173F2B8ED56c",
@@ -21510,7 +21501,7 @@ var background = (function() {
       "name": "Hex Trust USD",
       "symbol": "(USDX)",
       "priceUsd": "0.9905",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x10dea67478c5f8c5e2d90e5e9b26dbe60c54d800",
@@ -21518,7 +21509,7 @@ var background = (function() {
       "name": "Taiko Token",
       "symbol": "(TAIKO)",
       "priceUsd": "0.2644",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x84cA8bc7997272c7CfB4D0Cd3D55cd942B3c9419",
@@ -21526,7 +21517,7 @@ var background = (function() {
       "name": "DIAToken",
       "symbol": "(DIA)",
       "priceUsd": "0.4114",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x38E68A37E401F7271568CecaAc63c6B1e19130B4",
@@ -21534,7 +21525,7 @@ var background = (function() {
       "name": "Banana",
       "symbol": "(BANANA)",
       "priceUsd": "12.20",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb0415D55f2C87b7f99285848bd341C367FeAc1ea",
@@ -21542,7 +21533,7 @@ var background = (function() {
       "name": "R0AR TOKEN",
       "symbol": "(1R0R)",
       "priceUsd": "0.0075",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x41e5560054824ea6b0732e656e3ad64e20e94e45",
@@ -21550,7 +21541,7 @@ var background = (function() {
       "name": "Civic",
       "symbol": "(CVC)",
       "priceUsd": "0.0603",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xb98d4c97425d9908e66e53a6fdf673acca0be986",
@@ -21558,7 +21549,7 @@ var background = (function() {
       "name": "ArcBlock",
       "symbol": "(ABT)",
       "priceUsd": "0.4895",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6c5bA91642F10282b576d91922Ae6448C9d52f4E",
@@ -21566,7 +21557,7 @@ var background = (function() {
       "name": "Phala",
       "symbol": "(PHA)",
       "priceUsd": "0.0591",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x056fd409e1d7a124bd7017459dfea2f387b6d5cd",
@@ -21574,7 +21565,7 @@ var background = (function() {
       "name": "Gemini dollar",
       "symbol": "(GUSD)",
       "priceUsd": "1.00",
-      "decimal": null
+      "decimal": 2
     },
     {
       "id": "0x57b946008913b82e4df85f501cbaed910e58d26c",
@@ -21582,7 +21573,7 @@ var background = (function() {
       "name": "Marlin POND",
       "symbol": "(POND)",
       "priceUsd": "0.0058",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6440f144b7e50d6a8439336510312d2f54beb01d",
@@ -21590,7 +21581,7 @@ var background = (function() {
       "name": "BOLD Stablecoin",
       "symbol": "(BOLD)",
       "priceUsd": "1.001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2dfF88A56767223A5529eA5960Da7A3F5f766406",
@@ -21598,7 +21589,7 @@ var background = (function() {
       "name": "SPACE ID",
       "symbol": "(ID)",
       "priceUsd": "0.11",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4161725d019690a3e0de50f6be67b07a86a9fae1",
@@ -21606,7 +21597,7 @@ var background = (function() {
       "name": "TokenPocket Token",
       "symbol": "(TPT)",
       "priceUsd": "0.0136",
-      "decimal": null
+      "decimal": 4
     },
     {
       "id": "0xc08Cd26474722cE93F4D0c34D16201461c10AA8C",
@@ -21614,7 +21605,7 @@ var background = (function() {
       "name": "CARV",
       "symbol": "(CARV)",
       "priceUsd": "0.1587",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x77777feddddffc19ff86db637967013e6c6a116c",
@@ -21622,7 +21613,7 @@ var background = (function() {
       "name": "TORN Token",
       "symbol": "(TORN)",
       "priceUsd": "12.25",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x491604c0FDF08347Dd1fa4Ee062a822A5DD06B5D",
@@ -21630,7 +21621,7 @@ var background = (function() {
       "name": "Cartesi Token",
       "symbol": "(CTSI)",
       "priceUsd": "0.0526",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x44108f0223A3C3028F5Fe7AEC7f9bb2E66beF82F",
@@ -21638,7 +21629,7 @@ var background = (function() {
       "name": "Across Protocol Token",
       "symbol": "(ACX)",
       "priceUsd": "0.0751",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0d438f3b5175bebc262bf23753c1e53d03432bde",
@@ -21646,7 +21637,7 @@ var background = (function() {
       "name": "Wrapped NXM",
       "symbol": "(wNXM)",
       "priceUsd": "91.86",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xF1376bceF0f78459C0Ed0ba5ddce976F1ddF51F4",
@@ -21654,7 +21645,7 @@ var background = (function() {
       "name": "Universal ETH",
       "symbol": "(uniETH)",
       "priceUsd": "4,297.0561",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xaeeaa594e7dc112d67b8547fe9767a02c15b5597",
@@ -21662,7 +21653,7 @@ var background = (function() {
       "name": "Anvil",
       "symbol": "(ANVL)",
       "priceUsd": "0.0006",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xB0c7a3Ba49C7a6EaBa6cD4a96C55a1391070Ac9A",
@@ -21670,7 +21661,7 @@ var background = (function() {
       "name": "MAGIC",
       "symbol": "(MAGIC)",
       "priceUsd": "0.1417",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3B50805453023a91a8bf641e279401a0b23FA6F9",
@@ -21678,7 +21669,7 @@ var background = (function() {
       "name": "Renzo",
       "symbol": "(REZ)",
       "priceUsd": "0.0103",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3597bfd533a99c9aa083587b074434e61eb0a258",
@@ -21686,7 +21677,7 @@ var background = (function() {
       "name": "DENT",
       "symbol": "(DENT)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x0c7D5ae016f806603CB1782bEa29AC69471CAb9c",
@@ -21694,7 +21685,7 @@ var background = (function() {
       "name": "Bifrost",
       "symbol": "(BFC)",
       "priceUsd": "0.0319",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xF433089366899D83a9f26A773D59ec7eCF30355e",
@@ -21702,7 +21693,7 @@ var background = (function() {
       "name": "Metal",
       "symbol": "(MTL)",
       "priceUsd": "0.5071",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xaaa9214f675316182eaa21c85f0ca99160cc3aaa",
@@ -21710,7 +21701,7 @@ var background = (function() {
       "name": "QANX Token",
       "symbol": "(QANX)",
       "priceUsd": "0.026",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xDA987c655ebC38C801DB64A8608bc1AA56Cd9a31",
@@ -21718,7 +21709,7 @@ var background = (function() {
       "name": "Synternet Token",
       "symbol": "(SYNT)",
       "priceUsd": "0.0669",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x57ab1ec28d129707052df4df418d58a2d46d5f51",
@@ -21726,7 +21717,7 @@ var background = (function() {
       "name": "Synth sUSD",
       "symbol": "(sUSD)",
       "priceUsd": "0.9955",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6033f7f88332b8db6ad452b7c6d5bb643990ae3f",
@@ -21734,7 +21725,7 @@ var background = (function() {
       "name": "Lisk",
       "symbol": "(LSK)",
       "priceUsd": "0.2135",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcc8fa225d80b9c7d42f96e9570156c65d6caaa25",
@@ -21742,7 +21733,7 @@ var background = (function() {
       "name": "Smooth Love Potion",
       "symbol": "(SLP)",
       "priceUsd": "0.0012",
-      "decimal": null
+      "decimal": 0
     },
     {
       "id": "0xace8e719899f6e91831b18ae746c9a965c2119f1",
@@ -21750,7 +21741,7 @@ var background = (function() {
       "name": "Ondo U.S. Dollar Token",
       "symbol": "(USDon)",
       "priceUsd": "1.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xD101dCC414F310268c37eEb4cD376CcFA507F571",
@@ -21758,7 +21749,7 @@ var background = (function() {
       "name": "ResearchCoin",
       "symbol": "(RSC)",
       "priceUsd": "0.3394",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0655977feb2f289a4ab78af67bab0d17aab84367",
@@ -21766,7 +21757,7 @@ var background = (function() {
       "name": "Savings crvUSD",
       "symbol": "(scrvUSD)",
       "priceUsd": "1.075",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x44f49ff0da2498bcb1d3dc7c0f999578f67fd8c6",
@@ -21774,7 +21765,7 @@ var background = (function() {
       "name": "Corn",
       "symbol": "(CORN)",
       "priceUsd": "0.0795",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x761d38e5ddf6ccf6cf7c55759d5210750b5d60f3",
@@ -21782,7 +21773,7 @@ var background = (function() {
       "name": "Dogelon",
       "symbol": "(ELON)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3991b07b2951a4300da8c76e7d2c7edde861fef3",
@@ -21790,7 +21781,7 @@ var background = (function() {
       "name": "UXLINK Token",
       "symbol": "(UXLINK)",
       "priceUsd": "0.0688",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x93a2db22b7c736b341c32ff666307f4a9ed910f5",
@@ -21798,7 +21789,7 @@ var background = (function() {
       "name": "Hyperlane",
       "symbol": "(HYPER)",
       "priceUsd": "0.1987",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xC4441c2BE5d8fA8126822B9929CA0b81Ea0DE38E",
@@ -21806,7 +21797,7 @@ var background = (function() {
       "name": "USUAL",
       "symbol": "(USUAL)",
       "priceUsd": "0.0321",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xed35af169af46a02ee13b9d79eb57d6d68c1749e",
@@ -21814,7 +21805,7 @@ var background = (function() {
       "name": "OMI Token",
       "symbol": "(OMI)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7d5121505149065b562c789a0145ed750e6e8cdd",
@@ -21822,7 +21813,7 @@ var background = (function() {
       "name": "Victoria VR",
       "symbol": "(VR)",
       "priceUsd": "0.005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x817162975186d4d53dbf5a7377dd45376e2d2fc5",
@@ -21830,7 +21821,7 @@ var background = (function() {
       "name": "Wrapped REACT",
       "symbol": "(REACT)",
       "priceUsd": "0.0999",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3f80B1c54Ae920Be41a77f8B902259D48cf24cCf",
@@ -21838,7 +21829,7 @@ var background = (function() {
       "name": "KERNEL",
       "symbol": "(KERNEL)",
       "priceUsd": "0.1662",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x23d7Ff057c696fEE679c60cEf61Fee6614218f04",
@@ -21846,7 +21837,7 @@ var background = (function() {
       "name": "Unipoly Coin",
       "symbol": "(UNP)",
       "priceUsd": "0.1398",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x419d0d8bdd9af5e606ae2232ed285aff190e711b",
@@ -21854,7 +21845,7 @@ var background = (function() {
       "name": "FunFair",
       "symbol": "(FUN)",
       "priceUsd": "0.0037",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x9d65ff81a3c488d585bbfb0bfe3c7707c7917f54",
@@ -21862,7 +21853,7 @@ var background = (function() {
       "name": "SSV Token",
       "symbol": "(SSV)",
       "priceUsd": "5.48",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x226bb599a12c826476e3a771454697ea52e9e220",
@@ -21870,7 +21861,7 @@ var background = (function() {
       "name": "Propy",
       "symbol": "(PRO)",
       "priceUsd": "0.6701",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x4274cD7277C7bb0806Bd5FE84b9aDAE466a8DA0a",
@@ -21878,7 +21869,7 @@ var background = (function() {
       "name": "YUSD",
       "symbol": "(YUSD)",
       "priceUsd": "1.002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xea26c4ac16d4a5a106820bc8aee85fd0b7b2b664",
@@ -21886,7 +21877,7 @@ var background = (function() {
       "name": "QuarkChain Token",
       "symbol": "(QKC)",
       "priceUsd": "0.0054",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6b0b3a982b4634ac68dd83a4dbf02311ce324181",
@@ -21894,7 +21885,7 @@ var background = (function() {
       "name": "Artificial Liquid Intelligence Token",
       "symbol": "(ALI)",
       "priceUsd": "0.0042",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x584bC13c7D411c00c01A62e8019472dE68768430",
@@ -21902,7 +21893,7 @@ var background = (function() {
       "name": "Hegic",
       "symbol": "(HEGIC)",
       "priceUsd": "0.0355",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xae12c5930881c53715b369cec7606b70d8eb229f",
@@ -21910,7 +21901,7 @@ var background = (function() {
       "name": "Coin98",
       "symbol": "(C98)",
       "priceUsd": "0.0379",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0f81001ef0a83ecce5ccebf63eb302c70a39a654",
@@ -21918,7 +21909,7 @@ var background = (function() {
       "name": "Dolomite",
       "symbol": "(DOLO)",
       "priceUsd": "0.0848",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9aab071b4129b083b01cb5a0cb513ce7eca26fa5",
@@ -21926,7 +21917,7 @@ var background = (function() {
       "name": "HUNT Token",
       "symbol": "(HUNT)",
       "priceUsd": "0.1883",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1a3496c18d558bd9c6c8f609e1b129f67ab08163",
@@ -21934,7 +21925,7 @@ var background = (function() {
       "name": "DEAPCOIN",
       "symbol": "(DEP)",
       "priceUsd": "0.0014",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xbe9F61555F50DD6167f2772e9CF7519790d96624",
@@ -21942,7 +21933,7 @@ var background = (function() {
       "name": "SX Network",
       "symbol": "(SX)",
       "priceUsd": "0.0695",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xba3335588d9403515223f109edc4eb7269a9ab5d",
@@ -21950,7 +21941,7 @@ var background = (function() {
       "name": "Gearbox",
       "symbol": "(GEAR)",
       "priceUsd": "0.0037",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xE95A203B1a91a908F9B9CE46459d101078c2c3cb",
@@ -21958,7 +21949,7 @@ var background = (function() {
       "name": "Ankr Staked ETH",
       "symbol": "(ankrETH)",
       "priceUsd": "4,642.20",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xB1D1eae60EEA9525032a6DCb4c1CE336a1dE71BE",
@@ -21966,7 +21957,7 @@ var background = (function() {
       "name": "Derive",
       "symbol": "(DRV)",
       "priceUsd": "0.0428",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xEeB4d8400AEefafC1B2953e0094134A887C76Bd8",
@@ -21974,7 +21965,7 @@ var background = (function() {
       "name": "Avail",
       "symbol": "(AVAIL)",
       "priceUsd": "0.0103",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x91Af0fBB28ABA7E31403Cb457106Ce79397FD4E6",
@@ -21982,7 +21973,7 @@ var background = (function() {
       "name": "Aergo",
       "symbol": "(AERGO)",
       "priceUsd": "0.0774",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xccc8cb5229b0ac8069c51fd58367fd1e622afd97",
@@ -21990,7 +21981,7 @@ var background = (function() {
       "name": "Gods Unchained",
       "symbol": "(GODS)",
       "priceUsd": "0.0925",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8248270620aa532e4d64316017be5e873e37cc09",
@@ -21998,7 +21989,7 @@ var background = (function() {
       "name": "DevvE",
       "symbol": "(DEVVE)",
       "priceUsd": "0.4164",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf6718b2701D4a6498eF77D7c152b2137Ab28b8A3",
@@ -22006,7 +21997,7 @@ var background = (function() {
       "name": "Lorenzo stBTC",
       "symbol": "(stBTC)",
       "priceUsd": "111,095.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x764a726d9ced0433a8d7643335919deb03a9a935",
@@ -22014,7 +22005,7 @@ var background = (function() {
       "name": "Pocket Network",
       "symbol": "(POKT)",
       "priceUsd": "0.0177",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x32353A6C91143bfd6C7d363B546e62a9A2489A20",
@@ -22022,7 +22013,7 @@ var background = (function() {
       "name": "Adventure Gold",
       "symbol": "(AGLD)",
       "priceUsd": "0.4119",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0f359fd18bda75e9c49bc027e7da59a4b01bf32a",
@@ -22030,7 +22021,7 @@ var background = (function() {
       "name": "Relend USDC",
       "symbol": "(reUSDC)",
       "priceUsd": "1.09",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xC22956c3CFeC3Ee9A9925abeE044F05Bc47f6632",
@@ -22038,7 +22029,7 @@ var background = (function() {
       "name": "Celo Dollar (Wormhole)",
       "symbol": "(cUSD)",
       "priceUsd": "0.9998",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xad3e3fc59dff318beceaab7d00eb4f68b1ecf195",
@@ -22046,7 +22037,7 @@ var background = (function() {
       "name": "Wrapped Celo USD",
       "symbol": "(wCUSD)",
       "priceUsd": "0.9998",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcfcecfe2bd2fed07a9145222e8a7ad9cf1ccd22a",
@@ -22054,7 +22045,7 @@ var background = (function() {
       "name": "Adshares",
       "symbol": "(ADS)",
       "priceUsd": "0.915",
-      "decimal": null
+      "decimal": 11
     },
     {
       "id": "0x0d86883faf4ffd7aeb116390af37746f45b6f378",
@@ -22062,7 +22053,7 @@ var background = (function() {
       "name": "Web 3 Dollar",
       "symbol": "(USD3)",
       "priceUsd": "1.066",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xaaaaaa20d9e0e2461697782ef11675f668207961",
@@ -22070,7 +22061,7 @@ var background = (function() {
       "name": "Aurora",
       "symbol": "(AURORA)",
       "priceUsd": "0.0542",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa43a7c62d56df036c187e1966c03e2799d8987ed",
@@ -22078,7 +22069,7 @@ var background = (function() {
       "name": "TruStake MATIC Vault Shares",
       "symbol": "(TruMATIC)",
       "priceUsd": "0.2135",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfd418e42783382E86Ae91e445406600Ba144D162",
@@ -22086,7 +22077,7 @@ var background = (function() {
       "name": "Zircuit",
       "symbol": "(ZRC)",
       "priceUsd": "0.0157",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5c8D0C48810FD37A0A824D074ee290E64f7A8Fa2",
@@ -22094,7 +22085,7 @@ var background = (function() {
       "name": "AVL",
       "symbol": "(AVL)",
       "priceUsd": "0.1349",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x85eee30c52b0b379b046fb0f85f4f3dc3009afec",
@@ -22102,7 +22093,7 @@ var background = (function() {
       "name": "KEEP Token",
       "symbol": "(KEEP)",
       "priceUsd": "0.0623",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xD0eC028a3D21533Fdd200838F39c85B03679285D",
@@ -22110,7 +22101,7 @@ var background = (function() {
       "name": "Newton",
       "symbol": "(NEWT)",
       "priceUsd": "0.1585",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x14feE680690900BA0ccCfC76AD70Fd1b95D10e16",
@@ -22118,7 +22109,7 @@ var background = (function() {
       "name": "PAAL AI",
       "symbol": "(PAAL)",
       "priceUsd": "0.038",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x9ce115f0341ae5dabc8b477b74e83db2018a6f42",
@@ -22126,7 +22117,7 @@ var background = (function() {
       "name": "HairDAO Token",
       "symbol": "(HAIR)",
       "priceUsd": "48.74",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x24a3d725c37a8d1a66eb87f0e5d07fe67c120035",
@@ -22134,7 +22125,7 @@ var background = (function() {
       "name": "Eden Token",
       "symbol": "(EDEN)",
       "priceUsd": "0.1828",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x826180541412D574cf1336d22c0C0a287822678A",
@@ -22142,7 +22133,7 @@ var background = (function() {
       "name": "Chainflip",
       "symbol": "(FLIP)",
       "priceUsd": "0.5005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xdab396ccf3d84cf2d07c4454e10c8a6f5b008d2b",
@@ -22150,7 +22141,7 @@ var background = (function() {
       "name": "Goldfinch",
       "symbol": "(GFI)",
       "priceUsd": "0.3571",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x61fac5f038515572d6f42d4bcb6b581642753d50",
@@ -22158,7 +22149,7 @@ var background = (function() {
       "name": "INFINIT",
       "symbol": "(IN)",
       "priceUsd": "0.1457",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5de8ab7e27f6e7a1fff3e5b337584aa43961beef",
@@ -22166,7 +22157,7 @@ var background = (function() {
       "name": "SmarDex Token",
       "symbol": "(SDEX)",
       "priceUsd": "0.0036",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x28d38df637db75533bd3f71426f3410a82041544",
@@ -22174,7 +22165,7 @@ var background = (function() {
       "name": "Prompt",
       "symbol": "(PROMPT)",
       "priceUsd": "0.0902",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x42bbfa2e77757c645eeaad1655e0911a7553efbc",
@@ -22182,7 +22173,7 @@ var background = (function() {
       "name": "Boba Token",
       "symbol": "(BOBA)",
       "priceUsd": "0.0667",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcf62f905562626cfcdd2261162a51fd02fc9c5b6",
@@ -22190,7 +22181,7 @@ var background = (function() {
       "name": "Staked Frax USD",
       "symbol": "(sfrxUSD)",
       "priceUsd": "1.17",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x43Dfc4159D86F3A37A5A4B3D4580b888ad7d4DDd",
@@ -22198,7 +22189,7 @@ var background = (function() {
       "name": "DODO bird",
       "symbol": "(DODO)",
       "priceUsd": "0.0326",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x84EAac1B2dc3f84D92Ff84c3ec205B1FA74671fC",
@@ -22206,7 +22197,7 @@ var background = (function() {
       "name": "Camp",
       "symbol": "(CAMP)",
       "priceUsd": "0.0155",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5b7533812759b45c2b44c19e320ba2cd2681b542",
@@ -22214,7 +22205,7 @@ var background = (function() {
       "name": "SingularityNET Token",
       "symbol": "(AGIX)",
       "priceUsd": "0.1207",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x4f9254c83eb525f9fcf346490bbb3ed28a81c667",
@@ -22222,7 +22213,7 @@ var background = (function() {
       "name": "CelerToken",
       "symbol": "(CELR)",
       "priceUsd": "0.0057",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x39aa39c021dfbae8fac545936693ac917d5e7563",
@@ -22230,7 +22221,7 @@ var background = (function() {
       "name": "Compound USD Coin",
       "symbol": "(cUSDC)",
       "priceUsd": "0.0253",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x9e46a38f5daabe8683e10793b06749eef7d733d1",
@@ -22238,7 +22229,7 @@ var background = (function() {
       "name": "Nectar",
       "symbol": "(NCT)",
       "priceUsd": "0.0168",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x95af4af910c28e8ece4512bfe46f1f33687424ce",
@@ -22246,7 +22237,7 @@ var background = (function() {
       "name": "Manyu",
       "symbol": "(MANYU)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xac51066d7bec65dc4589368da368b212745d63e8",
@@ -22254,7 +22245,7 @@ var background = (function() {
       "name": "ALICE",
       "symbol": "(ALICE)",
       "priceUsd": "0.3424",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x8DE5B80a0C1B02Fe4976851D030B36122dbb8624",
@@ -22262,7 +22253,7 @@ var background = (function() {
       "name": "VANRY",
       "symbol": "(VANRY)",
       "priceUsd": "0.016",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5e29CF3E3fEd4df50aCab95f8268e9ee26Ea36f2",
@@ -22270,7 +22261,7 @@ var background = (function() {
       "name": "Dacxi Coin",
       "symbol": "(DXI)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x77146784315ba81904d654466968e3a7c196d1f3",
@@ -22278,7 +22269,7 @@ var background = (function() {
       "name": "Treehouse",
       "symbol": "(TREE)",
       "priceUsd": "0.1985",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xef4461891dfb3ac8572ccf7c794664a8dd927945",
@@ -22286,7 +22277,7 @@ var background = (function() {
       "name": "WalletConnect",
       "symbol": "(WCT)",
       "priceUsd": "0.1662",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb4c6fedd984bc983b1a758d0875f1ea34f81a6af",
@@ -22294,7 +22285,7 @@ var background = (function() {
       "name": "OpenVPP",
       "symbol": "(OVPP)",
       "priceUsd": "0.0309",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xbdc7c08592ee4aa51d06c27ee23d5087d65adbcd",
@@ -22302,7 +22293,7 @@ var background = (function() {
       "name": "Lift Dollar",
       "symbol": "(USDL)",
       "priceUsd": "0.9982",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb3999f658c0391d94a37f7ff328f3fec942bcadc",
@@ -22310,7 +22301,7 @@ var background = (function() {
       "name": "Hashflow",
       "symbol": "(HFT)",
       "priceUsd": "0.0497",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8207c1ffc5b6804f6024322ccf34f29c3541ae26",
@@ -22318,7 +22309,7 @@ var background = (function() {
       "name": "OriginToken",
       "symbol": "(OGN)",
       "priceUsd": "0.0473",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xba50933c268f567bdc86e1ac131be072c6b0b71a",
@@ -22326,7 +22317,7 @@ var background = (function() {
       "name": "ARPA Token",
       "symbol": "(ARPA)",
       "priceUsd": "0.0198",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x430EF9263E76DAE63c84292C3409D61c598E9682",
@@ -22334,7 +22325,7 @@ var background = (function() {
       "name": "PYR Token",
       "symbol": "(PYR)",
       "priceUsd": "0.6724",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4c11249814f11b9346808179cf06e71ac328c1b5",
@@ -22342,7 +22333,7 @@ var background = (function() {
       "name": "Oraichain Token",
       "symbol": "(ORAI)",
       "priceUsd": "1.53",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xba5bde662c17e2adff1075610382b9b691296350",
@@ -22350,7 +22341,7 @@ var background = (function() {
       "name": "SuperRare",
       "symbol": "(RARE)",
       "priceUsd": "0.0359",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7448c7456a97769f6cd04f1e83a4a23ccdc46abd",
@@ -22358,7 +22349,7 @@ var background = (function() {
       "name": "Maverick Token",
       "symbol": "(MAV)",
       "priceUsd": "0.0389",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb6ee9668771a79be7967ee29a63d4184f8097143",
@@ -22366,7 +22357,7 @@ var background = (function() {
       "name": "CargoX",
       "symbol": "(CXO)",
       "priceUsd": "0.1751",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa9e8acf069c58aec8825542845fd754e41a9489a",
@@ -22374,7 +22365,7 @@ var background = (function() {
       "name": "pepeCoin",
       "symbol": "(pepecoin)",
       "priceUsd": "0.2695",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8143182a775C54578c8B7b3Ef77982498866945D",
@@ -22382,7 +22373,7 @@ var background = (function() {
       "name": "Wrapped QUIL",
       "symbol": "(wQUIL)",
       "priceUsd": "0.0315",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xba25b2281214300e4e649fead9a6d6acd25f1c0a",
@@ -22390,7 +22381,7 @@ var background = (function() {
       "name": "Tree",
       "symbol": "(TREE)",
       "priceUsd": "0.278",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc71b5f631354be6853efe9c3ab6b9590f8302e81",
@@ -22398,7 +22389,7 @@ var background = (function() {
       "name": "Polyhedra Network",
       "symbol": "(ZKJ)",
       "priceUsd": "0.0726",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x94314a14Df63779c99C0764a30e0CD22fA78fC0E",
@@ -22406,7 +22397,7 @@ var background = (function() {
       "name": "Epic Chain",
       "symbol": "(EPIC)",
       "priceUsd": "0.923",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8D6CeBD76f18E1558D4DB88138e2DeFB3909fAD6",
@@ -22414,7 +22405,7 @@ var background = (function() {
       "name": "Mai Stablecoin",
       "symbol": "(MAI)",
       "priceUsd": "0.998",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa0d69e286b938e21cbf7e51d71f6a4c8918f482f",
@@ -22422,7 +22413,7 @@ var background = (function() {
       "name": "Electronic Dollar",
       "symbol": "(eUSD)",
       "priceUsd": "1.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1ffefd8036409cb6d652bd610de465933b226917",
@@ -22430,7 +22421,7 @@ var background = (function() {
       "name": "Wrapped EVER",
       "symbol": "(WEVER)",
       "priceUsd": "0.0137",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x89A8c847f41C0dfA6c8B88638bACca8a0b777Da7",
@@ -22438,7 +22429,7 @@ var background = (function() {
       "name": "Elixir",
       "symbol": "(ELX)",
       "priceUsd": "0.1053",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8c15ef5b4b21951d50e53e4fbda8298ffad25057",
@@ -22446,7 +22437,7 @@ var background = (function() {
       "name": "Function X",
       "symbol": "(FX)",
       "priceUsd": "0.4076",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x66fd8de541c0594b4dccdfc13bf3a390e50d3afd",
@@ -22454,7 +22445,7 @@ var background = (function() {
       "name": "Turtle",
       "symbol": "(TURTLE)",
       "priceUsd": "0.1731",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x24d7ad9402717f429a81925fe7643b78918eda8b",
@@ -22462,7 +22453,7 @@ var background = (function() {
       "name": "XION",
       "symbol": "(XION)",
       "priceUsd": "0.6331",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x31c8eacbffdd875c74b94b077895bd78cf1e64a3",
@@ -22470,7 +22461,7 @@ var background = (function() {
       "name": "Radicle",
       "symbol": "(RAD)",
       "priceUsd": "0.5155",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xde2f7766c8bf14ca67193128535e5c7454f8387c",
@@ -22478,7 +22469,7 @@ var background = (function() {
       "name": "Metadium",
       "symbol": "(META)",
       "priceUsd": "0.0154",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb64ef51c888972c908cfacf59b47c1afbc0ab8ac",
@@ -22486,7 +22477,7 @@ var background = (function() {
       "name": "Storj",
       "symbol": "(STORJ)",
       "priceUsd": "0.1798",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xC210B2cB65ed3484892167F5e05F7ab496Ab0598",
@@ -22494,7 +22485,7 @@ var background = (function() {
       "name": "Bridged LUKSO (Hyperlane)",
       "symbol": "(LYX)",
       "priceUsd": "0.84",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4d1C297d39C5c1277964D0E3f8Aa901493664530",
@@ -22502,7 +22493,7 @@ var background = (function() {
       "name": "PUFFER",
       "symbol": "(PUFFER)",
       "priceUsd": "0.0848",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4339bEFb55cfa65344eF6F4bb7F05fAE3458670A",
@@ -22510,7 +22501,7 @@ var background = (function() {
       "name": "Isik Coin",
       "symbol": "(ISIKC)",
       "priceUsd": "0.2549",
-      "decimal": null
+      "decimal": 4
     },
     {
       "id": "0x2d8ea194902bc55431420bd26be92b0782dce91d",
@@ -22518,7 +22509,7 @@ var background = (function() {
       "name": "ZNDToken",
       "symbol": "(ZND)",
       "priceUsd": "0.1638",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x73d7c860998ca3c01ce8c808f5577d94d545d1b4",
@@ -22526,7 +22517,7 @@ var background = (function() {
       "name": "Ixs Token",
       "symbol": "(IXS)",
       "priceUsd": "0.1392",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x77fba179c79de5b7653f68b5039af940ada60ce0",
@@ -22534,7 +22525,7 @@ var background = (function() {
       "name": "Ampleforth Governance",
       "symbol": "(FORTH)",
       "priceUsd": "2.17",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x06B964d96f5dCF7Eae9d7C559B09EDCe244d4B8E",
@@ -22542,7 +22533,7 @@ var background = (function() {
       "name": "USUALX",
       "symbol": "(USUALX)",
       "priceUsd": "0.0507",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x000000fa00b200406de700041cfc6b19bbfb4d13",
@@ -22550,7 +22541,7 @@ var background = (function() {
       "name": "Towns",
       "symbol": "(TOWNS)",
       "priceUsd": "0.0118",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xFeDC5f4a6c38211c1338aa411018DFAf26612c08",
@@ -22558,7 +22549,7 @@ var background = (function() {
       "name": "SPDR S&P 500 ETF (Ondo Tokenized)",
       "symbol": "(SPYon)",
       "priceUsd": "674.55",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x49fb8ad7578148e17c3ef0c344ce23a66ed372c4",
@@ -22566,7 +22557,7 @@ var background = (function() {
       "name": "tao.bot",
       "symbol": "(TAOBOT)",
       "priceUsd": "0.3076",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x657d9aba1dbb59e53f9f3ecaa878447dcfc96dcb",
@@ -22574,7 +22565,7 @@ var background = (function() {
       "name": "ynETH MAX",
       "symbol": "(ynETHx)",
       "priceUsd": "4,173.87",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4c19596f5aaff459fa38b0f7ed92f11ae6543784",
@@ -22582,7 +22573,7 @@ var background = (function() {
       "name": "TrueFi",
       "symbol": "(TRU)",
       "priceUsd": "0.0183",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xec67005c4e498ec7f55e092bd1d35cbc47c91892",
@@ -22590,7 +22581,7 @@ var background = (function() {
       "name": "Melon Token",
       "symbol": "(MLN)",
       "priceUsd": "8.1033",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4575f41308EC1483f3d399aa9a2826d74Da13Deb",
@@ -22598,7 +22589,7 @@ var background = (function() {
       "name": "Orchid",
       "symbol": "(OXT)",
       "priceUsd": "0.0407",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfb7b4564402e5500db5bb6d63ae671302777c75a",
@@ -22606,7 +22597,7 @@ var background = (function() {
       "name": "DEXTools",
       "symbol": "(DEXT)",
       "priceUsd": "0.3399",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0000000000c5dc95539589fbd24be07c6c14eca4",
@@ -22614,7 +22605,7 @@ var background = (function() {
       "name": "Milady Cult Coin",
       "symbol": "(CULT)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x41545f8b9472D758bB669ed8EaEEEcD7a9C4Ec29",
@@ -22622,7 +22613,7 @@ var background = (function() {
       "name": "Forta",
       "symbol": "(FORT)",
       "priceUsd": "0.0381",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x08dcb9b5989fb09ef80e85567ec1f49577a70d29",
@@ -22630,7 +22621,7 @@ var background = (function() {
       "name": "Arena-Z",
       "symbol": "(A2Z)",
       "priceUsd": "0.0039",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5651fA7a726B9Ec0cAd00Ee140179912B6E73599",
@@ -22638,7 +22629,7 @@ var background = (function() {
       "name": "OORT",
       "symbol": "(OORT)",
       "priceUsd": "0.0382",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x22fc5a29bd3d6cce19a06f844019fd506fce4455",
@@ -22646,7 +22637,7 @@ var background = (function() {
       "name": "Equilibria Pendle",
       "symbol": "(ePendle)",
       "priceUsd": "2.81",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x178c820f862b14f316509ec36b13123da19a6054",
@@ -22654,7 +22645,7 @@ var background = (function() {
       "name": "Energy Web Token Bridged",
       "symbol": "(EWTB)",
       "priceUsd": "0.7871",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4afc4522E896aeaCc83eA5322708aB64A9DE5d1D",
@@ -22662,7 +22653,7 @@ var background = (function() {
       "name": "COQINU",
       "symbol": "(COQ)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x420FcA0121DC28039145009570975747295f2329",
@@ -22670,7 +22661,7 @@ var background = (function() {
       "name": "COQINU",
       "symbol": "(COQ)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1c48f86ae57291f7686349f12601910bd8d470bb",
@@ -22678,7 +22669,7 @@ var background = (function() {
       "name": "USDK",
       "symbol": "(USDK)",
       "priceUsd": "0.8121",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x940a2db1b7008b6c776d4faaca729d6d4a4aa551",
@@ -22686,7 +22677,7 @@ var background = (function() {
       "name": "Dusk Network",
       "symbol": "(DUSK)",
       "priceUsd": "0.0463",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf09dea9375ecd3500c565973d21822f0383f1099",
@@ -22694,7 +22685,7 @@ var background = (function() {
       "name": "Impossible Decentralized Incubat",
       "symbol": "(IDIA)",
       "priceUsd": "0.0337",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0b15ddf19d47e6a86a56148fb4afffc6929bcb89",
@@ -22702,7 +22693,7 @@ var background = (function() {
       "name": "Impossible Decentralized Incubator Access Token",
       "symbol": "(IDIA)",
       "priceUsd": "0.0337",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4dc3643dbc642b72c158e7f3d2ff232df61cb6ce",
@@ -22710,7 +22701,7 @@ var background = (function() {
       "name": "Amber",
       "symbol": "(AMB)",
       "priceUsd": "0.0081",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2781246fe707bb15cee3e5ea354e2154a2877b16",
@@ -22718,7 +22709,7 @@ var background = (function() {
       "name": "ELYSIA",
       "symbol": "(EL)",
       "priceUsd": "0.0033",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf970706063b7853877f39515c96932d49d5ac9cd",
@@ -22726,7 +22717,7 @@ var background = (function() {
       "name": "Yala Token",
       "symbol": "(YALA)",
       "priceUsd": "0.0921",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x88909d489678dd17aa6d9609f89b0419bf78fd9a",
@@ -22734,7 +22725,7 @@ var background = (function() {
       "name": "Layer3",
       "symbol": "(L3)",
       "priceUsd": "0.0243",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x221657776846890989a759ba2973e427dff5c9bb",
@@ -22742,7 +22733,7 @@ var background = (function() {
       "name": "Reputation",
       "symbol": "(REPv2)",
       "priceUsd": "2.0464",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x04e69ff14a86e1ca9a155a8563e95887973ee175",
@@ -22750,7 +22741,7 @@ var background = (function() {
       "name": "AITV",
       "symbol": "(AITV)",
       "priceUsd": "0.0894",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x888888848b652b3e3a0f34c96e00eec0f3a23f72",
@@ -22758,7 +22749,7 @@ var background = (function() {
       "name": "Alien Worlds Trilium",
       "symbol": "(TLM)",
       "priceUsd": "0.0036",
-      "decimal": null
+      "decimal": 4
     },
     {
       "id": "0x137dDB47Ee24EaA998a535Ab00378d6BFa84F893",
@@ -22766,7 +22757,7 @@ var background = (function() {
       "name": "Radiant",
       "symbol": "(RDNT)",
       "priceUsd": "0.0172",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2e44f3f609ff5aa4819b323fd74690f07c3607c4",
@@ -22774,7 +22765,7 @@ var background = (function() {
       "name": "PinLink",
       "symbol": "(Pin)",
       "priceUsd": "0.2778",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf5581dfefd8fb0e4aec526be659cfab1f8c781da",
@@ -22782,7 +22773,7 @@ var background = (function() {
       "name": "HOPR Token",
       "symbol": "(HOPR)",
       "priceUsd": "0.041",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf9902EdfCa4F49DcaEBC335C73aEbD82C79C2886",
@@ -22790,7 +22781,7 @@ var background = (function() {
       "name": "ADO Protocol",
       "symbol": "(ADO)",
       "priceUsd": "0.0551",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1e053d89e08c24aa2ce5c5b4206744dc2d7bd8f5",
@@ -22798,7 +22789,7 @@ var background = (function() {
       "name": "ETH-Peg Thunder Token",
       "symbol": "(TT)",
       "priceUsd": "0.0017",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xEaE00D6F9B16Deb1BD584c7965e4c7d762f178a1",
@@ -22806,7 +22797,7 @@ var background = (function() {
       "name": "XBorg Token",
       "symbol": "(XBG)",
       "priceUsd": "0.1011",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6c8c6b02e7b2be14d4fa6022dfd6d75921d90e4e",
@@ -22814,7 +22805,7 @@ var background = (function() {
       "name": "Compound Basic Attention Token",
       "symbol": "(cBAT)",
       "priceUsd": "0.0035",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x79f05c263055ba20ee0e814acd117c20caa10e0c",
@@ -22822,7 +22813,7 @@ var background = (function() {
       "name": "Ice",
       "symbol": "(ICE)",
       "priceUsd": "0.0032",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xacd2c239012d17beb128b0944d49015104113650",
@@ -22830,7 +22821,7 @@ var background = (function() {
       "name": "KarratCoin",
       "symbol": "(KARRAT)",
       "priceUsd": "0.0299",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x628a3b2e302c7e896acc432d2d0dd22b6cb9bc88",
@@ -22838,7 +22829,7 @@ var background = (function() {
       "name": "LimeWire Token",
       "symbol": "(LMWR)",
       "priceUsd": "0.0584",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5d3a536E4D6DbD6114cc1Ead35777bAB948E3643",
@@ -22846,7 +22837,7 @@ var background = (function() {
       "name": "Compound Dai",
       "symbol": "(cDAI)",
       "priceUsd": "0.025",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x93ed3fbe21207ec2e8f2d3c3de6e058cb73bc04d",
@@ -22854,7 +22845,7 @@ var background = (function() {
       "name": "Pinakion",
       "symbol": "(PNK)",
       "priceUsd": "0.0295",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x62cA254a363dc3c748e7E955c20447aB5bF06fF7",
@@ -22862,7 +22853,7 @@ var background = (function() {
       "name": "iShares Core S&P 500 ETF (Ondo Tokenized)",
       "symbol": "(IVVon)",
       "priceUsd": "681.82",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2565ae0385659badcada1031db704442e1b69982",
@@ -22870,7 +22861,7 @@ var background = (function() {
       "name": "ASSEMBLE",
       "symbol": "(ASM)",
       "priceUsd": "0.0141",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x09db87a538bd693e9d08544577d5ccfaa6373a48",
@@ -22878,7 +22869,7 @@ var background = (function() {
       "name": "ynETH",
       "symbol": "(ynETH)",
       "priceUsd": "3,910.66",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8bbfe65e31b348cd823c62e02ad8c19a84dd0dab",
@@ -22886,7 +22877,7 @@ var background = (function() {
       "name": "Moss Coin",
       "symbol": "(MOC)",
       "priceUsd": "0.0482",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xbee20b9df360b8442534ed8059f3e5baeeb74eaf",
@@ -22894,7 +22885,7 @@ var background = (function() {
       "name": "Wrapped MOC",
       "symbol": "(WMOC)",
       "priceUsd": "0.0482",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x992651bfeb9a0dcc4457610e284ba66d86489d4d",
@@ -22902,7 +22893,7 @@ var background = (function() {
       "name": "iShares 20+ Year Treasury Bond ETF (Ondo Tokenized)",
       "symbol": "(TLTon)",
       "priceUsd": "92.33",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x35e78b3982E87ecfD5b3f3265B601c046cDBe232",
@@ -22910,7 +22901,7 @@ var background = (function() {
       "name": "SideShift Token",
       "symbol": "(XAI)",
       "priceUsd": "0.1352",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x73968b9a57c6e53d41345fd57a6e6ae27d6cdb2f",
@@ -22918,7 +22909,7 @@ var background = (function() {
       "name": "Stake DAO Token",
       "symbol": "(SDT)",
       "priceUsd": "0.3104",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2a9bDCFF37aB68B95A53435ADFd8892e86084F93",
@@ -22926,7 +22917,7 @@ var background = (function() {
       "name": "Alpha Quark Token",
       "symbol": "(AQT)",
       "priceUsd": "0.7646",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfd09911130e6930bf87f2b0554c44f400bd80d3e",
@@ -22934,7 +22925,7 @@ var background = (function() {
       "name": "Ethix",
       "symbol": "(ETHIX)",
       "priceUsd": "0.2899",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0b6f3ea2814f3fff804ba5d5c237aebbc364fba9",
@@ -22942,7 +22933,7 @@ var background = (function() {
       "name": "Unagi Token",
       "symbol": "(UNA)",
       "priceUsd": "0.0304",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x590830dfdf9a3f68afcdde2694773debdf267774",
@@ -22950,7 +22941,7 @@ var background = (function() {
       "name": "Giza",
       "symbol": "(GIZA)",
       "priceUsd": "0.1128",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x94a8b4EE5CD64C79D0Ee816f467EA73009f51aA0",
@@ -22958,7 +22949,7 @@ var background = (function() {
       "name": "Realio Network",
       "symbol": "(RIO)",
       "priceUsd": "0.2028",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x81f8f0bb1cb2a06649e51913a151f0e7ef6fa321",
@@ -22966,7 +22957,7 @@ var background = (function() {
       "name": "VitaDAO Token",
       "symbol": "(VITA)",
       "priceUsd": "0.7862",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa91ac63d040deb1b7a5e4d4134ad23eb0ba07e14",
@@ -22974,7 +22965,7 @@ var background = (function() {
       "name": "Bella",
       "symbol": "(BEL)",
       "priceUsd": "0.2528",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xecedb6f8108b9f7bbf499da843dced6c2bb6e270",
@@ -22982,7 +22973,7 @@ var background = (function() {
       "name": "unstable coin",
       "symbol": "(USDUC)",
       "priceUsd": "0.0202",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x30d20208d987713f46dfd34ef128bb16c404d10f",
@@ -22990,7 +22981,7 @@ var background = (function() {
       "name": "Stader",
       "symbol": "(SD)",
       "priceUsd": "0.3784",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x36ac219f90f5A6A3C77f2a7B660E3cC701f68e25",
@@ -22998,7 +22989,7 @@ var background = (function() {
       "name": "CoinMetro Token",
       "symbol": "(XCM)",
       "priceUsd": "0.0664",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x817bbdbc3e8a1204f3691d14bb44992841e3db35",
@@ -23006,7 +22997,7 @@ var background = (function() {
       "name": "CudosToken",
       "symbol": "(CUDOS)",
       "priceUsd": "0.0027",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xde30da39c46104798bb5aa3fe8b9e0e1f348163f",
@@ -23014,7 +23005,7 @@ var background = (function() {
       "name": "Gitcoin",
       "symbol": "(GTC)",
       "priceUsd": "0.2058",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xF8F173E20e15f3b6CB686FB64724D370689De083",
@@ -23022,7 +23013,7 @@ var background = (function() {
       "name": "Heima",
       "symbol": "(HEI)",
       "priceUsd": "0.2474",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1b2b24bb39c20cb2cd9704b3e68f3d6a57ab3747",
@@ -23030,7 +23021,7 @@ var background = (function() {
       "name": "Wrapped IRON",
       "symbol": "(wIRON)",
       "priceUsd": "0.2926",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x53c8395465a84955c95159814461466053dedede",
@@ -23038,7 +23029,7 @@ var background = (function() {
       "name": "DeGate Token",
       "symbol": "(DG)",
       "priceUsd": "0.0503",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1a7e4e63778b4f12a199c062f3efdd288afcbce8",
@@ -23046,7 +23037,7 @@ var background = (function() {
       "name": "EURA (previously agEUR)",
       "symbol": "(EURA)",
       "priceUsd": "1.17",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xDd66781D0E9a08D4FBb5eC7BAc80B691BE27F21D",
@@ -23054,7 +23045,7 @@ var background = (function() {
       "name": "AxonDAO Governance Token",
       "symbol": "(AXGT)",
       "priceUsd": "0.0417",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xec6432b90e7fd4d9f872cc5c781f05b617db861e",
@@ -23062,7 +23053,7 @@ var background = (function() {
       "name": "DEL",
       "symbol": "(DEL)",
       "priceUsd": "0.0017",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x80122c6a83c8202ea365233363d3f4837d13e888",
@@ -23070,7 +23061,7 @@ var background = (function() {
       "name": "Messier",
       "symbol": "(M87)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x41d5d79431a913c4ae7d69a668ecdfe5ff9dfb68",
@@ -23078,7 +23069,7 @@ var background = (function() {
       "name": "Inverse DAO",
       "symbol": "(INV)",
       "priceUsd": "32.04",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xdbdb4d16eda451d0503b854cf79d55697f90c8df",
@@ -23086,7 +23077,7 @@ var background = (function() {
       "name": "Alchemix",
       "symbol": "(ALCX)",
       "priceUsd": "7.63",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x431ad2ff6a9c365805ebad47ee021148d6f7dbe0",
@@ -23094,7 +23085,7 @@ var background = (function() {
       "name": "dForce",
       "symbol": "(DF)",
       "priceUsd": "0.019",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6c76de483f1752ac8473e2b4983a873991e70da7",
@@ -23102,7 +23093,7 @@ var background = (function() {
       "name": "BTR token",
       "symbol": "(BTR)",
       "priceUsd": "0.0728",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe1bad922f84b198a08292fb600319300ae32471b",
@@ -23110,7 +23101,7 @@ var background = (function() {
       "name": "[FCT] FirmaChain Token",
       "symbol": "(FCT)",
       "priceUsd": "0.0178",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcdcfc0f66c522fd086a1b725ea3c0eeb9f9e8814",
@@ -23118,7 +23109,7 @@ var background = (function() {
       "name": "Aurora DAO",
       "symbol": "(AURA)",
       "priceUsd": "0.0193",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb705268213d593b8fd88d3fdeff93aff5cbdcfae",
@@ -23126,7 +23117,7 @@ var background = (function() {
       "name": "IDEX Token",
       "symbol": "(IDEX)",
       "priceUsd": "0.0193",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x259338656198ec7a76c729514d3cb45dfbf768a1",
@@ -23134,7 +23125,7 @@ var background = (function() {
       "name": "Resolv",
       "symbol": "(RESOLV)",
       "priceUsd": "0.058",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0e397938C1Aa0680954093495B70A9F5e2249aBa",
@@ -23142,7 +23133,7 @@ var background = (function() {
       "name": "Invesco QQQ (Ondo Tokenized)",
       "symbol": "(QQQon)",
       "priceUsd": "616.14",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc56C7A0eAA804f854B536A5F3D5f49D2EC4B12b8",
@@ -23150,7 +23141,7 @@ var background = (function() {
       "name": "GameStop",
       "symbol": "(GME)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x292fcdd1b104de5a00250febba9bc6a5092a0076",
@@ -23158,7 +23149,7 @@ var background = (function() {
       "name": "HashAI",
       "symbol": "(HashAI)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x12bb890508c125661e03b09ec06e404bc9289040",
@@ -23166,7 +23157,7 @@ var background = (function() {
       "name": "Radio Caca V2",
       "symbol": "(RACA)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xbaac2b4491727d78d2b78815144570b9f2fe8899",
@@ -23174,7 +23165,7 @@ var background = (function() {
       "name": "The Doge NFT",
       "symbol": "(DOG)",
       "priceUsd": "0.0013",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x72e5390edb7727e3d4e3436451dadaff675dbcc0",
@@ -23182,7 +23173,7 @@ var background = (function() {
       "name": "Hanu Yokia",
       "symbol": "(HANU)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 12
     },
     {
       "id": "0x675B68AA4d9c2d3BB3F0397048e62E6B7192079c",
@@ -23190,7 +23181,7 @@ var background = (function() {
       "name": "FUEL",
       "symbol": "(FUEL)",
       "priceUsd": "0.0029",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x560363bda52bc6a44ca6c8c9b4a5fadbda32fa60",
@@ -23198,7 +23189,7 @@ var background = (function() {
       "name": "SeedifyFund",
       "symbol": "(SFUND)",
       "priceUsd": "0.2041",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0f51bb10119727a7e5ea3538074fb341f56b09ad",
@@ -23206,7 +23197,7 @@ var background = (function() {
       "name": "DAO Maker",
       "symbol": "(DAO)",
       "priceUsd": "0.0892",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4af322Ff4A6f2858F6B51E546B9EC499654493C5",
@@ -23214,7 +23205,7 @@ var background = (function() {
       "name": "Orbiter Token",
       "symbol": "(OBT)",
       "priceUsd": "0.0035",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa9d54f37ebb99f83b603cc95fc1a5f3907aaccfd",
@@ -23222,7 +23213,7 @@ var background = (function() {
       "name": "Pikachu",
       "symbol": "(PIKA)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb90b2a35c65dbc466b04240097ca756ad2005295",
@@ -23230,7 +23221,7 @@ var background = (function() {
       "name": "BOBO",
       "symbol": "(BOBO)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa2120b9e674d3fc3875f415a7df52e382f141225",
@@ -23238,7 +23229,7 @@ var background = (function() {
       "name": "Automata",
       "symbol": "(ATA)",
       "priceUsd": "0.0297",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0f2d719407fdbeff09d87557abb7232601fd9f29",
@@ -23246,7 +23237,7 @@ var background = (function() {
       "name": "Synapse",
       "symbol": "(SYN)",
       "priceUsd": "0.079",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x90cE5720c17587D28E4Af120ae2d313B3BAD1722",
@@ -23254,7 +23245,7 @@ var background = (function() {
       "name": "Overtime DAO Token",
       "symbol": "(OVER)",
       "priceUsd": "0.2763",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd26114cd6EE289AccF82350c8d8487fedB8A0C07",
@@ -23262,7 +23253,7 @@ var background = (function() {
       "name": "OMG Network",
       "symbol": "(OMG)",
       "priceUsd": "0.123",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf2b2f7b47715256ce4ea43363a867fdce9353e3a",
@@ -23270,7 +23261,7 @@ var background = (function() {
       "name": "Bitgert",
       "symbol": "(BRISE)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xcbb8f1bda10b9696c57e13bc128fe674769dcec0",
@@ -23278,7 +23269,7 @@ var background = (function() {
       "name": "MOR",
       "symbol": "(MOR)",
       "priceUsd": "2.95",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xaa5b0fb7fa0ba99ad615cff4b7cc2106275efa54",
@@ -23286,7 +23277,7 @@ var background = (function() {
       "name": "PlatON LAT",
       "symbol": "(LAT)",
       "priceUsd": "0.0026",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6055Dc6Ff1077eebe5e6D2BA1a1f53d7Ef8430dE",
@@ -23294,7 +23285,7 @@ var background = (function() {
       "name": "Eclipse",
       "symbol": "(ES)",
       "priceUsd": "0.1132",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x70e8de73ce538da2beed35d14187f6959a8eca96",
@@ -23302,7 +23293,7 @@ var background = (function() {
       "name": "XSGD",
       "symbol": "(XSGD)",
       "priceUsd": "0.7699",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x2e9d63788249371f1dfc918a52f8d799f4a38c94",
@@ -23310,7 +23301,7 @@ var background = (function() {
       "name": "Tokemak",
       "symbol": "(TOKE)",
       "priceUsd": "0.2037",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9ff58067Bd8D239000010c154C6983A325Df138E",
@@ -23318,7 +23309,7 @@ var background = (function() {
       "name": "Propchain Token",
       "symbol": "(PROPC)",
       "priceUsd": "0.3951",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5fab9761d60419c9eeebe3915a8fa1ed7e8d2e1b",
@@ -23326,7 +23317,7 @@ var background = (function() {
       "name": "Dimo",
       "symbol": "(DIMO)",
       "priceUsd": "0.0414",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x590f820444fa3638e022776752c5eef34e2f89a6",
@@ -23334,7 +23325,7 @@ var background = (function() {
       "name": "Alephium (AlphBridge)",
       "symbol": "(ALPH)",
       "priceUsd": "0.1345",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x80c62fe4487e1351b47ba49809ebd60ed085bf52",
@@ -23342,7 +23333,7 @@ var background = (function() {
       "name": "Clover",
       "symbol": "(CLV)",
       "priceUsd": "0.0134",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb753428af26e81097e7fd17f40c88aaa3e04902c",
@@ -23350,7 +23341,7 @@ var background = (function() {
       "name": "Spice",
       "symbol": "(SFI)",
       "priceUsd": "201.40",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0abdace70d3790235af448c88547603b945604ea",
@@ -23358,7 +23349,7 @@ var background = (function() {
       "name": "district0x",
       "symbol": "(DNT)",
       "priceUsd": "0.0214",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xA0Ef786Bf476fE0810408CaBA05E536aC800ff86",
@@ -23366,7 +23357,7 @@ var background = (function() {
       "name": "Myria",
       "symbol": "(MYRIA)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xbC396689893D065F41bc2C6EcbeE5e0085233447",
@@ -23374,7 +23365,7 @@ var background = (function() {
       "name": "Perpetual",
       "symbol": "(PERP)",
       "priceUsd": "0.2195",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x88800092ff476844f74dc2fc427974bbee2794ae",
@@ -23382,7 +23373,7 @@ var background = (function() {
       "name": "Ambire Wallet",
       "symbol": "(WALLET)",
       "priceUsd": "0.022",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3472A5A71965499acd81997a54BBA8D852C6E53d",
@@ -23390,7 +23381,7 @@ var background = (function() {
       "name": "Badger",
       "symbol": "(BADGER)",
       "priceUsd": "0.7908",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3F382DbD960E3a9bbCeaE22651E88158d2791550",
@@ -23398,7 +23389,7 @@ var background = (function() {
       "name": "Aavegotchi GHST Token",
       "symbol": "(GHST)",
       "priceUsd": "0.308",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5cf04716ba20127f1e2297addcf4b5035000c9eb",
@@ -23406,7 +23397,7 @@ var background = (function() {
       "name": "NKN",
       "symbol": "(NKN)",
       "priceUsd": "0.0198",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x358d94b5b2f147d741088803d932acb566acb7b6",
@@ -23414,7 +23405,7 @@ var background = (function() {
       "name": "rSWELL",
       "symbol": "(rSWELL)",
       "priceUsd": "0.0059",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1F57da732A77636D913C9a75d685B26CC85DCC3A",
@@ -23422,7 +23413,7 @@ var background = (function() {
       "name": "OPENLOOT",
       "symbol": "(OL)",
       "priceUsd": "0.0201",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x32B77729cD87F1EF2bEa4C650c16f89f08472c69",
@@ -23430,7 +23421,7 @@ var background = (function() {
       "name": "DeBoxToken",
       "symbol": "(BOX)",
       "priceUsd": "0.0383",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x391cF4b21F557c935C7f670218Ef42C21bd8d686",
@@ -23438,7 +23429,7 @@ var background = (function() {
       "name": "Morphware",
       "symbol": "(XMW)",
       "priceUsd": "0.0197",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x289Ff00235D2b98b0145ff5D4435d3e92f9540a6",
@@ -23446,7 +23437,7 @@ var background = (function() {
       "name": "Book of Ethereum",
       "symbol": "(BOOE)",
       "priceUsd": "0.1595",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa0246c9032bC3A600820415aE600c6388619A14D",
@@ -23454,7 +23445,7 @@ var background = (function() {
       "name": "FARM Reward Token",
       "symbol": "(FARM)",
       "priceUsd": "22.50",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x478d742e1c7ed2a8883da95e6a5d6b41f2b8545d",
@@ -23462,7 +23453,7 @@ var background = (function() {
       "name": "GALEON",
       "symbol": "(GALEON)",
       "priceUsd": "0.02",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd46ba6d942050d489dbd938a2c909a5d5039a161",
@@ -23470,7 +23461,7 @@ var background = (function() {
       "name": "Ampleforth",
       "symbol": "(AMPL)",
       "priceUsd": "1.26",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x76e222b07c53d28b89b0bac18602810fc22b49a8",
@@ -23478,7 +23469,7 @@ var background = (function() {
       "name": "Joe Coin",
       "symbol": "(JOE)",
       "priceUsd": "0.015",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xff742d05420b6aca4481f635ad8341f81a6300c2",
@@ -23486,7 +23477,7 @@ var background = (function() {
       "name": "AscendEX token",
       "symbol": "(ASD)",
       "priceUsd": "0.0227",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcca0c9c383076649604eE31b20248BC04FdF61cA",
@@ -23494,7 +23485,7 @@ var background = (function() {
       "name": "BitMax token",
       "symbol": "(BTMX)",
       "priceUsd": "0.0227",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x644192291cc835a93d6330b24ea5f5fedd0eef9e",
@@ -23502,7 +23493,7 @@ var background = (function() {
       "name": "AllianceBlock Nexera Token",
       "symbol": "(NXRA)",
       "priceUsd": "0.0141",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcb86c6a22cb56b6cf40cafedb06ba0df188a416e",
@@ -23510,7 +23501,7 @@ var background = (function() {
       "name": "inSure",
       "symbol": "(SURE)",
       "priceUsd": "0.0006",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7ABc8A5768E6bE61A6c693a6e4EAcb5B60602C4D",
@@ -23518,7 +23509,7 @@ var background = (function() {
       "name": "Covalent X Token",
       "symbol": "(CXT)",
       "priceUsd": "0.0156",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1bbe973bef3a977fc51cbed703e8ffdefe001fed",
@@ -23526,7 +23517,7 @@ var background = (function() {
       "name": "PORTAL",
       "symbol": "(PORTAL)",
       "priceUsd": "0.0255",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0a5e677a6a24b2f1a2bf4f3bffc443231d2fdec8",
@@ -23534,7 +23525,7 @@ var background = (function() {
       "name": "dForce USD",
       "symbol": "(USX)",
       "priceUsd": "0.9594",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc86d054809623432210c107af2e3f619dcfbf652",
@@ -23542,7 +23533,7 @@ var background = (function() {
       "name": "SENTINEL PROTOCOL",
       "symbol": "(UPP)",
       "priceUsd": "0.0292",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc2544a32872a91f4a553b404c6950e89de901fdb",
@@ -23550,7 +23541,7 @@ var background = (function() {
       "name": "Frax Price Index Share",
       "symbol": "(FPIS)",
       "priceUsd": "0.4001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfa704148d516b209d52c2d75f239274c8f8eaf1a",
@@ -23558,7 +23549,7 @@ var background = (function() {
       "name": "wOCTA",
       "symbol": "(wOCTA)",
       "priceUsd": "0.3582",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x45510db2481353178db5abb87c96805fadad0724",
@@ -23566,7 +23557,7 @@ var background = (function() {
       "name": "FUCK THE MATRIX",
       "symbol": "(FTMX)",
       "priceUsd": "0.0587",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xF1A7000000950C7ad8Aff13118Bb7aB561A448ee",
@@ -23574,7 +23565,7 @@ var background = (function() {
       "name": "Flayer",
       "symbol": "(FLAY)",
       "priceUsd": "0.0244",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xFEFf7a377A86462F5a2A872009722C154707F09e",
@@ -23582,7 +23573,7 @@ var background = (function() {
       "name": "iShares Core MSCI EAFE ETF (Ondo Tokenized)",
       "symbol": "(IEFAon)",
       "priceUsd": "88.69",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xADE00C28244d5CE17D72E40330B1c318cD12B7c3",
@@ -23590,7 +23581,7 @@ var background = (function() {
       "name": "AdEx",
       "symbol": "(ADX)",
       "priceUsd": "0.0987",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xdddddd4301a082e62e84e43f474f044423921918",
@@ -23598,7 +23589,7 @@ var background = (function() {
       "name": "DeversiFi Token",
       "symbol": "(DVF)",
       "priceUsd": "0.6029",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3dc8e2d80b6215a1bccae4d38715c3520581e77c",
@@ -23606,7 +23597,7 @@ var background = (function() {
       "name": "Balance",
       "symbol": "(EPT)",
       "priceUsd": "0.0061",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfF7CF16aA2fFc463b996DB2f7B7cf0130336899D",
@@ -23614,7 +23605,7 @@ var background = (function() {
       "name": "iShares Core US Aggregate Bond ETF (Ondo Tokenized)",
       "symbol": "(AGGon)",
       "priceUsd": "102.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9b61879e91a0b1322f3d61c23aaf936231882096",
@@ -23622,7 +23613,7 @@ var background = (function() {
       "name": "Bedrock",
       "symbol": "(BR)",
       "priceUsd": "0.0653",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1BBf25e71EC48B84d773809B4bA55B6F4bE946Fb",
@@ -23630,7 +23621,7 @@ var background = (function() {
       "name": "Vow",
       "symbol": "(VOW)",
       "priceUsd": "0.0414",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc770eefad204b5180df6a14ee197d99d808ee52d",
@@ -23638,7 +23629,7 @@ var background = (function() {
       "name": "FOX",
       "symbol": "(FOX)",
       "priceUsd": "0.0185",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x83e6f1E41cdd28eAcEB20Cb649155049Fac3D5Aa",
@@ -23646,7 +23637,7 @@ var background = (function() {
       "name": "PolkastarterToken",
       "symbol": "(POLS)",
       "priceUsd": "0.1436",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5c697fee285b513711a816018dbb34dc0cfc4875",
@@ -23654,7 +23645,7 @@ var background = (function() {
       "name": "Minutes Network Token",
       "symbol": "(MNTx)",
       "priceUsd": "0.1806",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xba5ed44733953d79717f6269357c77718c8ba5ed",
@@ -23662,7 +23653,7 @@ var background = (function() {
       "name": "Union",
       "symbol": "(U)",
       "priceUsd": "0.0074",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x51cb253744189f11241becb29bedd3f1b5384fdb",
@@ -23670,7 +23661,7 @@ var background = (function() {
       "name": "Dimitra Token",
       "symbol": "(DMTR)",
       "priceUsd": "0.029",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x92d6c1e31e14520e676a687f0a93788b716beff5",
@@ -23678,7 +23669,7 @@ var background = (function() {
       "name": "dYdX",
       "symbol": "(DYDX)",
       "priceUsd": "0.3355",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9e18d5BAB2FA94a6A95F509Ecb38F8F68322AbD3",
@@ -23686,7 +23677,7 @@ var background = (function() {
       "name": "AMATERASU OMIKAMI",
       "symbol": "(OMIKAMI)",
       "priceUsd": "0.014",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xC08512927D12348F6620a698105e1BAac6EcD911",
@@ -23694,7 +23685,7 @@ var background = (function() {
       "name": "GMO JPY",
       "symbol": "(GYEN)",
       "priceUsd": "0.0066",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x96543ef8d2c75c26387c1a319ae69c0bee6f3fe7",
@@ -23702,7 +23693,7 @@ var background = (function() {
       "name": "Kuji",
       "symbol": "(KUJI)",
       "priceUsd": "0.1118",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xd2ba23de8a19316a638dc1e7a9adda1d74233368",
@@ -23710,7 +23701,7 @@ var background = (function() {
       "name": "QuickSwap",
       "symbol": "(QUICK)",
       "priceUsd": "0.0188",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x26E550AC11B26f78A04489d5F20f24E3559f7Dd9",
@@ -23718,7 +23709,7 @@ var background = (function() {
       "name": "Kekius Maximus",
       "symbol": "(KEKIUS)",
       "priceUsd": "0.0135",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x3429d03c6F7521AeC737a0BBF2E5ddcef2C3Ae31",
@@ -23726,7 +23717,7 @@ var background = (function() {
       "name": "PIXEL",
       "symbol": "(PIXEL)",
       "priceUsd": "0.0175",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x33D0568941C0C64ff7e0FB4fbA0B11BD37deEd9f",
@@ -23734,7 +23725,7 @@ var background = (function() {
       "name": "RAMP DEFI",
       "symbol": "(RAMP)",
       "priceUsd": "0.0328",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x42Baf1f659D765C65ADE5BB7E08eb2C680360d9d",
@@ -23742,7 +23733,7 @@ var background = (function() {
       "name": "Cornucopias",
       "symbol": "(COPI)",
       "priceUsd": "0.013",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x50753cfaf86c094925bf976f218d043f8791e408",
@@ -23750,7 +23741,7 @@ var background = (function() {
       "name": "StablR Euro",
       "symbol": "(EURR)",
       "priceUsd": "1.16",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x08d967bb0134f2d07f7cfb6e246680c53927dd30",
@@ -23758,7 +23749,7 @@ var background = (function() {
       "name": "MATH Token",
       "symbol": "(MATH)",
       "priceUsd": "0.072",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x70b790d0948a760e80bc3f892b142F7779b538B2",
@@ -23766,7 +23757,7 @@ var background = (function() {
       "name": "Dorayaki",
       "symbol": "(DORA)",
       "priceUsd": "0.0133",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4957805230831401CaaD5b690AA138143B711358",
@@ -23774,7 +23765,7 @@ var background = (function() {
       "name": "Dorayaki",
       "symbol": "(DORA)",
       "priceUsd": "0.0133",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf1df7305e4bab3885cab5b1e4dfc338452a67891",
@@ -23782,7 +23773,7 @@ var background = (function() {
       "name": "PaLM AI",
       "symbol": "(PALM)",
       "priceUsd": "0.172",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x193f4A4a6ea24102F49b931DEeeb931f6E32405d",
@@ -23790,7 +23781,7 @@ var background = (function() {
       "name": "TLOS",
       "symbol": "(TLOS)",
       "priceUsd": "0.0315",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x92e52a1a235d9a103d970901066ce910aacefd37",
@@ -23798,7 +23789,7 @@ var background = (function() {
       "name": "UCASH",
       "symbol": "(UCASH)",
       "priceUsd": "0.0012",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x0d88ed6e74bbfd96b831231638b66c05571e824f",
@@ -23806,7 +23797,7 @@ var background = (function() {
       "name": "AVT",
       "symbol": "(AVT)",
       "priceUsd": "1.32",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5026F006B85729a8b14553FAE6af249aD16c9aaB",
@@ -23814,7 +23805,7 @@ var background = (function() {
       "name": "Wojak Coin",
       "symbol": "(WOJAK)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xaa19961b6b858d9f18a115f25aa1d98abc1fdba8",
@@ -23822,7 +23813,7 @@ var background = (function() {
       "name": "LocalCoinSwap Cryptoshare",
       "symbol": "(LCS)",
       "priceUsd": "0.3363",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd31695a1d35e489252ce57b129fd4b1b05e6acac",
@@ -23830,7 +23821,7 @@ var background = (function() {
       "name": "TOKPIE",
       "symbol": "(TKP)",
       "priceUsd": "0.161",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb4444468e444f89e1c2cac2f1d3ee7e336cbd1f5",
@@ -23838,7 +23829,7 @@ var background = (function() {
       "name": "Rezerve.money",
       "symbol": "(RZR)",
       "priceUsd": "10.81",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x38c87aa89b2b8cd9b95b736e1fa7b612ea972169",
@@ -23846,7 +23837,7 @@ var background = (function() {
       "name": "AMO Coin",
       "symbol": "(AMO)",
       "priceUsd": "0.0006",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x728f30fa2f100742c7949d1961804fa8e0b1387d",
@@ -23854,7 +23845,7 @@ var background = (function() {
       "name": "GamerCoin",
       "symbol": "(GHX)",
       "priceUsd": "0.0193",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xea60cd69f2b9fd6eb067bddbbf86a5bdeffbbc55",
@@ -23862,7 +23853,7 @@ var background = (function() {
       "name": "Wecan",
       "symbol": "(WECAN)",
       "priceUsd": "0.0021",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0A638F07ACc6969abF392bB009f216D22aDEa36d",
@@ -23870,7 +23861,7 @@ var background = (function() {
       "name": "Brickken",
       "symbol": "(BKN)",
       "priceUsd": "0.1755",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0b010000b7624eb9b3dfbc279673c76e9d29d5f7",
@@ -23878,7 +23869,7 @@ var background = (function() {
       "name": "Obol Network",
       "symbol": "(OBOL)",
       "priceUsd": "0.0995",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf0f9d895aca5c8678f706fb8216fa22957685a13",
@@ -23886,7 +23877,7 @@ var background = (function() {
       "name": "Cult DAO",
       "symbol": "(CULT)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb9f747162ab1e95d07361f9048bcdf6edda9eea7",
@@ -23894,7 +23885,7 @@ var background = (function() {
       "name": "Star Atlas (Wormhole)",
       "symbol": "(ATLAS)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xea11755ae41d889ceec39a63e6ff75a02bc1c00d",
@@ -23902,7 +23893,7 @@ var background = (function() {
       "name": "Cortex Coin",
       "symbol": "(CTXC)",
       "priceUsd": "0.0509",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfd409bc96d126bc8a56479d4c7672015d539f96c",
@@ -23910,7 +23901,7 @@ var background = (function() {
       "name": "Vice",
       "symbol": "(VICE)",
       "priceUsd": "0.0151",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xB4b9DC1C77bdbb135eA907fd5a08094d98883A35",
@@ -23918,7 +23909,7 @@ var background = (function() {
       "name": "SWEAT",
       "symbol": "(SWEAT)",
       "priceUsd": "0.0015",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x67d4fe3a284a1c86226494bbec3409f55a663c94",
@@ -23926,7 +23917,7 @@ var background = (function() {
       "name": "Mama Coin",
       "symbol": "(MAMA)",
       "priceUsd": "0.0085",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa5f2211b9b8170f694421f2046281775e8468044",
@@ -23934,7 +23925,7 @@ var background = (function() {
       "name": "THORSwap Token",
       "symbol": "(THOR)",
       "priceUsd": "0.0569",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x589891a198195061cb8ad1a75357a3b7dbadd7bc",
@@ -23942,7 +23933,7 @@ var background = (function() {
       "name": "Contentos",
       "symbol": "(COS)",
       "priceUsd": "0.0022",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x15b7c0c907e4c6b9adaaaabc300c08991d6cea05",
@@ -23950,7 +23941,7 @@ var background = (function() {
       "name": "Gelato Network Token",
       "symbol": "(GEL)",
       "priceUsd": "0.0445",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xaa95f26e30001251fb905d264aa7b00ee9df6c18",
@@ -23958,7 +23949,7 @@ var background = (function() {
       "name": "Kendu",
       "symbol": "(Kendu)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2df38ca485d01fc15e4fd85847ed26b7ef871c1c",
@@ -23966,7 +23957,7 @@ var background = (function() {
       "name": "iShares TIPS Bond ETF (Ondo Tokenized)",
       "symbol": "(TIPon)",
       "priceUsd": "112.59",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5732046a883704404f284ce41ffadd5b007fd668",
@@ -23974,7 +23965,7 @@ var background = (function() {
       "name": "Bluzelle",
       "symbol": "(BLZ)",
       "priceUsd": "0.0239",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcDbddbdEFB0eE3eF03a89AFcd714aa4ef310D567",
@@ -23982,7 +23973,7 @@ var background = (function() {
       "name": "Vertical AI",
       "symbol": "(VERTAI)",
       "priceUsd": "0.1124",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x87d73E916D7057945c9BcD8cdd94e42A6F47f776",
@@ -23990,7 +23981,7 @@ var background = (function() {
       "name": "NFTX",
       "symbol": "(NFTX)",
       "priceUsd": "26.62",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4ec1b60b96193a64acae44778e51f7bff2007831",
@@ -23998,7 +23989,7 @@ var background = (function() {
       "name": "Edge",
       "symbol": "(EDGE)",
       "priceUsd": "0.2702",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf31698DDAd0d11160Fe85c500397A470CD3d492E",
@@ -24006,7 +23997,7 @@ var background = (function() {
       "name": "WEXO",
       "symbol": "(WEXO)",
       "priceUsd": "0.0323",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x814e0908b12a99fecf5bc101bb5d0b8b5cdf7d26",
@@ -24014,7 +24005,7 @@ var background = (function() {
       "name": "Measurable Data Token",
       "symbol": "(MDT)",
       "priceUsd": "0.0179",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x738865301a9b7dd80dc3666dd48cf034ec42bdda",
@@ -24022,7 +24013,7 @@ var background = (function() {
       "name": "Agoras Token",
       "symbol": "(AGRS)",
       "priceUsd": "0.5975",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xd433138d12beB9929FF6fd583DC83663eea6Aaa5",
@@ -24030,7 +24021,7 @@ var background = (function() {
       "name": "Bitrue Coin",
       "symbol": "(BTR)",
       "priceUsd": "0.0308",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0763fdCCF1aE541A5961815C0872A8c5Bc6DE4d7",
@@ -24038,7 +24029,7 @@ var background = (function() {
       "name": "SUKU",
       "symbol": "(SUKU)",
       "priceUsd": "0.0205",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x27702a26126e0B3702af63Ee09aC4d1A084EF628",
@@ -24046,7 +24037,7 @@ var background = (function() {
       "name": "aleph.im v2",
       "symbol": "(ALEPH)",
       "priceUsd": "0.0567",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd13c7342e1ef687c5ad21b27c2b65d772cab5c8c",
@@ -24054,7 +24045,7 @@ var background = (function() {
       "name": "Ultra Token",
       "symbol": "(UOS)",
       "priceUsd": "0.0221",
-      "decimal": null
+      "decimal": 4
     },
     {
       "id": "0x998FFE1E43fAcffb941dc337dD0468d52bA5b48A",
@@ -24062,7 +24053,7 @@ var background = (function() {
       "name": "Rupiah Token",
       "symbol": "(IDRT)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 2
     },
     {
       "id": "0xD9343a049D5DBd89CD19DC6BcA8c48fB3a0a42a7",
@@ -24070,7 +24061,7 @@ var background = (function() {
       "name": "Lumia Token",
       "symbol": "(LUMIA)",
       "priceUsd": "0.1395",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe2dc070524a6e305ddb64d8513dc444b6a1ec845",
@@ -24078,7 +24069,7 @@ var background = (function() {
       "name": "Nash Exchange Token",
       "symbol": "(NEX)",
       "priceUsd": "0.2358",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x9fd7466f987fd4c45a5bbde22ed8aba5bc8d72d1",
@@ -24086,7 +24077,7 @@ var background = (function() {
       "name": "hwHLP",
       "symbol": "(hwHLP)",
       "priceUsd": "1.14",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xcab84bc21f9092167fcfe0ea60f5ce053ab39a1e",
@@ -24094,7 +24085,7 @@ var background = (function() {
       "name": "Block",
       "symbol": "(Block)",
       "priceUsd": "0.0219",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfe3e6a25e6b192a42a44ecddcd13796471735acf",
@@ -24102,7 +24093,7 @@ var background = (function() {
       "name": "Reef.finance",
       "symbol": "(REEF)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0692481C369E2BDc728A69ae31b848343a4567Be",
@@ -24110,7 +24101,7 @@ var background = (function() {
       "name": "iShares Core S&P Total US Stock Market ETF (Ondo Tokenized)",
       "symbol": "(ITOTon)",
       "priceUsd": "147.50",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x464ebe77c293e473b48cfe96ddcf88fcf7bfdac0",
@@ -24118,7 +24109,7 @@ var background = (function() {
       "name": "Kryll",
       "symbol": "(KRL)",
       "priceUsd": "0.2517",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x553f4cb7256d8fc038e91d36cb63fa7c13b624ab",
@@ -24126,7 +24117,7 @@ var background = (function() {
       "name": "TANSSI",
       "symbol": "(TANSSI)",
       "priceUsd": "0.0334",
-      "decimal": null
+      "decimal": 12
     },
     {
       "id": "0x4111b60bc87F2Bd1e81E783E271D7F0ec6EE088B",
@@ -24134,7 +24125,7 @@ var background = (function() {
       "name": "iShares MSCI EAFE ETF (Ondo Tokenized)",
       "symbol": "(EFAon)",
       "priceUsd": "95.46",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x115ec79f1de567ec68b7ae7eda501b406626478e",
@@ -24142,7 +24133,7 @@ var background = (function() {
       "name": "CarryToken",
       "symbol": "(CRE)",
       "priceUsd": "0.001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc555d625828c4527d477e595ff1dd5801b4a600e",
@@ -24150,7 +24141,7 @@ var background = (function() {
       "name": "MON",
       "symbol": "(MON)",
       "priceUsd": "0.0177",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x321c2fe4446c7c963dc41dd58879af648838f98d",
@@ -24158,7 +24149,7 @@ var background = (function() {
       "name": "Cryptex",
       "symbol": "(CTX)",
       "priceUsd": "1.2327",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2a8e1e676ec238d8a992307b495b45b3feaa5e86",
@@ -24166,7 +24157,7 @@ var background = (function() {
       "name": "Origin Dollar",
       "symbol": "(OUSD)",
       "priceUsd": "0.9989",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x39d5313c3750140e5042887413ba8aa6145a9bd2",
@@ -24174,7 +24165,7 @@ var background = (function() {
       "name": "Empyreal",
       "symbol": "(EMP)",
       "priceUsd": "31.71",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xbe1a001fe942f96eea22ba08783140b9dcc09d28",
@@ -24182,7 +24173,7 @@ var background = (function() {
       "name": "Beta Token",
       "symbol": "(BETA)",
       "priceUsd": "0.0094",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4e352cF164E64ADCBad318C3a1e222E9EBa4Ce42",
@@ -24190,7 +24181,7 @@ var background = (function() {
       "name": "MCDEX Token",
       "symbol": "(MCB)",
       "priceUsd": "2.47",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xC8CeED65E236F7d6fB378b8715f9e6912e486A54",
@@ -24198,7 +24189,7 @@ var background = (function() {
       "name": "WrappedXFI",
       "symbol": "(WXFI)",
       "priceUsd": "0.146",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa29C9a740De8194e4016747E9A04a84946ada0a5",
@@ -24206,7 +24197,7 @@ var background = (function() {
       "name": "NUMINE Token",
       "symbol": "(NUMI)",
       "priceUsd": "0.0576",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6b66ccd1340c479B07B390d326eaDCbb84E726Ba",
@@ -24214,7 +24205,7 @@ var background = (function() {
       "name": "Seamless",
       "symbol": "(SEAM)",
       "priceUsd": "0.2367",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4f0CA3df1c2e6b943cf82E649d576ffe7B2fABCF",
@@ -24222,7 +24213,7 @@ var background = (function() {
       "name": "iShares Gold Trust (Ondo Tokenized)",
       "symbol": "(IAUon)",
       "priceUsd": "77.49",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8fe815417913a93ea99049fc0718ee1647a2a07c",
@@ -24230,7 +24221,7 @@ var background = (function() {
       "name": "XSwap",
       "symbol": "(XSWAP)",
       "priceUsd": "0.0365",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc477d038d5420c6a9e0b031712f61c5120090de9",
@@ -24238,7 +24229,7 @@ var background = (function() {
       "name": "Boson Token",
       "symbol": "(BOSON)",
       "priceUsd": "0.0615",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1494ca1f11d487c2bbe4543e90080aeba4ba3c2b",
@@ -24246,7 +24237,7 @@ var background = (function() {
       "name": "DefiPulse Index",
       "symbol": "(DPI)",
       "priceUsd": "84.26",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x975da7b2325f815f1de23c8b68f721fb483b8071",
@@ -24254,7 +24245,7 @@ var background = (function() {
       "name": "LooPIN",
       "symbol": "(LOOPIN)",
       "priceUsd": "0.2343",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6E7F11641c1EC71591828E531334192d622703F7",
@@ -24262,7 +24253,7 @@ var background = (function() {
       "name": "Space Nation Oikos",
       "symbol": "(OIK)",
       "priceUsd": "0.0336",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8400d94a5cb0fa0d041a3788e395285d61c9ee5e",
@@ -24270,7 +24261,7 @@ var background = (function() {
       "name": "UniBright",
       "symbol": "(UBT)",
       "priceUsd": "0.0604",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x6a445e9f40e0b97c92d0b8a3366cef1d67f700bf",
@@ -24278,7 +24269,7 @@ var background = (function() {
       "name": "Fidu",
       "symbol": "(FIDU)",
       "priceUsd": "0.1973",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8d05432C2786e3F93f1a9A62b9572DBf54f3ea06",
@@ -24286,7 +24277,7 @@ var background = (function() {
       "name": "iShares Russell 1000 Growth ETF (Ondo Tokenized)",
       "symbol": "(IWFon)",
       "priceUsd": "471.10",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa1faa113cbe53436df28ff0aee54275c13b40975",
@@ -24294,7 +24285,7 @@ var background = (function() {
       "name": "AlphaToken",
       "symbol": "(ALPHA)",
       "priceUsd": "0.0094",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfca59cd816ab1ead66534d82bc21e7515ce441cf",
@@ -24302,7 +24293,7 @@ var background = (function() {
       "name": "Rarible",
       "symbol": "(RARI)",
       "priceUsd": "0.4936",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3496b523e5c00a4b4150d6721320cddb234c3079",
@@ -24310,7 +24301,7 @@ var background = (function() {
       "name": "NUM Token",
       "symbol": "(NUM)",
       "priceUsd": "0.0106",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x051fb509e4a775fabd257611eea1efaed8f91359",
@@ -24318,7 +24309,7 @@ var background = (function() {
       "name": "CateCoin",
       "symbol": "(CATE)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xcfb98637bcae43C13323EAa1731cED2B716962fD",
@@ -24326,7 +24317,7 @@ var background = (function() {
       "name": "NimiqNetwork",
       "symbol": "(NET)",
       "priceUsd": "0.0006",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe5b826ca2ca02f09c1725e9bd98d9a8874c30532",
@@ -24334,7 +24325,7 @@ var background = (function() {
       "name": "ZEON",
       "symbol": "(ZEON)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0e7779e698052f8fe56c415c3818fcf89de9ac6d",
@@ -24342,7 +24333,7 @@ var background = (function() {
       "name": "Ultiverse Token",
       "symbol": "(ULTI)",
       "priceUsd": "0.0013",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x61DBbBb552dc893ab3aAd09F289f811E67cEf285",
@@ -24350,7 +24341,7 @@ var background = (function() {
       "name": "Skate",
       "symbol": "(SKATE)",
       "priceUsd": "0.04",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc12e4d31e92cedc1ad4c8c23dbce2c5f7cb52998",
@@ -24358,7 +24349,7 @@ var background = (function() {
       "name": "Staked SKATE",
       "symbol": "(ezSKATE)",
       "priceUsd": "0.04",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb26C4B3Ca601136Daf98593feAeff9E0CA702a8D",
@@ -24366,7 +24357,7 @@ var background = (function() {
       "name": "Aladdin Token",
       "symbol": "(ALD)",
       "priceUsd": "0.0568",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x558e7139800f8bc119F68D23a6126FFFD43a66a6",
@@ -24374,7 +24365,7 @@ var background = (function() {
       "name": "U2U Network",
       "symbol": "(U2U)",
       "priceUsd": "0.0056",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2f714d7b9a035d4ce24af8d9b6091c07e37f43fb",
@@ -24382,7 +24373,7 @@ var background = (function() {
       "name": "NodeOps",
       "symbol": "(NODE)",
       "priceUsd": "0.0751",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb1f66997a5760428d3a87d68b90bfe0ae64121cc",
@@ -24390,7 +24381,7 @@ var background = (function() {
       "name": "LuaToken",
       "symbol": "(LUA)",
       "priceUsd": "0.0388",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xef3A930e1FfFFAcd2fc13434aC81bD278B0ecC8d",
@@ -24398,7 +24389,7 @@ var background = (function() {
       "name": "StaFi",
       "symbol": "(FIS)",
       "priceUsd": "0.0684",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8069080a922834460c3a092fb2c1510224dc066b",
@@ -24406,7 +24397,7 @@ var background = (function() {
       "name": "SpaceChain",
       "symbol": "(SPC)",
       "priceUsd": "0.0274",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7c5a0ce9267ed19b22f8cae653f198e3e8daf098",
@@ -24414,7 +24405,7 @@ var background = (function() {
       "name": "SAN",
       "symbol": "(SAN)",
       "priceUsd": "0.1315",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb72E76cCf005313868DB7b48070901a44629da98",
@@ -24422,7 +24413,7 @@ var background = (function() {
       "name": "SquidGrow",
       "symbol": "(SQGROW)",
       "priceUsd": "0.0084",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x2cd3cdb3bd68eea0d3be81da707bc0c8743d7335",
@@ -24430,7 +24421,7 @@ var background = (function() {
       "name": "Yield BTC.B",
       "symbol": "(YBTC.B)",
       "priceUsd": "111,663.00",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xc5bddf9843308380375a611c18b50fb9341f502a",
@@ -24438,7 +24429,7 @@ var background = (function() {
       "name": "veCRV-DAO yVault",
       "symbol": "(yveCRV-DAO)",
       "priceUsd": "0.3992",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9f0c013016e8656bc256f948cd4b79ab25c7b94d",
@@ -24446,7 +24437,7 @@ var background = (function() {
       "name": "COOK",
       "symbol": "(COOK)",
       "priceUsd": "0.0085",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x63230728bc219d991D2995ce92E96C16Fcf8beB6",
@@ -24454,7 +24445,7 @@ var background = (function() {
       "name": "Konnect",
       "symbol": "(KCT)",
       "priceUsd": "0.0011",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x80d55c03180349fff4a229102f62328220a96444",
@@ -24462,7 +24453,7 @@ var background = (function() {
       "name": "OpulousToken",
       "symbol": "(OPUL)",
       "priceUsd": "0.0191",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0a26c80Be4E060e688d7C23aDdB92cBb5D2C9eCA",
@@ -24470,7 +24461,7 @@ var background = (function() {
       "name": "NONOS",
       "symbol": "(NOX)",
       "priceUsd": "0.0099",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x58b9cb810a68a7f3e1e4f8cb45d1b9b3c79705e8",
@@ -24478,7 +24469,7 @@ var background = (function() {
       "name": "Everclear",
       "symbol": "(CLEAR)",
       "priceUsd": "0.0145",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf4d2888d29d722226fafa5d9b24f9164c092421e",
@@ -24486,7 +24477,7 @@ var background = (function() {
       "name": "LooksRare Token",
       "symbol": "(LOOKS)",
       "priceUsd": "0.008",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x13e4b8cffe704d3de6f19e52b201d92c21ec18bd",
@@ -24494,7 +24485,7 @@ var background = (function() {
       "name": "ParallelAI",
       "symbol": "(PAI)",
       "priceUsd": "0.0782",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x186eF81fd8E77EEC8BfFC3039e7eC41D5FC0b457",
@@ -24502,7 +24493,7 @@ var background = (function() {
       "name": "Inspect",
       "symbol": "(INSP)",
       "priceUsd": "0.0098",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x89e8e084cc60e6988527f0904b4be71656e8bfa9",
@@ -24510,7 +24501,7 @@ var background = (function() {
       "name": "Smog",
       "symbol": "(SMOG)",
       "priceUsd": "0.01",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x888883b5F5D21fb10Dfeb70e8f9722B9FB0E5E51",
@@ -24518,7 +24509,7 @@ var background = (function() {
       "name": "EURØP",
       "symbol": "(EUROP)",
       "priceUsd": "1.16",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xcdd60d15125bf3362b6838d2506b0fa33bc1a515",
@@ -24526,7 +24517,7 @@ var background = (function() {
       "name": "iShares Core MSCI Emerging Markets ETF (Ondo Tokenized)",
       "symbol": "(IEMGon)",
       "priceUsd": "67.15",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc52c326331e9ce41f04484d3b5e5648158028804",
@@ -24534,7 +24525,7 @@ var background = (function() {
       "name": "ZEN Exchange Token",
       "symbol": "(ZCX)",
       "priceUsd": "0.0116",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x51477a3002ee04b7542adfe63ccdb50c00ee5147",
@@ -24542,7 +24533,7 @@ var background = (function() {
       "name": "SatLayer",
       "symbol": "(SLAY)",
       "priceUsd": "0.0156",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xfb5c6815ca3ac72ce9f5006869ae67f18bf77006",
@@ -24550,7 +24541,7 @@ var background = (function() {
       "name": "pSTAKE Finance",
       "symbol": "(PSTAKE)",
       "priceUsd": "0.015",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xff75ced57419bcaebe5f05254983b013b0646ef5",
@@ -24558,7 +24549,7 @@ var background = (function() {
       "name": "Cook Token",
       "symbol": "(COOK)",
       "priceUsd": "0.0085",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xFe2e637202056d30016725477c5da089Ab0A043A",
@@ -24566,7 +24557,7 @@ var background = (function() {
       "name": "StakeWise Staked ETH2",
       "symbol": "(sETH2)",
       "priceUsd": "3,945.25",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x505b5eda5e25a67e1c24a2bf1a527ed9eb88bf04",
@@ -24574,7 +24565,7 @@ var background = (function() {
       "name": "Coinweb",
       "symbol": "(CWEB)",
       "priceUsd": "0.003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9cf12ccd6020b6888e4d4c4e4c7aca33c1eb91f8",
@@ -24582,7 +24573,7 @@ var background = (function() {
       "name": "USDaf Stablecoin",
       "symbol": "(USDaf)",
       "priceUsd": "0.982",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x89b69f2d1adffa9a253d40840b6baa7fc903d697",
@@ -24590,7 +24581,7 @@ var background = (function() {
       "name": "Dione",
       "symbol": "(Dione)",
       "priceUsd": "0.0006",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x65278f702019078e9ab196c0da0a6ee55e7248b7",
@@ -24598,7 +24589,7 @@ var background = (function() {
       "name": "Wrapped Dione",
       "symbol": "(DIONE)",
       "priceUsd": "0.0006",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x48c3399719b582dd63eb5aadf12a40b4c3f52fa2",
@@ -24606,7 +24597,7 @@ var background = (function() {
       "name": "StakeWise",
       "symbol": "(SWISE)",
       "priceUsd": "0.0128",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0aa8a7d1fb4c64b3b1dcea9a7ade81c59c25b95b",
@@ -24614,7 +24605,7 @@ var background = (function() {
       "name": "AstraAI",
       "symbol": "(ASTRA)",
       "priceUsd": "0.7236",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x66a0f676479Cee1d7373f3DC2e2952778BfF5bd6",
@@ -24622,7 +24613,7 @@ var background = (function() {
       "name": "Wise Token",
       "symbol": "(WISE)",
       "priceUsd": "0.2145",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8db2350d78abc13f5673a411d4700bcf87864dde",
@@ -24630,7 +24621,7 @@ var background = (function() {
       "name": "swBTC",
       "symbol": "(swBTC)",
       "priceUsd": "107,223.00",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x8f08b70456eb22f6109f57b8fafe862ed28e6040",
@@ -24638,7 +24629,7 @@ var background = (function() {
       "name": "King Protocol",
       "symbol": "(KING)",
       "priceUsd": "735.32",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb6ca7399b4f9ca56fc27cbff44f4d2e4eef1fc81",
@@ -24646,7 +24637,7 @@ var background = (function() {
       "name": "Muse",
       "symbol": "(MUSE)",
       "priceUsd": "8.39",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0bc37BEA9068a86C221B8bd71eA6228260DAD5A2",
@@ -24654,7 +24645,7 @@ var background = (function() {
       "name": "Upland",
       "symbol": "(SPARKLET)",
       "priceUsd": "0.0292",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xee586e7eaad39207f0549bc65f19e336942c992f",
@@ -24662,7 +24653,7 @@ var background = (function() {
       "name": "Celo Euro (Wormhole)",
       "symbol": "(cEUR)",
       "priceUsd": "1.16",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7f792db54b0e580cdc755178443f0430cf799aca",
@@ -24670,7 +24661,7 @@ var background = (function() {
       "name": "Volt Inu",
       "symbol": "(VOLT)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xb3cb8d5aeff0f4d1f432f353309f47b885e404e3",
@@ -24678,7 +24669,7 @@ var background = (function() {
       "name": "MEVerse",
       "symbol": "(MEV)",
       "priceUsd": "0.0041",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3fFEea07a27Fab7ad1df5297fa75e77a43CB5790",
@@ -24686,7 +24677,7 @@ var background = (function() {
       "name": "PeiPei",
       "symbol": "(PEIPEI)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7ca5af5ba3472af6049f63c1abc324475d44efc1",
@@ -24694,7 +24685,7 @@ var background = (function() {
       "name": "Kondux",
       "symbol": "(KNDX)",
       "priceUsd": "0.0127",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xd1ba9BAC957322D6e8c07a160a3A8dA11A0d2867",
@@ -24702,7 +24693,7 @@ var background = (function() {
       "name": "Human Token",
       "symbol": "(HMT)",
       "priceUsd": "0.0092",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6399c842dd2be3de30bf99bc7d1bbf6fa3650e70",
@@ -24710,7 +24701,7 @@ var background = (function() {
       "name": "Premia",
       "symbol": "(PREMIA)",
       "priceUsd": "0.1338",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x419905009e4656fdc02418c7df35b1e61ed5f726",
@@ -24718,7 +24709,7 @@ var background = (function() {
       "name": "Resupply",
       "symbol": "(RSUP)",
       "priceUsd": "0.5839",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2d81F9460Bd21e8578350A4f06e62848ED4BB27e",
@@ -24726,7 +24717,7 @@ var background = (function() {
       "name": "OTHERWORLD",
       "symbol": "(OWN)",
       "priceUsd": "0.1955",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xF3c7CECF8cBC3066F9a87b310cEBE198d00479aC",
@@ -24734,7 +24725,7 @@ var background = (function() {
       "name": "FEG Token",
       "symbol": "(FEG)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x246908BfF0b1ba6ECaDCF57fb94F6AE2FcD43a77",
@@ -24742,7 +24733,7 @@ var background = (function() {
       "name": "Divi",
       "symbol": "(DIVI)",
       "priceUsd": "0.0015",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x9dfad1b7102d46b1b197b90095b5c4e9f5845bba",
@@ -24750,7 +24741,7 @@ var background = (function() {
       "name": "Botto",
       "symbol": "(BOTTO)",
       "priceUsd": "0.1392",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc83e27f270cce0a3a3a29521173a83f402c1768b",
@@ -24758,7 +24749,7 @@ var background = (function() {
       "name": "Quantoz USDQ",
       "symbol": "(USDQ)",
       "priceUsd": "0.9999",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x7b43e3875440b44613dc3bc08e7763e6da63c8f8",
@@ -24766,7 +24757,7 @@ var background = (function() {
       "name": "StablR USD",
       "symbol": "(USDR)",
       "priceUsd": "0.9999",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xAd05253A381FeAde280Ca50bf875dc8113E8a746",
@@ -24774,7 +24765,7 @@ var background = (function() {
       "name": "Propbase",
       "symbol": "(PROPS)",
       "priceUsd": "0.0148",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x6b1a8f210ec6b7b6643cea3583fb0c079f367898",
@@ -24782,7 +24773,7 @@ var background = (function() {
       "name": "Baanx",
       "symbol": "(BXX)",
       "priceUsd": "0.0278",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x468eabcb5c914ac59e72691f8fc970880a94f4b3",
@@ -24790,7 +24781,7 @@ var background = (function() {
       "name": "Ethereum MDR",
       "symbol": "(eMDR)",
       "priceUsd": "9.32",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8798249c2E607446EfB7Ad49eC89dD1865Ff4272",
@@ -24798,7 +24789,7 @@ var background = (function() {
       "name": "SushiBar",
       "symbol": "(xSUSHI)",
       "priceUsd": "0.8389",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8f693ca8d21b157107184d29d398a8d082b38b76",
@@ -24806,7 +24797,7 @@ var background = (function() {
       "name": "Streamr",
       "symbol": "(DATA)",
       "priceUsd": "0.0085",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa117000000f279d81a1d3cc75430faa017fa5a2e",
@@ -24814,7 +24805,7 @@ var background = (function() {
       "name": "Aragon Network Token",
       "symbol": "(ANT)",
       "priceUsd": "0.1629",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb056c38f6b7dc4064367403e26424cd2c60655e1",
@@ -24822,7 +24813,7 @@ var background = (function() {
       "name": "CEEK",
       "symbol": "(CEEK)",
       "priceUsd": "0.0065",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0cf0ee63788a0849fe5297f3407f701e122cc023",
@@ -24830,7 +24821,7 @@ var background = (function() {
       "name": "Streamr (old)",
       "symbol": "(XDATA)",
       "priceUsd": "0.0093",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x419c4db4b9e25d6db2ad9691ccb832c8d9fda05e",
@@ -24838,7 +24829,7 @@ var background = (function() {
       "name": "Dragon",
       "symbol": "(DRGN)",
       "priceUsd": "0.0176",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6403af1267cacc0714c1bd916b12f80e179c0558",
@@ -24846,7 +24837,7 @@ var background = (function() {
       "name": "HAI-OFT",
       "symbol": "(HAI)",
       "priceUsd": "0.0077",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfb782396c9b20e564a64896181c7ac8d8979d5f4",
@@ -24854,7 +24845,7 @@ var background = (function() {
       "name": "DivergenceProtocol",
       "symbol": "(DIVER)",
       "priceUsd": "0.0098",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x06450dEe7FD2Fb8E39061434BAbCFC05599a6Fb8",
@@ -24862,7 +24853,7 @@ var background = (function() {
       "name": "XEN Crypto",
       "symbol": "(XEN)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7613C48E0cd50E42dD9Bf0f6c235063145f6f8DC",
@@ -24870,7 +24861,7 @@ var background = (function() {
       "name": "Pirate Nation Token",
       "symbol": "(PIRATE)",
       "priceUsd": "0.0132",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd454b59f16d42667be2fa55292d16647e27f40c4",
@@ -24878,7 +24869,7 @@ var background = (function() {
       "name": "XPRT native asset",
       "symbol": "(XPRT)",
       "priceUsd": "0.0267",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xa776a95223c500e81cb0937b291140ff550ac3e4",
@@ -24886,7 +24877,7 @@ var background = (function() {
       "name": "Gradient",
       "symbol": "(GRAY)",
       "priceUsd": "0.6339",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x485d17A6f1B8780392d53D64751824253011A260",
@@ -24894,7 +24885,7 @@ var background = (function() {
       "name": "ChronoTech Token",
       "symbol": "(TIME)",
       "priceUsd": "8.87",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x031B8d752d73d7Fe9678ACEf26e818280D0646b4",
@@ -24902,7 +24893,7 @@ var background = (function() {
       "name": "SOVRUN",
       "symbol": "(SOVRN)",
       "priceUsd": "0.0075",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xedf6568618a00c6f0908bf7758a16f76b6e04af9",
@@ -24910,7 +24901,7 @@ var background = (function() {
       "name": "ARIANEE",
       "symbol": "(ARIA20)",
       "priceUsd": "0.0579",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2270f71bFd8F3396d9B28ecF2eAE7F0E6D48cAFF",
@@ -24918,7 +24909,7 @@ var background = (function() {
       "name": "RENEC",
       "symbol": "(RENEC)",
       "priceUsd": "0.1685",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x410e731c2970Dce3AdD351064AcF5cE9E33FDBf0",
@@ -24926,7 +24917,7 @@ var background = (function() {
       "name": "Onbuff Token",
       "symbol": "(ONIT)",
       "priceUsd": "0.0079",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd13cfd3133239a3c73a9e535a5c4dadee36b395c",
@@ -24934,7 +24925,7 @@ var background = (function() {
       "name": "VAIOT Token",
       "symbol": "(VAI)",
       "priceUsd": "0.0157",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xca1207647Ff814039530D7d35df0e1Dd2e91Fa84",
@@ -24942,7 +24933,7 @@ var background = (function() {
       "name": "dHedge DAO Token",
       "symbol": "(DHT)",
       "priceUsd": "0.1125",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x13119e34e140097a507b07a5564bde1bc375d9e6",
@@ -24950,7 +24941,7 @@ var background = (function() {
       "name": "MoneyToken",
       "symbol": "(IMT)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4fc15c91a9c4a9efb404174464687e8e128730c2",
@@ -24958,7 +24949,7 @@ var background = (function() {
       "name": "STAT",
       "symbol": "(STAT)",
       "priceUsd": "0.08",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xC4C2614E694cF534D407Ee49F8E44D125E4681c4",
@@ -24966,7 +24957,7 @@ var background = (function() {
       "name": "Chain Games",
       "symbol": "(CHAIN)",
       "priceUsd": "0.0165",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x26c8afbbfe1ebaca03c2bb082e69d0476bffe099",
@@ -24974,7 +24965,7 @@ var background = (function() {
       "name": "Cellframe Token",
       "symbol": "(CELL)",
       "priceUsd": "0.2025",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x08c32b0726c5684024ea6e141c50ade9690bbdcc",
@@ -24982,7 +24973,7 @@ var background = (function() {
       "name": "Stratos Token",
       "symbol": "(STOS)",
       "priceUsd": "0.087",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc07A150ECAdF2cc352f5586396e344A6b17625EB",
@@ -24990,7 +24981,7 @@ var background = (function() {
       "name": "BioPassport Coin",
       "symbol": "(BIOT)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xccb365d2e11ae4d6d74715c680f56cf58bf4bf10",
@@ -24998,7 +24989,7 @@ var background = (function() {
       "name": "Wall Street Pepe",
       "symbol": "(WEPE)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6e109e9dd7fa1a58bc3eff667e8e41fc3cc07aef",
@@ -25006,7 +24997,7 @@ var background = (function() {
       "name": "Tether CNH",
       "symbol": "(CNHT)",
       "priceUsd": "0.2899",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x19062190b1925b5b6689d7073fdfc8c2976ef8cb",
@@ -25014,7 +25005,7 @@ var background = (function() {
       "name": "BZZ",
       "symbol": "(BZZ)",
       "priceUsd": "0.113",
-      "decimal": null
+      "decimal": 16
     },
     {
       "id": "0x0954906da0Bf32d5479e25f46056d22f08464cab",
@@ -25022,7 +25013,7 @@ var background = (function() {
       "name": "Index",
       "symbol": "(INDEX)",
       "priceUsd": "0.8106",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3f8bb8634ca4a61aa23cd0df00c3152e0eaf9587",
@@ -25030,7 +25021,7 @@ var background = (function() {
       "name": "Stride (IBC)",
       "symbol": "(STRD)",
       "priceUsd": "0.0636",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xC0c293ce456fF0ED870ADd98a0828Dd4d2903DBF",
@@ -25038,7 +25029,7 @@ var background = (function() {
       "name": "Aura",
       "symbol": "(AURA)",
       "priceUsd": "0.1179",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa8c8CfB141A3bB59FEA1E2ea6B79b5ECBCD7b6ca",
@@ -25046,7 +25037,7 @@ var background = (function() {
       "name": "NOIA Token",
       "symbol": "(NOIA)",
       "priceUsd": "0.0089",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xdebe620609674F21B1089042527F420372eA98A5",
@@ -25054,7 +25045,7 @@ var background = (function() {
       "name": "ALTAVA",
       "symbol": "(TAVA)",
       "priceUsd": "0.0084",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa02120696c7b8fe16c09c749e4598819b2b0e915",
@@ -25062,7 +25053,7 @@ var background = (function() {
       "name": "Wirex Token",
       "symbol": "(WXT)",
       "priceUsd": "0.0025",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9F52c8ecbEe10e00D9faaAc5Ee9Ba0fF6550F511",
@@ -25070,7 +25061,7 @@ var background = (function() {
       "name": "Sipher Token",
       "symbol": "(SIPHER)",
       "priceUsd": "0.0215",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb34e17562e4f1f63a2d4cf684ed8bc124e519771",
@@ -25078,7 +25069,7 @@ var background = (function() {
       "name": "NLS native asset",
       "symbol": "(NLS)",
       "priceUsd": "0.0081",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xb2490e357980ce57bf5745e181e537a64eb367b1",
@@ -25086,7 +25077,7 @@ var background = (function() {
       "name": "Moons",
       "symbol": "(MOON)",
       "priceUsd": "0.0741",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe1ca72ff3434b131765c62cbcbc26060f7aba03d",
@@ -25094,7 +25085,7 @@ var background = (function() {
       "name": "MOONs on Ethereum",
       "symbol": "(MOON)",
       "priceUsd": "0.0741",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8cdf550c04bc9b9f10938368349c9c8051a772b6",
@@ -25102,7 +25093,7 @@ var background = (function() {
       "name": "mETH",
       "symbol": "(mETH)",
       "priceUsd": "3,879.11",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8af78f0c818302164f73b2365fe152c2d1fe80e1",
@@ -25110,7 +25101,7 @@ var background = (function() {
       "name": "FiNANCiE Token",
       "symbol": "(FNCT)",
       "priceUsd": "0.0015",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xdf574c24545e5ffecb9a659c229253d4111d87e1",
@@ -25118,7 +25109,7 @@ var background = (function() {
       "name": "HUSD",
       "symbol": "(HUSD)",
       "priceUsd": "0.0302",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x6123b0049f904d730db3c36a31167d9d4121fa6b",
@@ -25126,7 +25117,7 @@ var background = (function() {
       "name": "Ribbon",
       "symbol": "(RBN)",
       "priceUsd": "0.0663",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x408e41876cccdc0f92210600ef50372656052a38",
@@ -25134,7 +25125,7 @@ var background = (function() {
       "name": "Republic",
       "symbol": "(REN)",
       "priceUsd": "0.0055",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc314b0e758d5ff74f63e307a86ebfe183c95767b",
@@ -25142,7 +25133,7 @@ var background = (function() {
       "name": "Adappter Token",
       "symbol": "(ADP)",
       "priceUsd": "0.0012",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xdee66dee7a2a489874e25f2ba9c90c0e5412d16c",
@@ -25150,7 +25141,7 @@ var background = (function() {
       "name": "LOCK IN",
       "symbol": "(LOCKIN)",
       "priceUsd": "0.0056",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x77A1a02e4a888ADA8620b93C30dE8a41E621126c",
@@ -25158,7 +25149,7 @@ var background = (function() {
       "name": "iShares MSCI Emerging Markets ETF (Ondo Tokenized)",
       "symbol": "(EEMon)",
       "priceUsd": "54.47",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x618e75ac90b12c6049ba3b27f5d5f8651b0037f6",
@@ -25166,7 +25157,7 @@ var background = (function() {
       "name": "QASH",
       "symbol": "(QASH)",
       "priceUsd": "0.0068",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xba386a4ca26b85fd057ab1ef86e3dc7bdeb5ce70",
@@ -25174,7 +25165,7 @@ var background = (function() {
       "name": "Jesus Coin",
       "symbol": "(JESUS)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x243c9be13fAbA09F945ccc565547293337Da0Ad7",
@@ -25182,7 +25173,7 @@ var background = (function() {
       "name": "Truflation",
       "symbol": "(TRUF)",
       "priceUsd": "0.0135",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd2bdaaf2b9cc6981fd273dcb7c04023bfbe0a7fe",
@@ -25190,7 +25181,7 @@ var background = (function() {
       "name": "Aviator",
       "symbol": "(AVI)",
       "priceUsd": "0.0008",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2F42b7d686ca3EffC69778B6ED8493A7787b4d6E",
@@ -25198,7 +25189,7 @@ var background = (function() {
       "name": "Taraxa",
       "symbol": "(TARA)",
       "priceUsd": "0.001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf001937650bb4f62b57521824b2c20f5b91bea05",
@@ -25206,7 +25197,7 @@ var background = (function() {
       "name": "Taraxa Coin",
       "symbol": "(TARA)",
       "priceUsd": "0.001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xac9518ba93eeb2336a03137d254d8cc2e4d0fa38",
@@ -25214,7 +25205,7 @@ var background = (function() {
       "name": "EDUM",
       "symbol": "(EDUM)",
       "priceUsd": "0.1587",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xD1F2586790a5bD6DA1e443441df53aF6EC213D83",
@@ -25222,7 +25213,7 @@ var background = (function() {
       "name": "Ledger Ai",
       "symbol": "(LEDGER)",
       "priceUsd": "0.0025",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8df723295214ea6f21026eeeb4382d475f146f9f",
@@ -25230,7 +25221,7 @@ var background = (function() {
       "name": "Quantoz EURQ",
       "symbol": "(EURQ)",
       "priceUsd": "1.16",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xc71104001a3ccda1bef1177d765831bd1bfe8ee6",
@@ -25238,7 +25229,7 @@ var background = (function() {
       "name": "Native Decentralized Euro Protocol Share",
       "symbol": "(nDEPS)",
       "priceUsd": "0.3836",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4E9623B7e5b6438542458f5EE828d65c24d3AF8c",
@@ -25246,7 +25237,7 @@ var background = (function() {
       "name": "Jerry The Turtle By Matt Furie",
       "symbol": "(JYAI)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xbdbdbdd0c22888e63cb9098ad6d68439197cb091",
@@ -25254,7 +25245,7 @@ var background = (function() {
       "name": "Bondex Token",
       "symbol": "(BDXN)",
       "priceUsd": "0.0329",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x21bfbda47a0b4b5b1248c767ee49f7caa9b23697",
@@ -25262,7 +25253,7 @@ var background = (function() {
       "name": "OVR",
       "symbol": "(OVR)",
       "priceUsd": "0.1026",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x27054b13b1b798b345b591a4d22e6562d47ea75a",
@@ -25270,7 +25261,7 @@ var background = (function() {
       "name": "AirSwap",
       "symbol": "(AST)",
       "priceUsd": "0.0249",
-      "decimal": null
+      "decimal": 4
     },
     {
       "id": "0x61e90a50137e1f645c9ef4a0d3a4f01477738406",
@@ -25278,7 +25269,7 @@ var background = (function() {
       "name": "League of Kingdoms Arena",
       "symbol": "(LOKA)",
       "priceUsd": "0.1151",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3f14920c99beb920afa163031c4e47a3e03b3e4a",
@@ -25286,7 +25277,7 @@ var background = (function() {
       "name": "/send",
       "symbol": "(send)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 0
     },
     {
       "id": "0xf5cfbc74057c610c8ef151a439252680ac68c6dc",
@@ -25294,7 +25285,7 @@ var background = (function() {
       "name": "Octopus Network Token",
       "symbol": "(OCT)",
       "priceUsd": "0.052",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc064f4f215b6a1e4e7f39bd8530c4de0fc43ee9d",
@@ -25302,7 +25293,7 @@ var background = (function() {
       "name": "LeisureMeta",
       "symbol": "(LM)",
       "priceUsd": "0.0016",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x686f2404e77ab0d9070a46cdfb0b7fecdd2318b0",
@@ -25310,7 +25301,7 @@ var background = (function() {
       "name": "Lords",
       "symbol": "(LORDS)",
       "priceUsd": "0.025",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa10bf0aba0c7953f279c4cb8192d3b5de5ea56e8",
@@ -25318,7 +25309,7 @@ var background = (function() {
       "name": "Tarot",
       "symbol": "(TAROT)",
       "priceUsd": "0.0762",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x171120219d3223e008558654ec3254a0f206edb2",
@@ -25326,7 +25317,7 @@ var background = (function() {
       "name": "Wrapped XX",
       "symbol": "(WXX)",
       "priceUsd": "0.0149",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x79d4f0232a66c4c91b89c76362016a1707cfbf4f",
@@ -25334,7 +25325,7 @@ var background = (function() {
       "name": "VNX Franc",
       "symbol": "(VCHF)",
       "priceUsd": "1.26",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6243558a24CC6116aBE751f27E6d7Ede50ABFC76",
@@ -25342,7 +25333,7 @@ var background = (function() {
       "name": "Levva Protocol Token",
       "symbol": "(LVVA)",
       "priceUsd": "0.0036",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfad45e47083e4607302aa43c65fb3106f1cd7607",
@@ -25350,7 +25341,7 @@ var background = (function() {
       "name": "hoge.finance",
       "symbol": "(HOGE)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xC9bCa88B04581699fAb5aa276CCafF7Df957cbbf",
@@ -25358,7 +25349,7 @@ var background = (function() {
       "name": "Ethervista",
       "symbol": "(VISTA)",
       "priceUsd": "5.37",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xF3e4872e6a4cF365888D93b6146a2bAA7348F1A4",
@@ -25366,7 +25357,7 @@ var background = (function() {
       "name": "iShares Silver Trust (Ondo Tokenized)",
       "symbol": "(SLVon)",
       "priceUsd": "43.98",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x71b3a0566f4bf80331d115d8026a7022bf670cce",
@@ -25374,7 +25365,7 @@ var background = (function() {
       "name": "Diment Dollar",
       "symbol": "(DD)",
       "priceUsd": "0.9997",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xaDB2437e6F65682B85F814fBc12FeC0508A7B1D0",
@@ -25382,7 +25373,7 @@ var background = (function() {
       "name": "UniCrypt",
       "symbol": "(UNCX)",
       "priceUsd": "137.55",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2da719db753dfa10a62e140f436e1d67f2ddb0d6",
@@ -25390,7 +25381,7 @@ var background = (function() {
       "name": "CERE Network",
       "symbol": "(CERE)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 10
     },
     {
       "id": "0xC581b735A1688071A1746c968e0798D642EDE491",
@@ -25398,7 +25389,7 @@ var background = (function() {
       "name": "Euro Tether",
       "symbol": "(EURT)",
       "priceUsd": "1.17",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xde17a000ba631c5d7c2bd9fb692efea52d90dee2",
@@ -25406,7 +25397,7 @@ var background = (function() {
       "name": "Ultimate Synthetic Delta Neutral",
       "symbol": "(USDN)",
       "priceUsd": "1.001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe50e009ddb1a4d8ec668eac9d8b2df1f96348707",
@@ -25414,7 +25405,7 @@ var background = (function() {
       "name": "Ctrl",
       "symbol": "(CTRL)",
       "priceUsd": "0.0202",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcE7C3B5E058C196a0EAAa21F8E4BF8C2C07C2935",
@@ -25422,7 +25413,7 @@ var background = (function() {
       "name": "Boom",
       "symbol": "(BOOM)",
       "priceUsd": "0.0195",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd8c978de79e12728e38aa952a6cb4166f891790f",
@@ -25430,7 +25421,7 @@ var background = (function() {
       "name": "Roaring Kitty",
       "symbol": "(ROAR)",
       "priceUsd": "0.0048",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x236501327e701692a281934230af0b6be8df3353",
@@ -25438,7 +25429,7 @@ var background = (function() {
       "name": "Fluence",
       "symbol": "(FLT)",
       "priceUsd": "0.0215",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xca5e50710f656f2e537ce2fc8504db6e24ed3515",
@@ -25446,7 +25437,7 @@ var background = (function() {
       "name": "Xcellar",
       "symbol": "(XCL)",
       "priceUsd": "0.005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xB60acD2057067DC9ed8c083f5aa227a244044fD6",
@@ -25454,7 +25445,7 @@ var background = (function() {
       "name": "Tensorplex Staked TAO",
       "symbol": "(stTAO)",
       "priceUsd": "484.37",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x61c6ebf443ad613c9648762585b3cfd3ba1f3fa8",
@@ -25462,7 +25453,7 @@ var background = (function() {
       "name": "SIX Token",
       "symbol": "(SIX)",
       "priceUsd": "0.0171",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x423352f2c6e0e72422b69af03aba259310146d90",
@@ -25470,7 +25461,7 @@ var background = (function() {
       "name": "RealityMetaverse",
       "symbol": "(RMV)",
       "priceUsd": "0.0063",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2Ebd53d035150f328bd754D6DC66B99B0eDB89aa",
@@ -25478,7 +25469,7 @@ var background = (function() {
       "name": "Metronome2",
       "symbol": "(MET)",
       "priceUsd": "0.5332",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xdd4c6fd31ccf66e250790643947675153c221a91",
@@ -25486,7 +25477,7 @@ var background = (function() {
       "name": "xSILO",
       "symbol": "(xSILO)",
       "priceUsd": "0.0208",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd38bb40815d2b0c2d2c866e0c72c5728ffc76dd9",
@@ -25494,7 +25485,7 @@ var background = (function() {
       "name": "Symbiosis",
       "symbol": "(SIS)",
       "priceUsd": "0.0557",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xCb76314C2540199f4B844D4ebbC7998C604880cA",
@@ -25502,7 +25493,7 @@ var background = (function() {
       "name": "Strawberry AI",
       "symbol": "(BERRY)",
       "priceUsd": "0.0457",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7de91b204c1c737bcee6f000aaa6569cf7061cb7",
@@ -25510,7 +25501,7 @@ var background = (function() {
       "name": "Robonomics",
       "symbol": "(XRT)",
       "priceUsd": "1.58",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x129e5915326ed86f831b0e035acda34b209633d5",
@@ -25518,7 +25509,7 @@ var background = (function() {
       "name": "Pineapple",
       "symbol": "(PAPPLE)",
       "priceUsd": "0.0055",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x2a92525fda8d3ab481f8e2a913b64b64bd1c9fdd",
@@ -25526,7 +25517,7 @@ var background = (function() {
       "name": "welf",
       "symbol": "(WELF)",
       "priceUsd": "0.4168",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x38f9bf9dce51833ec7f03c9dc218197999999999",
@@ -25534,7 +25525,7 @@ var background = (function() {
       "name": "Nya",
       "symbol": "(NYA)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xEfC814a4C676a7314a13954e283dE6CEF597e6b2",
@@ -25542,7 +25533,7 @@ var background = (function() {
       "name": "Mind of Pepe",
       "symbol": "(MIND)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9f9c8ec3534c3ce16f928381372bfbfbfb9f4d24",
@@ -25550,7 +25541,7 @@ var background = (function() {
       "name": "GraphLinq",
       "symbol": "(GLQ)",
       "priceUsd": "0.013",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9ab7bb7fdc60f4357ecfef43986818a2a3569c62",
@@ -25558,7 +25549,7 @@ var background = (function() {
       "name": "Guild of Guardians",
       "symbol": "(GOG)",
       "priceUsd": "0.0056",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4CdA244c7e93045c88f86e6Ec571C223bEc2fc70",
@@ -25566,7 +25557,7 @@ var background = (function() {
       "name": "Vatreni Token",
       "symbol": "(VATRENI)",
       "priceUsd": "1.13",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x35A18000230DA775CAc24873d00Ff85BccdeD550",
@@ -25574,7 +25565,7 @@ var background = (function() {
       "name": "Compound Uniswap",
       "symbol": "(cUNI)",
       "priceUsd": "0.1273",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xf59257E961883636290411c11ec5Ae622d19455e",
@@ -25582,7 +25573,7 @@ var background = (function() {
       "name": "Floor",
       "symbol": "(FLOOR)",
       "priceUsd": "4.77",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x9DCf7f739B8C0270E2FC0Cc8D0DaBe355a150dBa",
@@ -25590,7 +25581,7 @@ var background = (function() {
       "name": "iShares Russell 2000 Value ETF (Ondo Tokenized)",
       "symbol": "(IWNon)",
       "priceUsd": "181.06",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf1f955016EcbCd7321c7266BccFB96c68ea5E49b",
@@ -25598,7 +25589,7 @@ var background = (function() {
       "name": "Rally",
       "symbol": "(RLY)",
       "priceUsd": "0.0009",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf6b1117ec07684d3958cad8beb1b302bfd21103f",
@@ -25606,7 +25597,7 @@ var background = (function() {
       "name": "Tesla (Ondo Tokenized)",
       "symbol": "(TSLAon)",
       "priceUsd": "435.37",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x792905A8B7c0a22d56E78e849F95c162018A4E2D",
@@ -25614,7 +25605,7 @@ var background = (function() {
       "name": "Renta Token",
       "symbol": "(RENTA)",
       "priceUsd": "0.0097",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x83915de0d525bb57a38cd97d9f508cabead6a0d5",
@@ -25622,7 +25613,7 @@ var background = (function() {
       "name": "Wrapped XOC",
       "symbol": "(WXOC)",
       "priceUsd": "0.2376",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8390a1DA07E376ef7aDd4Be859BA74Fb83aA02D5",
@@ -25630,7 +25621,7 @@ var background = (function() {
       "name": "GROK",
       "symbol": "(GROK)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x10ea9e5303670331bdddfa66a4cea47dae4fcf3b",
@@ -25638,7 +25629,7 @@ var background = (function() {
       "name": "Session Token",
       "symbol": "(SESH)",
       "priceUsd": "0.053",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xe0bceef36f3a6efdd5eebfacd591423f8549b9d5",
@@ -25646,7 +25637,7 @@ var background = (function() {
       "name": "Defactor",
       "symbol": "(FACTR)",
       "priceUsd": "0.0142",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9928a8600D14ac22c0be1E8D58909834d7ceAf13",
@@ -25654,7 +25645,7 @@ var background = (function() {
       "name": "Wrapped DNX",
       "symbol": "(0xDNX)",
       "priceUsd": "0.04",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xf659c15AEB6E41A9edAcBbF3fAeF3902c7f3fE1b",
@@ -25662,7 +25653,7 @@ var background = (function() {
       "name": "Bifrost Voucher ASTR",
       "symbol": "(vASTR)",
       "priceUsd": "0.0874",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x61c57c187557442393a96bA8e6FDfE27610832a5",
@@ -25670,7 +25661,7 @@ var background = (function() {
       "name": "Bifrost Voucher BNC",
       "symbol": "(vBNC)",
       "priceUsd": "0.0874",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0Bc2e0cab4AD1Dd1398D70bc268c0502e8A6DF24",
@@ -25678,7 +25669,7 @@ var background = (function() {
       "name": "Bifrost Voucher GLMR",
       "symbol": "(vGLMR)",
       "priceUsd": "0.0874",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1Fd097B75679a2896c007da75F4C74598A46bB7E",
@@ -25686,7 +25677,7 @@ var background = (function() {
       "name": "BNC",
       "symbol": "(xcBNC)",
       "priceUsd": "0.0874",
-      "decimal": null
+      "decimal": 12
     },
     {
       "id": "0xD8912C10681D8B21Fd3742244f44658dBA12264E",
@@ -25694,7 +25685,7 @@ var background = (function() {
       "name": "Pluton",
       "symbol": "(PLU)",
       "priceUsd": "0.3396",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xaee5913ffd19dbca4fd1ef6f3925ed0414407d37",
@@ -25702,7 +25693,7 @@ var background = (function() {
       "name": "Yelay",
       "symbol": "(YLAY)",
       "priceUsd": "0.006",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa4e8c3ec456107ea67d3075bf9e3df3a75823db0",
@@ -25710,7 +25701,7 @@ var background = (function() {
       "name": "Loom",
       "symbol": "(LOOM)",
       "priceUsd": "0.005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7c07f7abe10ce8e33dc6c5ad68fe033085256a84",
@@ -25718,7 +25709,7 @@ var background = (function() {
       "name": "Interest Compounding ETH Index",
       "symbol": "(icETH)",
       "priceUsd": "2,010.14",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa831a4e181f25d3b35949e582ff27cc44e703f37",
@@ -25726,7 +25717,7 @@ var background = (function() {
       "name": "ALEX",
       "symbol": "(ALEX)",
       "priceUsd": "0.0047",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9992ec3cf6a55b00978cddf2b27bc6882d88d1ec",
@@ -25734,7 +25725,7 @@ var background = (function() {
       "name": "Polymath",
       "symbol": "(POLY)",
       "priceUsd": "0.0371",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x656c00e1bcd96f256f224ad9112ff426ef053733",
@@ -25742,7 +25733,7 @@ var background = (function() {
       "name": "Efinity Token",
       "symbol": "(EFI)",
       "priceUsd": "0.0467",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xbbbb2d4d765c1e455e4896a64ba3883e914abbbb",
@@ -25750,7 +25741,7 @@ var background = (function() {
       "name": "BitmapPunks",
       "symbol": "(BMP)",
       "priceUsd": "0.9552",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x761a3557184cbc07b7493da0661c41177b2f97fa",
@@ -25758,7 +25749,7 @@ var background = (function() {
       "name": "ValleyDAO Token",
       "symbol": "(GROW)",
       "priceUsd": "0.3742",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x31e4efe290973ebe91b3a875a7994f650942d28f",
@@ -25766,7 +25757,7 @@ var background = (function() {
       "name": "SHRAPToken",
       "symbol": "(SHRAP)",
       "priceUsd": "0.0026",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9506d37f70eb4c3d79c398d326c871abbf10521d",
@@ -25774,7 +25765,7 @@ var background = (function() {
       "name": "Media Licensing Token",
       "symbol": "(MLT)",
       "priceUsd": "0.0316",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1c9922314ed1415c95b9fd453c3818fd41867d0b",
@@ -25782,7 +25773,7 @@ var background = (function() {
       "name": "TOWER",
       "symbol": "(TOWER)",
       "priceUsd": "0.001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe939f011a3d8fc0aa874c97e8156053a903d7176",
@@ -25790,7 +25781,7 @@ var background = (function() {
       "name": "Dolz",
       "symbol": "(DOLZ)",
       "priceUsd": "0.0057",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x37f04d2c3ae075fad5483bb918491f656b12bdb6",
@@ -25798,7 +25789,7 @@ var background = (function() {
       "name": "Vestchain",
       "symbol": "(VEST)",
       "priceUsd": "0.001",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x6d57b2e05f26c26b549231c866bdd39779e4a488",
@@ -25806,7 +25797,7 @@ var background = (function() {
       "name": "VNX Gold",
       "symbol": "(VNXAU)",
       "priceUsd": "133.19",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xD9Ec3ff1f8be459Bb9369b4E79e9Ebcf7141C093",
@@ -25814,7 +25805,7 @@ var background = (function() {
       "name": "KardiaChain Token",
       "symbol": "(KAI)",
       "priceUsd": "0.0008",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd9016a907dc0ecfa3ca425ab20b6b785b42f2373",
@@ -25822,7 +25813,7 @@ var background = (function() {
       "name": "GAMEE",
       "symbol": "(GMEE)",
       "priceUsd": "0.0028",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4cce605ed955295432958d8951d0b176c10720d5",
@@ -25830,7 +25821,7 @@ var background = (function() {
       "name": "AUDD",
       "symbol": "(AUDD)",
       "priceUsd": "0.6508",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xe2512a2f19f0388ad3d7a5263eaa82acd564827b",
@@ -25838,7 +25829,7 @@ var background = (function() {
       "name": "Shido",
       "symbol": "(SHIDO)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2C3b62CdeaB213ff58ad24fe8bBDF224c7F66Dce",
@@ -25846,7 +25837,7 @@ var background = (function() {
       "name": "MusmeCoin",
       "symbol": "(MSM)",
       "priceUsd": "0.0015",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8e6cd950ad6ba651f6dd608dc70e5886b1aa6b24",
@@ -25854,7 +25845,7 @@ var background = (function() {
       "name": "StarLink",
       "symbol": "(STARL)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa44e5137293e855b1b7bc7e2c6f8cd796ffcb037",
@@ -25862,7 +25853,7 @@ var background = (function() {
       "name": "SENTinel",
       "symbol": "(SENT)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xc81978862b6ce566400579a5f8975732d42bd410",
@@ -25870,7 +25861,7 @@ var background = (function() {
       "name": "Sentinel",
       "symbol": "(DVPN)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xfc385a1df85660a7e041423db512f779070fcede",
@@ -25878,7 +25869,7 @@ var background = (function() {
       "name": "ZKLink",
       "symbol": "(ZKL)",
       "priceUsd": "0.0094",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3d078b97918ede947af59e679ecef9fd87c32082",
@@ -25886,7 +25877,7 @@ var background = (function() {
       "name": "Edgevana Staked SOL (IBC)",
       "symbol": "(edgeSOL)",
       "priceUsd": "241.34",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x1410434b0346f5be678d0fb554e5c7ab620f8f4a",
@@ -25894,7 +25885,7 @@ var background = (function() {
       "name": "KAN",
       "symbol": "(KAN)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x26d3c0d9f4cc4c130097b6afdebe4f5e497e6bdf",
@@ -25902,7 +25893,7 @@ var background = (function() {
       "name": "Mynth",
       "symbol": "(MNT)",
       "priceUsd": "0.0827",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x549020a9Cb845220D66d3E9c6D9F9eF61C981102",
@@ -25910,7 +25901,7 @@ var background = (function() {
       "name": "SIDUS",
       "symbol": "(SIDUS)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4b91dfa774acde7ed70e93a6438363feaaa40f54",
@@ -25918,7 +25909,7 @@ var background = (function() {
       "name": "SavePlanetEarth",
       "symbol": "(SPE)",
       "priceUsd": "0.0062",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x476c5E26a75bd202a9683ffD34359C0CC15be0fF",
@@ -25926,7 +25917,7 @@ var background = (function() {
       "name": "Serum",
       "symbol": "(SRM)",
       "priceUsd": "0.0099",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xe3adaa4fb7c92ab833ee08b3561d9c434aa2a3ee",
@@ -25934,7 +25925,7 @@ var background = (function() {
       "name": "Serum",
       "symbol": "(SRM)",
       "priceUsd": "0.0099",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xd27B128dc6536309CdebF7F1AFf0cB7717Bc0268",
@@ -25942,7 +25933,7 @@ var background = (function() {
       "name": "EtherEmpires",
       "symbol": "(ETE)",
       "priceUsd": "0.0073",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb755506531786C8aC63B756BaB1ac387bACB0C04",
@@ -25950,7 +25941,7 @@ var background = (function() {
       "name": "ZARP Stablecoin",
       "symbol": "(ZARP)",
       "priceUsd": "0.0572",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfc60fc0145d7330e5abcfc52af7b043a1ce18e7d",
@@ -25958,7 +25949,7 @@ var background = (function() {
       "name": "GVNR",
       "symbol": "(GVNR)",
       "priceUsd": "0.305",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x054c9d4c6f4ea4e14391addd1812106c97d05690",
@@ -25966,7 +25957,7 @@ var background = (function() {
       "name": "Liberland Dollar",
       "symbol": "(LLD)",
       "priceUsd": "1.38",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xA1Aa371E450C5AeE7fff259cbF5ccA9384227272",
@@ -25974,7 +25965,7 @@ var background = (function() {
       "name": "PentagonChain",
       "symbol": "(PC)",
       "priceUsd": "18.15",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa2c2c937333165d4c5f2dc5f31a43e1239fecfeb",
@@ -25982,7 +25973,7 @@ var background = (function() {
       "name": "Hera Token",
       "symbol": "(HERA)",
       "priceUsd": "0.7782",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x661c70333aa1850ccdbae82776bb436a0fcfeefb",
@@ -25990,7 +25981,7 @@ var background = (function() {
       "name": "eBTC",
       "symbol": "(EBTC)",
       "priceUsd": "113,244.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4e9e4ab99cfc14b852f552f5fb3aa68617825b6c",
@@ -25998,7 +25989,7 @@ var background = (function() {
       "name": "SolarCoin on Mainnet",
       "symbol": "(SLR)",
       "priceUsd": "0.055",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x243cacb4d5ff6814ad668c3e225246efa886ad5a",
@@ -26006,7 +25997,7 @@ var background = (function() {
       "name": "Shina Inu",
       "symbol": "(SHI)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xadf7c35560035944e805d98ff17d58cde2449389",
@@ -26014,7 +26005,7 @@ var background = (function() {
       "name": "Spectral Token",
       "symbol": "(SPEC)",
       "priceUsd": "0.1727",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5d07f52ae5f779422447c2a32f58c93a15e7d6f2",
@@ -26022,7 +26013,7 @@ var background = (function() {
       "name": "Kylin Network Token",
       "symbol": "(KYL)",
       "priceUsd": "0.0131",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x691b126cf619707ed5d16cab1b27c000aa8de300",
@@ -26030,7 +26021,7 @@ var background = (function() {
       "name": "Lockheed (Ondo Tokenized)",
       "symbol": "(LMTon)",
       "priceUsd": "492.67",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8eD955a2b7d2C3a17a9d05dACa95E01818f8C11e",
@@ -26038,7 +26029,7 @@ var background = (function() {
       "name": "APF Coin",
       "symbol": "(APFC)",
       "priceUsd": "0.0378",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0b498ff89709d3838a063f1dfa463091f9801c2b",
@@ -26046,7 +26037,7 @@ var background = (function() {
       "name": "BTC 2x Flexible Leverage Index",
       "symbol": "(BTC2x-FLI)",
       "priceUsd": "52.76",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc52FaFDc900cB92Ae01E6E4F8979aF7f436e2EB2",
@@ -26054,7 +26045,7 @@ var background = (function() {
       "name": "Settled ETHXY Token",
       "symbol": "(SEXY)",
       "priceUsd": "0.0348",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x00813E3421E1367353BfE7615c7f7f133C89df74",
@@ -26062,7 +26053,7 @@ var background = (function() {
       "name": "Splintershards",
       "symbol": "(SPS)",
       "priceUsd": "0.0071",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x908ddb096bfb3acb19e2280aad858186ea4935c4",
@@ -26070,7 +26061,7 @@ var background = (function() {
       "name": "eesee",
       "symbol": "(ESE)",
       "priceUsd": "0.006",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x37e1160184f7dd29f00b78c050bf13224780b0b0",
@@ -26078,7 +26069,7 @@ var background = (function() {
       "name": "Yuan Chain New",
       "symbol": "(YCC)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x8c543aed163909142695f2d2acd0d55791a9edb9",
@@ -26086,7 +26077,7 @@ var background = (function() {
       "name": "VLX",
       "symbol": "(VLX)",
       "priceUsd": "0.0012",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xdd974d5c2e2928dea5f71b9825b8b646686bd200",
@@ -26094,7 +26085,7 @@ var background = (function() {
       "name": "KyberNetwork",
       "symbol": "(KNC)",
       "priceUsd": "0.3049",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf8C3527CC04340b208C854E985240c02F7B7793f",
@@ -26102,7 +26093,7 @@ var background = (function() {
       "name": "Frontier Token",
       "symbol": "(FRONT)",
       "priceUsd": "0.0383",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7a65cb87f596caf31a4932f074c59c0592be77d7",
@@ -26110,7 +26101,7 @@ var background = (function() {
       "name": "Zypto Token",
       "symbol": "(ZYPTO)",
       "priceUsd": "0.0039",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6e5970dbd6fc7eb1f29c6d2edf2bc4c36124c0c1",
@@ -26118,7 +26109,7 @@ var background = (function() {
       "name": "Polytrade",
       "symbol": "(TRADE)",
       "priceUsd": "0.0731",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd0a6053f087E87a25dC60701ba6E663b1a548E85",
@@ -26126,7 +26117,7 @@ var background = (function() {
       "name": "BLOCKLORDS",
       "symbol": "(LRDS)",
       "priceUsd": "0.0822",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xbA3f535bbCcCcA2A154b573Ca6c5A49BAAE0a3ea",
@@ -26134,7 +26125,7 @@ var background = (function() {
       "name": "DecentralizedEURO",
       "symbol": "(dEURO)",
       "priceUsd": "1.16",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc5fb36dd2fb59d3b98deff88425a3f425ee469ed",
@@ -26142,7 +26133,7 @@ var background = (function() {
       "name": "Dejitaru Tsuka",
       "symbol": "(TSUKA)",
       "priceUsd": "0.0033",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x772358ef6ed3e18BdE1263F7d229601c5fa81875",
@@ -26150,7 +26141,7 @@ var background = (function() {
       "name": "SNP adverse",
       "symbol": "(SNPAD)",
       "priceUsd": "0.0118",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf192957AE52dB3eb088654403CC2eDeD014ae556",
@@ -26158,7 +26149,7 @@ var background = (function() {
       "name": "Eli Lilly (Ondo Tokenized)",
       "symbol": "(LLYon)",
       "priceUsd": "826.87",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xC17c30e98541188614dF99239cABD40280810cA3",
@@ -26166,7 +26157,7 @@ var background = (function() {
       "name": "EverRise",
       "symbol": "(RISE)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb1dc9124c395c1e97773ab855d66e879f053a289",
@@ -26174,7 +26165,7 @@ var background = (function() {
       "name": "yAxis",
       "symbol": "(YAX)",
       "priceUsd": "3.5308",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0ada190c81b814548ddc2f6adc4a689ce7c1fe73",
@@ -26182,7 +26173,7 @@ var background = (function() {
       "name": "yAxis V2",
       "symbol": "(YAXIS)",
       "priceUsd": "3.5308",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xF4134146AF2d511Dd5EA8cDB1C4AC88C57D60404",
@@ -26190,7 +26181,7 @@ var background = (function() {
       "name": "SunContract",
       "symbol": "(SNC)",
       "priceUsd": "0.0267",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xdf801468a808a32656d2ed2d2d80b72a129739f4",
@@ -26198,7 +26189,7 @@ var background = (function() {
       "name": "Somnium Space Cubes",
       "symbol": "(CUBE)",
       "priceUsd": "0.2619",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x8dCE83ECa4af45dbe618Da1779F9Aaca43201084",
@@ -26206,7 +26197,7 @@ var background = (function() {
       "name": "AlphaKEK.AI",
       "symbol": "(AIKEK)",
       "priceUsd": "0.0132",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x509A38b7a1cC0dcd83Aa9d06214663D9eC7c7F4a",
@@ -26214,7 +26205,7 @@ var background = (function() {
       "name": "BlocksquareToken",
       "symbol": "(BST)",
       "priceUsd": "0.0515",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6ba75d640bebfe5da1197bb5a2aff3327789b5d3",
@@ -26222,7 +26213,7 @@ var background = (function() {
       "name": "VNX Euro",
       "symbol": "(VEUR)",
       "priceUsd": "1.17",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x411099c0b413f4feddb10edf6a8be63bd321311c",
@@ -26230,7 +26221,7 @@ var background = (function() {
       "name": "Hello",
       "symbol": "(HELLO)",
       "priceUsd": "0.006",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x956F47F50A910163D8BF957Cf5846D573E7f87CA",
@@ -26238,7 +26229,7 @@ var background = (function() {
       "name": "Fei USD",
       "symbol": "(FEI)",
       "priceUsd": "1.003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x240d6faf8c3b1a7394e371792a3bf9d28dd65515",
@@ -26246,7 +26237,7 @@ var background = (function() {
       "name": "Brett",
       "symbol": "(BRETT)",
       "priceUsd": "0.0463",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xb5d730d442e1d5b119fb4e5c843c48a64202ef92",
@@ -26254,7 +26245,7 @@ var background = (function() {
       "name": "Sabai Ecoverse Token",
       "symbol": "(SABAI)",
       "priceUsd": "0.006",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x23b608675a2b2fb1890d3abbd85c5775c51691d5",
@@ -26262,7 +26253,7 @@ var background = (function() {
       "name": "Unisocks Edition 0",
       "symbol": "(SOCKS)",
       "priceUsd": "10,686.18",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1121AcC14c63f3C872BFcA497d10926A6098AAc5",
@@ -26270,7 +26261,7 @@ var background = (function() {
       "name": "Department Of Government Efficiency",
       "symbol": "(DOGE)",
       "priceUsd": "0.0032",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6468e79A80C0eaB0F9A2B574c8d5bC374Af59414",
@@ -26278,7 +26269,7 @@ var background = (function() {
       "name": "E-RADIX",
       "symbol": "(eXRD)",
       "priceUsd": "0.0026",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x31429d1856ad1377a8a0079410b297e1a9e214c2",
@@ -26286,7 +26277,7 @@ var background = (function() {
       "name": "ANGLE",
       "symbol": "(ANGLE)",
       "priceUsd": "0.0156",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xeb4c2781e4eba804ce9a9803c67d0893436bb27d",
@@ -26294,7 +26285,7 @@ var background = (function() {
       "name": "renBTC",
       "symbol": "(renBTC)",
       "priceUsd": "10,303.38",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x6ADb2E268de2aA1aBF6578E4a8119b960E02928F",
@@ -26302,7 +26293,7 @@ var background = (function() {
       "name": "ShibaDoge",
       "symbol": "(ShibDoge)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x0305f515fa978cf87226cf8A9776D25bcfb2Cc0B",
@@ -26310,7 +26301,7 @@ var background = (function() {
       "name": "Pepe 2.0",
       "symbol": "(PEPE2.0)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x58efe15c0404ab22f87e4495d71f6f2077e862be",
@@ -26318,7 +26309,7 @@ var background = (function() {
       "name": "USDT (Solana) (IBC)",
       "symbol": "(USDT)",
       "priceUsd": "1.003",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x5fde99e121f3ac02e7d6acb081db1f89c1e93c17",
@@ -26326,7 +26317,7 @@ var background = (function() {
       "name": "MYSO Token",
       "symbol": "(MYT)",
       "priceUsd": "0.0459",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2d1f7226bd1f780af6b9a49dcc0ae00e8df4bdee",
@@ -26334,7 +26325,7 @@ var background = (function() {
       "name": "NVIDIA (Ondo Tokenized)",
       "symbol": "(NVDAon)",
       "priceUsd": "185.76",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xD4F4D0a10BcaE123bB6655E8Fe93a30d01eEbD04",
@@ -26342,7 +26333,7 @@ var background = (function() {
       "name": "LinqAI",
       "symbol": "(LNQ)",
       "priceUsd": "0.0105",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8db036f007841C21B97eFF7dfc2c187241d59BaF",
@@ -26350,7 +26341,7 @@ var background = (function() {
       "name": "CyberKongz",
       "symbol": "(KONG)",
       "priceUsd": "0.0079",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb7cb1c96db6b22b0d3d9536e0108d062bd488f74",
@@ -26358,7 +26349,7 @@ var background = (function() {
       "name": "Walton",
       "symbol": "(WTC)",
       "priceUsd": "0.0339",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x74a03d741226f738098C35da8188E57acA50d146",
@@ -26366,7 +26357,7 @@ var background = (function() {
       "name": "Coca-Cola (Ondo Tokenized)",
       "symbol": "(KOon)",
       "priceUsd": "70.05",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x96c3530bfd0a906a123a4e26cebb635636b41f9d",
@@ -26374,7 +26365,7 @@ var background = (function() {
       "name": "HYDRA",
       "symbol": "(HYDRA)",
       "priceUsd": "0.1035",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa3F4341C3fEf5963AB04135D2014AC7d68222E19",
@@ -26382,7 +26373,7 @@ var background = (function() {
       "name": "LogX Network",
       "symbol": "(LOGX)",
       "priceUsd": "0.0059",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x78d11e37e890af4589fc9d0f6f884fd165c5aa0a",
@@ -26390,7 +26381,7 @@ var background = (function() {
       "name": "Cryptocurrency Coin",
       "symbol": "(crypto)",
       "priceUsd": "0.003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x50f09629d0afdf40398a3f317cc676ca9132055c",
@@ -26398,7 +26389,7 @@ var background = (function() {
       "name": "EVAI.IO",
       "symbol": "(EVAI)",
       "priceUsd": "0.1287",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xbbbbbbb5aa847a2003fbc6b5c16df0bd1e725f61",
@@ -26406,7 +26397,7 @@ var background = (function() {
       "name": "B.Protocol",
       "symbol": "(BPRO)",
       "priceUsd": "0.6355",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x51bd4f39803fcaeff3ef45aae2c3aaff0b9fadcb",
@@ -26414,7 +26405,7 @@ var background = (function() {
       "name": "BOSAGORA",
       "symbol": "(BOA)",
       "priceUsd": "0.0056",
-      "decimal": null
+      "decimal": 7
     },
     {
       "id": "0x192675d1e131b9e339f16603e21b01a845d8c21e",
@@ -26422,7 +26413,7 @@ var background = (function() {
       "name": "ShareToken",
       "symbol": "(SHR)",
       "priceUsd": "0.0009",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3a810ff7211b40c4fa76205a14efe161615d0385",
@@ -26430,7 +26421,7 @@ var background = (function() {
       "name": "AI Network",
       "symbol": "(AIN)",
       "priceUsd": "0.011",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x111111517e4929d3dcbdfa7cce55d30d4b6bc4d6",
@@ -26438,7 +26429,7 @@ var background = (function() {
       "name": "ICHI",
       "symbol": "(ICHI)",
       "priceUsd": "0.3147",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x92cc36d66e9d739d50673d1f27929a371fb83a67",
@@ -26446,7 +26437,7 @@ var background = (function() {
       "name": "Wagmi",
       "symbol": "(WAGMI)",
       "priceUsd": "0.0016",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x83e9f223e1edb3486f876ee888d76bfba26c475a",
@@ -26454,7 +26445,7 @@ var background = (function() {
       "name": "BlockchainSpace",
       "symbol": "(GUILD)",
       "priceUsd": "0.0066",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x944824290cc12f31ae18ef51216a223ba4063092",
@@ -26462,7 +26453,7 @@ var background = (function() {
       "name": "Masa Token",
       "symbol": "(MASA)",
       "priceUsd": "0.0053",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x06954faa913fa14c28eb1b2e459594f22f33f3de",
@@ -26470,7 +26461,7 @@ var background = (function() {
       "name": "Pfizer (Ondo Tokenized)",
       "symbol": "(PFEon)",
       "priceUsd": "25.09",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x915424ac489433130d92b04096f3b96c82e92a9d",
@@ -26478,7 +26469,7 @@ var background = (function() {
       "name": "Prosper",
       "symbol": "(PROS)",
       "priceUsd": "0.057",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6eCf5FE60e27cd03ABdBA3a19Af8dC6845A0dA58",
@@ -26486,7 +26477,7 @@ var background = (function() {
       "name": "Boba Cat",
       "symbol": "(BOBA)",
       "priceUsd": "0.0029",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x92f419fb7a750aed295b0ddf536276bf5a40124f",
@@ -26494,7 +26485,7 @@ var background = (function() {
       "name": "Taτsu",
       "symbol": "(TATSU)",
       "priceUsd": "2.89",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x282A69142bac47855C3fbE1693FcC4bA3B4d5Ed6",
@@ -26502,7 +26493,7 @@ var background = (function() {
       "name": "Carrot",
       "symbol": "(CARROT)",
       "priceUsd": "0.0468",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x00000000000007c8612ba63df8ddefd9e6077c97",
@@ -26510,7 +26501,7 @@ var background = (function() {
       "name": "NANI",
       "symbol": "(⌘)",
       "priceUsd": "0.0044",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x000000000000629d5f7ce20b868d0ac1739104b9",
@@ -26518,7 +26509,7 @@ var background = (function() {
       "name": "xNANI",
       "symbol": "(xNANI)",
       "priceUsd": "0.0044",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd4fcde9bb1d746dd7e5463b01dd819ee06af25db",
@@ -26526,7 +26517,7 @@ var background = (function() {
       "name": "Restaked EIGEN",
       "symbol": "(ezEIGEN)",
       "priceUsd": "1.48",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7D8146cf21e8D7cbe46054e01588207b51198729",
@@ -26534,7 +26525,7 @@ var background = (function() {
       "name": "BOB",
       "symbol": "(BOB)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe2f2a5c287993345a840db3b0845fbc70f5935a5",
@@ -26542,7 +26533,7 @@ var background = (function() {
       "name": "mStable USD",
       "symbol": "(mUSD)",
       "priceUsd": "1.001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x22514ffb0d7232a56f0c24090e7b68f179faa940",
@@ -26550,7 +26541,7 @@ var background = (function() {
       "name": "QORPO Token",
       "symbol": "(QORPO)",
       "priceUsd": "0.0073",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5fc111f3fa4c6b32eaf65659cfebdeed57234069",
@@ -26558,7 +26549,7 @@ var background = (function() {
       "name": "0xGasless",
       "symbol": "(0xGas)",
       "priceUsd": "0.259",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa150376112dd24e873086b51347eddd5f2e147d5",
@@ -26566,7 +26557,7 @@ var background = (function() {
       "name": "Grix",
       "symbol": "(GRIX)",
       "priceUsd": "0.0259",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf5f52266a57e6d7312da39bd7ab9527b9e975c40",
@@ -26574,7 +26565,7 @@ var background = (function() {
       "name": "Agents Virtual Machine",
       "symbol": "(AVM)",
       "priceUsd": "0.054",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7AE4f8885f6cFa41a692cb9DA3789cfa6A83e9f2",
@@ -26582,7 +26573,7 @@ var background = (function() {
       "name": "GENOME",
       "symbol": "(GENOME)",
       "priceUsd": "0.0028",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x16631e53c20fd2670027c6d53efe2642929b285c",
@@ -26590,7 +26581,7 @@ var background = (function() {
       "name": "pTokens SAFEMOON",
       "symbol": "(pSAFEMOON)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xbbee07b3e8121227afcfe1e2b82772246226128e",
@@ -26598,7 +26589,7 @@ var background = (function() {
       "name": "Vertex",
       "symbol": "(VRTX)",
       "priceUsd": "0.0053",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x66e09ec17629574a0cc8abc480b0c2572fcd6985",
@@ -26606,7 +26597,7 @@ var background = (function() {
       "name": "Biswap",
       "symbol": "(BSW)",
       "priceUsd": "0.0056",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xBd2949F67DcdC549c6Ebe98696449Fa79D988A9F",
@@ -26614,7 +26605,7 @@ var background = (function() {
       "name": "Meter Governance mapped by Meter.io",
       "symbol": "(eMTRG)",
       "priceUsd": "0.0853",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x055999B83f9cADE9E3988A0f34Ef72817566800D",
@@ -26622,7 +26613,7 @@ var background = (function() {
       "name": "RTB",
       "symbol": "(RTB)",
       "priceUsd": "0.005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x339ce23a355ed6d513dd3e1462975c4ecd86823a",
@@ -26630,7 +26621,7 @@ var background = (function() {
       "name": "Procter & Gamble (Ondo Tokenized)",
       "symbol": "(PGon)",
       "priceUsd": "154.27",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x68037790a0229e9ce6eaa8a99ea92964106c4703",
@@ -26638,7 +26629,7 @@ var background = (function() {
       "name": "PAR Stablecoin",
       "symbol": "(PAR)",
       "priceUsd": "1.22",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x14c3abf95cb9c93a8b82c1cdcb76d72cb87b2d4c",
@@ -26646,7 +26637,7 @@ var background = (function() {
       "name": "Apple (Ondo Tokenized)",
       "symbol": "(AAPLon)",
       "priceUsd": "262.42",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x674C6Ad92Fd080e4004b2312b45f796a192D27a0",
@@ -26654,7 +26645,7 @@ var background = (function() {
       "name": "Neutrino USD",
       "symbol": "(USDN)",
       "priceUsd": "0.028",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2ba592F78dB6436527729929AAf6c908497cB200",
@@ -26662,7 +26653,7 @@ var background = (function() {
       "name": "Cream",
       "symbol": "(CREAM)",
       "priceUsd": "1.17",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x970b9bb2c0444f5e81e9d0efb84c8ccdcdcaf84d",
@@ -26670,7 +26661,7 @@ var background = (function() {
       "name": "Fuse Token",
       "symbol": "(FUSE)",
       "priceUsd": "0.0087",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4C82c8cD9a218612DCe60b156B73A36705645e3b",
@@ -26678,7 +26669,7 @@ var background = (function() {
       "name": "McDonald's (Ondo Tokenized)",
       "symbol": "(MCDon)",
       "priceUsd": "304.99",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa1d0E215a23d7030842FC67cE582a6aFa3CCaB83",
@@ -26686,7 +26677,7 @@ var background = (function() {
       "name": "YFII.finance",
       "symbol": "(YFII)",
       "priceUsd": "66.77",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xFd50Fc4E3686a8DA814c5C3D6121d8aB98a537F0",
@@ -26694,7 +26685,7 @@ var background = (function() {
       "name": "iShares Core S&P MidCap ETF (Ondo Tokenized)",
       "symbol": "(IJHon)",
       "priceUsd": "65.54",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x672f4fa517894496b8a958b4b3fca068ce513a39",
@@ -26702,7 +26693,7 @@ var background = (function() {
       "name": "DexCheck",
       "symbol": "(DCK)",
       "priceUsd": "0.0038",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x446F2A8A39Cc730ef378Be759A3c57f1a3fE824c",
@@ -26710,7 +26701,7 @@ var background = (function() {
       "name": "NanoByte Token",
       "symbol": "(NBT)",
       "priceUsd": "0.0021",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf0b2dd79324a66d2108c961d680f7616e1486bb0",
@@ -26718,7 +26709,7 @@ var background = (function() {
       "name": "Silo Token",
       "symbol": "(SILO)",
       "priceUsd": "0.0163",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x818fc6c2ec5986bc6e2cbf00939d90556ab12ce5",
@@ -26726,7 +26717,7 @@ var background = (function() {
       "name": "Kin",
       "symbol": "(KIN)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xF75302720787c2a2176C87b1919059c4eAAc8B98",
@@ -26734,7 +26725,7 @@ var background = (function() {
       "name": "CFGI",
       "symbol": "(CFGI)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x60f67e1015b3f069dd4358a78c38f83fe3a667a9",
@@ -26742,7 +26733,7 @@ var background = (function() {
       "name": "Route",
       "symbol": "(ROUTE)",
       "priceUsd": "0.0042",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x03ab458634910aad20ef5f1c8ee96f1d6ac54919",
@@ -26750,7 +26741,7 @@ var background = (function() {
       "name": "Rai Reflex Index",
       "symbol": "(RAI)",
       "priceUsd": "4.24",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x249ca82617ec3dfb2589c4c17ab7ec9765350a18",
@@ -26758,7 +26749,7 @@ var background = (function() {
       "name": "Verse",
       "symbol": "(VERSE)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x070D79021dD7e841123cB0CF554993bF683c511D",
@@ -26766,7 +26757,7 @@ var background = (function() {
       "name": "iShares Russell 2000 ETF (Ondo Tokenized)",
       "symbol": "(IWMon)",
       "priceUsd": "247.44",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8e0e57dcb1ce8d9091df38ec1bfc3b224529754a",
@@ -26774,7 +26765,7 @@ var background = (function() {
       "name": "Moon Tropica",
       "symbol": "(CAH)",
       "priceUsd": "0.8398",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x672fdBA7055bddFa8fD6bD45B1455cE5eB97f499",
@@ -26782,7 +26773,7 @@ var background = (function() {
       "name": "ARC",
       "symbol": "(ARC)",
       "priceUsd": "0.0024",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x943af2ece93118b973c95c2f698ee9d15002e604",
@@ -26790,7 +26781,7 @@ var background = (function() {
       "name": "DUEL Token",
       "symbol": "(DUEL)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xB812837b81a3a6b81d7CD74CfB19A7f2784555E5",
@@ -26798,7 +26789,7 @@ var background = (function() {
       "name": "Microsoft (Ondo Tokenized)",
       "symbol": "(MSFTon)",
       "priceUsd": "522.74",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xff836a5821e69066c87e268bc51b849fab94240c",
@@ -26806,7 +26797,7 @@ var background = (function() {
       "name": "Real Smurf Cat",
       "symbol": "(шайлушай)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5485a469fAEa1492191Cfce7528AB6E58135aA4d",
@@ -26814,7 +26805,7 @@ var background = (function() {
       "name": "Osmi AI",
       "symbol": "(OSMI)",
       "priceUsd": "0.0107",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3301ee63fb29f863f2333bd4466acb46cd8323e6",
@@ -26822,7 +26813,7 @@ var background = (function() {
       "name": "Akita Inu",
       "symbol": "(AKITA)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xEC213F83defB583af3A000B1c0ada660b1902A0F",
@@ -26830,7 +26821,7 @@ var background = (function() {
       "name": "Presearch",
       "symbol": "(PRE)",
       "priceUsd": "0.0062",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x08f5a9235b08173b7569f83645d2c7fb55e8ccd8",
@@ -26838,7 +26829,7 @@ var background = (function() {
       "name": "Tierion Network Token",
       "symbol": "(TNT)",
       "priceUsd": "0.0057",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x59a529070fbb61e6d6c91f952ccb7f35c34cf8aa",
@@ -26846,7 +26837,7 @@ var background = (function() {
       "name": "Asymmetry Finance Token",
       "symbol": "(ASF)",
       "priceUsd": "0.191",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb51b97dd5569fab69495316b5a065cccff4b829d",
@@ -26854,7 +26845,7 @@ var background = (function() {
       "name": "Astrafer",
       "symbol": "(ASTRAFER)",
       "priceUsd": "0.0075",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2e2364966267B5D7D2cE6CD9A9B5bD19d9C7C6A9",
@@ -26862,7 +26853,7 @@ var background = (function() {
       "name": "Voice Token",
       "symbol": "(VOICE)",
       "priceUsd": "68.55",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf5a1f8bc0aa7d6ebf3a44856c622bd047bfb5bfa",
@@ -26870,7 +26861,7 @@ var background = (function() {
       "name": "Minati",
       "symbol": "(MNTC)",
       "priceUsd": "0.3828",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc28e931814725bbeb9e670676fabbcb694fe7df2",
@@ -26878,7 +26869,7 @@ var background = (function() {
       "name": "QuadrantProtocol",
       "symbol": "(eQUAD)",
       "priceUsd": "0.0044",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa80505c408c4defd9522981cd77e026f5a49fe63",
@@ -26886,7 +26877,7 @@ var background = (function() {
       "name": "NEUY",
       "symbol": "(NEUY)",
       "priceUsd": "0.0369",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd3e4ba569045546d09cf021ecc5dfe42b1d7f6e4",
@@ -26894,7 +26885,7 @@ var background = (function() {
       "name": "Morpheus.Network",
       "symbol": "(MNW)",
       "priceUsd": "0.063",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5ca9a71b1d01849c0a95490cc00559717fcf0d1d",
@@ -26902,7 +26893,7 @@ var background = (function() {
       "name": "Aeternity",
       "symbol": "(AE)",
       "priceUsd": "0.0054",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x56c03b8c4fa80ba37f5a7b60caaaef749bb5b220",
@@ -26910,7 +26901,7 @@ var background = (function() {
       "name": "Canto",
       "symbol": "(CANTO)",
       "priceUsd": "0.0039",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe25bcec5d3801ce3a794079bf94adf1b8ccd802d",
@@ -26918,7 +26909,7 @@ var background = (function() {
       "name": "MATRIX AI Network",
       "symbol": "(MAN)",
       "priceUsd": "0.005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x03c1ec4ca9dbb168e6db0def827c085999cbffaf",
@@ -26926,7 +26917,7 @@ var background = (function() {
       "name": "JPMorgan Chase (Ondo Tokenized)",
       "symbol": "(JPMon)",
       "priceUsd": "301.39",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfbb4f63821e706daf801e440a5893be59094f5cc",
@@ -26934,7 +26925,7 @@ var background = (function() {
       "name": "Faith",
       "symbol": "(FBB4)",
       "priceUsd": "0.0023",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xde654f497A563dd7A121c176a125dD2F11F13a83",
@@ -26942,7 +26933,7 @@ var background = (function() {
       "name": "WeatherXM",
       "symbol": "(WXM)",
       "priceUsd": "0.093",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x25d3f236b2d61656eebdea86ac6d42168e340011",
@@ -26950,7 +26941,7 @@ var background = (function() {
       "name": "IBM (Ondo Tokenized)",
       "symbol": "(IBMon)",
       "priceUsd": "308.95",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa88bb3eb033f359fef934dd3b4b753847318072c",
@@ -26958,7 +26949,7 @@ var background = (function() {
       "name": "Archway (IBC)",
       "symbol": "(ARCH)",
       "priceUsd": "0.0037",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3cE219D498D807317F840f4CB0f03FA27dd65046",
@@ -26966,7 +26957,7 @@ var background = (function() {
       "name": "PepsiCo (Ondo Tokenized)",
       "symbol": "(PEPon)",
       "priceUsd": "152.55",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcf67815cce72e682eb4429eca46843bed81ca739",
@@ -26974,7 +26965,7 @@ var background = (function() {
       "name": "GAM3S.GG",
       "symbol": "(G3)",
       "priceUsd": "0.004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xEDB171C18cE90B633DB442f2A6F72874093b49Ef",
@@ -26982,7 +26973,7 @@ var background = (function() {
       "name": "Wrapped Ampleforth",
       "symbol": "(WAMPL)",
       "priceUsd": "1.6063",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x28151f5888833d3d767c4d6945a0ee50d1b193e3",
@@ -26990,7 +26981,7 @@ var background = (function() {
       "name": "Novo Nordisk (Ondo Tokenized)",
       "symbol": "(NVOon)",
       "priceUsd": "53.10",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x881ba05de1e78f549cc63a8f6cabb1d4ad32250d",
@@ -26998,7 +26989,7 @@ var background = (function() {
       "name": "00 Token",
       "symbol": "(00)",
       "priceUsd": "0.0099",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2ef52Ed7De8c5ce03a4eF0efbe9B7450F2D7Edc9",
@@ -27006,7 +26997,7 @@ var background = (function() {
       "name": "Revain",
       "symbol": "(REV)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x48B847cF774A5710F36f594b11fc10E2E59BbA72",
@@ -27014,7 +27005,7 @@ var background = (function() {
       "name": "UNIT0",
       "symbol": "(UNIT0)",
       "priceUsd": "0.2484",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x78cbec65c55f143a9178b63243119806a659d2ef",
@@ -27022,7 +27013,7 @@ var background = (function() {
       "name": "Mindfak By Matt Furie",
       "symbol": "(MINDFAK)",
       "priceUsd": "0.0033",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x06A01a4d579479Dd5D884EBf61A31727A3d8D442",
@@ -27030,7 +27021,7 @@ var background = (function() {
       "name": "SmartKey",
       "symbol": "(Skey)",
       "priceUsd": "0.0029",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x1559fa1b8f28238fd5d76d9f434ad86fd20d1559",
@@ -27038,7 +27029,7 @@ var background = (function() {
       "name": "Eden",
       "symbol": "(EDEN)",
       "priceUsd": "0.0142",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf418588522d5dd018b425e472991e52ebbeeeeee",
@@ -27046,7 +27037,7 @@ var background = (function() {
       "name": "Ethereum Push Notification Service",
       "symbol": "(PUSH)",
       "priceUsd": "0.025",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xCBF4D5efa82e32a9187385480A7c74cB062b956C",
@@ -27054,7 +27045,7 @@ var background = (function() {
       "name": "Satoshi Nakamoto",
       "symbol": "(SATOSHI)",
       "priceUsd": "1.072",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xf819d9cb1c2a819fd991781a822de3ca8607c3c9",
@@ -27062,7 +27053,7 @@ var background = (function() {
       "name": "Unibot",
       "symbol": "(UNIBOT)",
       "priceUsd": "2.2308",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xE6423dE1F06e3f0af27d3cA776E9446ECBdC354B",
@@ -27070,7 +27061,7 @@ var background = (function() {
       "name": "CTOC",
       "symbol": "(CTOC)",
       "priceUsd": "0.0367",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x59e0499554cdcdfa90ccd96532e5ad5883a2a956",
@@ -27078,7 +27069,7 @@ var background = (function() {
       "name": "Stargaze (IBC)",
       "symbol": "(STARS)",
       "priceUsd": "0.0008",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xb17c88bda07d28b3838e0c1de6a30eafbcf52d85",
@@ -27086,7 +27077,7 @@ var background = (function() {
       "name": "Shyft [ Wrapped ]",
       "symbol": "(SHFT)",
       "priceUsd": "0.001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9ac9468e7e3e1d194080827226b45d0b892c77fd",
@@ -27094,7 +27085,7 @@ var background = (function() {
       "name": "Yee Token",
       "symbol": "(Yee)",
       "priceUsd": "0.0022",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x0ff5a8451a839f5f0bb3562689d9a44089738d11",
@@ -27102,7 +27093,7 @@ var background = (function() {
       "name": "Dopex Rebate Token",
       "symbol": "(rDPX)",
       "priceUsd": "1.60",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x44709a920fccf795fbc57baa433cc3dd53c44dbe",
@@ -27110,7 +27101,7 @@ var background = (function() {
       "name": "DappRadar",
       "symbol": "(RADAR)",
       "priceUsd": "0.0014",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5BEfBB272290dD5b8521D4a938f6c4757742c430",
@@ -27118,7 +27109,7 @@ var background = (function() {
       "name": "Xfinance",
       "symbol": "(XFI)",
       "priceUsd": "91.18",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x52928c95c4c7e934e0efcfab08853a0e4558861d",
@@ -27126,7 +27117,7 @@ var background = (function() {
       "name": "HaraToken",
       "symbol": "(HART)",
       "priceUsd": "0.0018",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x00e856ee945a49bb73436e719d96910cd9d116a4",
@@ -27134,7 +27125,7 @@ var background = (function() {
       "name": "Shiden",
       "symbol": "(SDN)",
       "priceUsd": "0.0317",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf655c8567e0f213e6c634cd2a68d992152161dc6",
@@ -27142,7 +27133,7 @@ var background = (function() {
       "name": "Impermax",
       "symbol": "(IBEX)",
       "priceUsd": "0.03",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x86e1714dca461a66b24193cbc902515ddcb2d12c",
@@ -27150,7 +27141,7 @@ var background = (function() {
       "name": "NAVIGATOR BY METAWIN",
       "symbol": "(NAVI)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x66d28cb58487a7609877550E1a34691810A6b9FC",
@@ -27158,7 +27149,7 @@ var background = (function() {
       "name": "Koinos",
       "symbol": "(KOIN)",
       "priceUsd": "0.025",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xed11c9BCF69fdD2EEFd9Fe751BfcA32f171D53Ae",
@@ -27166,7 +27157,7 @@ var background = (function() {
       "name": "Koinos",
       "symbol": "(KOIN)",
       "priceUsd": "0.025",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xf519381791c03dd7666c142d4e49fd94d3536011",
@@ -27174,7 +27165,7 @@ var background = (function() {
       "name": "ASIA COIN",
       "symbol": "(ASIA)",
       "priceUsd": "0.0428",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xba47214edd2bb43099611b208f75e4b42fdcfedc",
@@ -27182,7 +27173,7 @@ var background = (function() {
       "name": "Alphabet Class A (Ondo Tokenized)",
       "symbol": "(GOOGLon)",
       "priceUsd": "259.59",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x31f69de127c8a0ff10819c0955490a4ae46fcc2a",
@@ -27190,7 +27181,7 @@ var background = (function() {
       "name": "Imported GBYTE",
       "symbol": "(GBYTE)",
       "priceUsd": "2.36",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3a880652f47bfaa771908c07dd8673a787daed3a",
@@ -27198,7 +27189,7 @@ var background = (function() {
       "name": "DerivaDAO",
       "symbol": "(DDX)",
       "priceUsd": "0.0401",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe5a3229ccb22b6484594973a03a3851dcd948756",
@@ -27206,7 +27197,7 @@ var background = (function() {
       "name": "RAE Token",
       "symbol": "(RAE)",
       "priceUsd": "0.4704",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x82106347dDbB23cE44Cf4cE4053Ef1adf8b9323B",
@@ -27214,7 +27205,7 @@ var background = (function() {
       "name": "Walmart (Ondo Tokenized)",
       "symbol": "(WMTon)",
       "priceUsd": "107.11",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe07710cdcd1c9f0fb04bfd013f9854e4552671ce",
@@ -27222,7 +27213,7 @@ var background = (function() {
       "name": "UCOIN",
       "symbol": "(U)",
       "priceUsd": "0.0084",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf16e81dce15b08f326220742020379b855b87df9",
@@ -27230,7 +27221,7 @@ var background = (function() {
       "name": "IceToken",
       "symbol": "(ICE)",
       "priceUsd": "0.3113",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xaB02fc332e9278eBCbbC6B4a8038050c01D15F69",
@@ -27238,7 +27229,7 @@ var background = (function() {
       "name": "Toyota (Ondo Tokenized)",
       "symbol": "(TMon)",
       "priceUsd": "205.34",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb6ed7644c69416d67b522e20bc294a9a9b405b31",
@@ -27246,7 +27237,7 @@ var background = (function() {
       "name": "0xBitcoin Token",
       "symbol": "(0xBTC)",
       "priceUsd": "0.1931",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x56d811088235F11C8920698a204A5010a788f4b3",
@@ -27254,7 +27245,7 @@ var background = (function() {
       "name": "bZx Protocol Token",
       "symbol": "(BZRX)",
       "priceUsd": "0.0021",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x16980b3B4a3f9D89E33311B5aa8f80303E5ca4F8",
@@ -27262,7 +27253,7 @@ var background = (function() {
       "name": "KIRA Network",
       "symbol": "(KEX)",
       "priceUsd": "0.0092",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x0c1f3412a44ff99e40bf14e06e5ea321ae7b3938",
@@ -27270,7 +27261,7 @@ var background = (function() {
       "name": "AMD (Ondo Tokenized)",
       "symbol": "(AMDon)",
       "priceUsd": "254.27",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xddc0f880ff6e4e22e4b74632fbb43ce4df6ccc5a",
@@ -27278,7 +27269,7 @@ var background = (function() {
       "name": "Re Protocol reUSDe",
       "symbol": "(reUSDe)",
       "priceUsd": "1.26",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc719d010b63e5bbf2c0551872cd5316ed26acd83",
@@ -27286,7 +27277,7 @@ var background = (function() {
       "name": "Decentralized Insurance Protocol",
       "symbol": "(DIP)",
       "priceUsd": "0.0053",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe636f94a71ec52cc61ef21787ae351ad832347b7",
@@ -27294,7 +27285,7 @@ var background = (function() {
       "name": "CreoEngine",
       "symbol": "(CREO)",
       "priceUsd": "0.0034",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa771b49064da011df051052848477f18dba1d2ac",
@@ -27302,7 +27293,7 @@ var background = (function() {
       "name": "Wrapped HNS",
       "symbol": "(WHNS)",
       "priceUsd": "0.003",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x53be7be0ce7f92bcbd2138305735160fb799be4f",
@@ -27310,7 +27301,7 @@ var background = (function() {
       "name": "neutaro",
       "symbol": "(NTMPI)",
       "priceUsd": "0.0133",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x3540abe4f288b280a0740ad5121aec337c404d15",
@@ -27318,7 +27309,7 @@ var background = (function() {
       "name": "TPRO",
       "symbol": "(TPRO)",
       "priceUsd": "0.0018",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xaA7D24c3E14491aBaC746a98751A4883E9b70843",
@@ -27326,7 +27317,7 @@ var background = (function() {
       "name": "Guru",
       "symbol": "(GURU)",
       "priceUsd": "0.0203",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0D3CbED3f69EE050668ADF3D9Ea57241cBa33A2B",
@@ -27334,7 +27325,7 @@ var background = (function() {
       "name": "PlayDapp",
       "symbol": "(PDA)",
       "priceUsd": "0.0032",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3a4f40631a4f906c2BaD353Ed06De7A5D3fCb430",
@@ -27342,7 +27333,7 @@ var background = (function() {
       "name": "PlayDapp Token",
       "symbol": "(PLA)",
       "priceUsd": "0.0032",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9469d013805bffb7d3debe5e7839237e535ec483",
@@ -27350,7 +27341,7 @@ var background = (function() {
       "name": "Darwinia Network Native Token",
       "symbol": "(RING)",
       "priceUsd": "0.0012",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xF107edABF59ba696E38DE62Ad5327415Bd4D4236",
@@ -27358,7 +27349,7 @@ var background = (function() {
       "name": "Catslap",
       "symbol": "(SLAP)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa84f95eb3DaBdc1bbD613709ef5F2fD42CE5bE8d",
@@ -27366,7 +27357,7 @@ var background = (function() {
       "name": "EAI",
       "symbol": "(EAI)",
       "priceUsd": "0.0088",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3567aa22cd3ab9aef23d7e18ee0d7cf16974d7e6",
@@ -27374,7 +27365,7 @@ var background = (function() {
       "name": "Sharpe AI",
       "symbol": "(SAI)",
       "priceUsd": "0.0059",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x722a89F1b925fE41883978219c2176AECc7D6699",
@@ -27382,7 +27373,7 @@ var background = (function() {
       "name": "Kinka",
       "symbol": "(XNK)",
       "priceUsd": "4,114.27",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x94a7f270cd12545a277e656266aef5e27df3eb28",
@@ -27390,7 +27381,7 @@ var background = (function() {
       "name": "Wrapped Stream",
       "symbol": "(WSTRM)",
       "priceUsd": "0.0013",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7Fd4d7737597E7b4ee22AcbF8D94362343ae0a79",
@@ -27398,7 +27389,7 @@ var background = (function() {
       "name": "Wrapped MistCoin",
       "symbol": "(WMC)",
       "priceUsd": "3.84",
-      "decimal": null
+      "decimal": 2
     },
     {
       "id": "0xB9D27Bc093ed0A3B7c18366266704CfE5E7Af77B",
@@ -27406,7 +27397,7 @@ var background = (function() {
       "name": "Carbify",
       "symbol": "(CBY)",
       "priceUsd": "0.1994",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc575BD129848Ce06A460A19466c30E1D0328F52C",
@@ -27414,7 +27405,7 @@ var background = (function() {
       "name": "Reploy",
       "symbol": "(RAI)",
       "priceUsd": "0.1961",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xF197FFC28c23E0309B5559e7a166f2c6164C80aA",
@@ -27422,7 +27413,7 @@ var background = (function() {
       "name": "MXNB",
       "symbol": "(MXNB)",
       "priceUsd": "0.0541",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x7a0F89c1606f71499950AA2590d547c3975B728E",
@@ -27430,7 +27421,7 @@ var background = (function() {
       "name": "Blackrock, Inc. (Ondo Tokenized)",
       "symbol": "(BLKon)",
       "priceUsd": "1,133.62",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x10ee9f68ee4e4d311e854ae14c53f5b25a917f85",
@@ -27438,7 +27429,7 @@ var background = (function() {
       "name": "MacroHard",
       "symbol": "(MHRD)",
       "priceUsd": "0.0019",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd3dce716f3ef535c5ff8d041c1a41c3bd89b97ae",
@@ -27446,7 +27437,7 @@ var background = (function() {
       "name": "Sonic USD",
       "symbol": "(scUSD)",
       "priceUsd": "0.9994",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x7b66e84be78772a3afaf5ba8c1993a1b5d05f9c2",
@@ -27454,7 +27445,7 @@ var background = (function() {
       "name": "IP Tokens of IPNFT #28",
       "symbol": "(VITARNA)",
       "priceUsd": "0.8311",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xFdA09936DbD717368De0835bA441d9E62069d36f",
@@ -27462,7 +27453,7 @@ var background = (function() {
       "name": "Intel (Ondo Tokenized)",
       "symbol": "(INTCon)",
       "priceUsd": "38.11",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x20157DBAbb84e3BBFE68C349d0d44E48AE7B5AD2",
@@ -27470,7 +27461,7 @@ var background = (function() {
       "name": "iBTC",
       "symbol": "(IBTC)",
       "priceUsd": "79,229.00",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xcd6926193308d3B371FdD6A6219067E550000000",
@@ -27478,7 +27469,7 @@ var background = (function() {
       "name": "NEST",
       "symbol": "(NEST)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8F3E41b378ae010c46d255F36bFC1D303b52dceb",
@@ -27486,7 +27477,7 @@ var background = (function() {
       "name": "Chevron (Ondo Tokenized)",
       "symbol": "(CVXon)",
       "priceUsd": "155.67",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9fa69536d1cda4a04cfb50688294de75b505a9ae",
@@ -27494,7 +27485,7 @@ var background = (function() {
       "name": "DeRace Token",
       "symbol": "(DERC)",
       "priceUsd": "0.0155",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xea36af87df952fd4c9a05cd792d370909bbda8db",
@@ -27502,7 +27493,7 @@ var background = (function() {
       "name": "OFFICIAL K-POP",
       "symbol": "(KPOP)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x615987d46003cc37387dbe544ff4f16fa1200077",
@@ -27510,7 +27501,7 @@ var background = (function() {
       "name": "NSDQ420",
       "symbol": "(NSDQ)",
       "priceUsd": "0.0018",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x59644165402b611b350645555b50afb581c71eb2",
@@ -27518,7 +27509,7 @@ var background = (function() {
       "name": "Meta Platforms (Ondo Tokenized)",
       "symbol": "(METAon)",
       "priceUsd": "737.44",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x39903a1A6f289A67E0DE94096915c4ccD506Ab2a",
@@ -27526,7 +27517,7 @@ var background = (function() {
       "name": "MAIV",
       "symbol": "(MAIV)",
       "priceUsd": "0.0014",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5CAc718A3AE330d361e39244BF9e67AB17514CE8",
@@ -27534,7 +27525,7 @@ var background = (function() {
       "name": "CosplayToken",
       "symbol": "(COT)",
       "priceUsd": "0.0019",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3632dea96a953c11dac2f00b4a05a32cd1063fae",
@@ -27542,7 +27533,7 @@ var background = (function() {
       "name": "Circle Internet Group (Ondo Tokenized)",
       "symbol": "(CRCLon)",
       "priceUsd": "141.32",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1ceb5cb57c4d4e2b2433641b95dd330a33185a44",
@@ -27550,7 +27541,7 @@ var background = (function() {
       "name": "Keep3rV1",
       "symbol": "(KP3R)",
       "priceUsd": "3.74",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x980a1001ee94e54142b231f44C7CA7c9DF71FBe1",
@@ -27558,7 +27549,7 @@ var background = (function() {
       "name": "Cisco Systems (Ondo Tokenized)",
       "symbol": "(CSCOon)",
       "priceUsd": "70.73",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xaC37c20C1d0E5285035e056101a64e263Ff94a41",
@@ -27566,7 +27557,7 @@ var background = (function() {
       "name": "Visa (Ondo Tokenized)",
       "symbol": "(Von)",
       "priceUsd": "348.02",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xde16Ce60804a881e9F8c4eBB3824646EDecd478D",
@@ -27574,7 +27565,7 @@ var background = (function() {
       "name": "MagicCraft",
       "symbol": "(MCRT)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x2b867efD2dE4Ad2B583Ca0CB3dF9C4040Ef4D329",
@@ -27582,7 +27573,7 @@ var background = (function() {
       "name": "LuckyBlock",
       "symbol": "(LBlock)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xfb130d93e49dca13264344966a611dc79a456bc5",
@@ -27590,7 +27581,7 @@ var background = (function() {
       "name": "DogeGF",
       "symbol": "(DOGEGF)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x32a7C02e79c4ea1008dD6564b35F131428673c41",
@@ -27598,7 +27589,7 @@ var background = (function() {
       "name": "CRUST",
       "symbol": "(CRU)",
       "priceUsd": "0.0642",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2196b84eace74867b73fb003aff93c11fce1d47a",
@@ -27606,7 +27597,7 @@ var background = (function() {
       "name": "PsyDAO Token",
       "symbol": "(PSY)",
       "priceUsd": "0.0291",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0e8d6b471e332f140e7d9dbb99e5e3822f728da6",
@@ -27614,7 +27605,7 @@ var background = (function() {
       "name": "Abyss",
       "symbol": "(ABYSS)",
       "priceUsd": "0.0074",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x96e61422b6a9ba0e068b6c5add4ffabc6a4aae27",
@@ -27622,7 +27613,7 @@ var background = (function() {
       "name": "Iron Bank EUR",
       "symbol": "(ibEUR)",
       "priceUsd": "0.5658",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6dc02164d75651758ac74435806093e421b64605",
@@ -27630,7 +27621,7 @@ var background = (function() {
       "name": "Wrapped CHI",
       "symbol": "(WCHI)",
       "priceUsd": "0.0294",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x3859385363f7BB4Dfe42811cCF3F294FcD41dd1D",
@@ -27638,7 +27629,7 @@ var background = (function() {
       "name": "Abbott (Ondo Tokenized)",
       "symbol": "(ABTon)",
       "priceUsd": "127.23",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf15fbc1349ab99abad63db3f9a510bf413be3bef",
@@ -27646,7 +27637,7 @@ var background = (function() {
       "name": "Starbucks (Ondo Tokenized)",
       "symbol": "(SBUXon)",
       "priceUsd": "86.05",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb0ac2b5a73da0e67a8e5489ba922b3f8d582e058",
@@ -27654,7 +27645,7 @@ var background = (function() {
       "name": "Shiro Neko",
       "symbol": "(SHIRO)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xeBb66a88cEdd12bfE3a289df6DFEe377F2963F12",
@@ -27662,7 +27653,7 @@ var background = (function() {
       "name": "Oscar",
       "symbol": "(OSCAR)",
       "priceUsd": "0.0019",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x7636D8722Fdf7cd34232a915E48e96aA3eB386BF",
@@ -27670,7 +27661,7 @@ var background = (function() {
       "name": "Singularity Finance",
       "symbol": "(SFI)",
       "priceUsd": "0.0193",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2f74f818e81685c8086Dd783837a4605a90474B8",
@@ -27678,7 +27669,7 @@ var background = (function() {
       "name": "Crestal Token",
       "symbol": "(CREST)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x11539a7931c82191af65406ba986bf5b90a3f5e4",
@@ -27686,7 +27677,7 @@ var background = (function() {
       "name": "Shade Protocol (IBC)",
       "symbol": "(SHD)",
       "priceUsd": "0.3183",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xd4fa1460f537bb9085d22c7bccb5dd450ef28e3a",
@@ -27694,7 +27685,7 @@ var background = (function() {
       "name": "Populous",
       "symbol": "(PPT)",
       "priceUsd": "0.045",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x1b40183efb4dd766f11bda7a7c3ad8982e998421",
@@ -27702,7 +27693,7 @@ var background = (function() {
       "name": "VesperToken",
       "symbol": "(VSP)",
       "priceUsd": "0.1896",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9E6be44cC1236eEf7e1f197418592D363BedCd5A",
@@ -27710,7 +27701,7 @@ var background = (function() {
       "name": "Azuro",
       "symbol": "(AZUR)",
       "priceUsd": "0.008",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x050362ab1072cb2ce74d74770e22a3203ad04ee5",
@@ -27718,7 +27709,7 @@ var background = (function() {
       "name": "Micron Technology (Ondo Tokenized)",
       "symbol": "(MUon)",
       "priceUsd": "219.62",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb5130F4767AB0ACC579f25a76e8f9E977CB3F948",
@@ -27726,7 +27717,7 @@ var background = (function() {
       "name": "Godcoin",
       "symbol": "(GOD)",
       "priceUsd": "0.0178",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3330bfb7332ca23cd071631837dc289b09c33333",
@@ -27734,7 +27725,7 @@ var background = (function() {
       "name": "RUBIC TOKEN",
       "symbol": "(RBC)",
       "priceUsd": "0.0077",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xbb8774fb97436d23d74c1b882e8e9a69322cfd31",
@@ -27742,7 +27733,7 @@ var background = (function() {
       "name": "Amazon (Ondo Tokenized)",
       "symbol": "(AMZNon)",
       "priceUsd": "223.40",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1e0b2992079b620aa13a7c2e7c88d2e1e18e46e9",
@@ -27750,7 +27741,7 @@ var background = (function() {
       "name": "KOMPETE Token",
       "symbol": "(KOMPETE)",
       "priceUsd": "0.0023",
-      "decimal": null
+      "decimal": 10
     },
     {
       "id": "0x1ce270557c1f68cfb577b856766310bf8b47fd9c",
@@ -27758,7 +27749,7 @@ var background = (function() {
       "name": "MongCoin",
       "symbol": "(MONG)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x362bc847A3a9637d3af6624EeC853618a43ed7D2",
@@ -27766,7 +27757,7 @@ var background = (function() {
       "name": "Parsiq Token",
       "symbol": "(PRQ)",
       "priceUsd": "0.0053",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2Efa572467C50c04a6EeD6742196c0D0d287C1Bb",
@@ -27774,7 +27765,7 @@ var background = (function() {
       "name": "Based Chad",
       "symbol": "(CHAD)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x562E362876c8Aee4744FC2c6aaC8394C312d215d",
@@ -27782,7 +27773,7 @@ var background = (function() {
       "name": "Optimus",
       "symbol": "(OPTIMUS)",
       "priceUsd": "0.0156",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xa3BeD4E1c75D00fa6f4E5E6922DB7261B5E9AcD2",
@@ -27790,7 +27781,7 @@ var background = (function() {
       "name": "Meta",
       "symbol": "(MTA)",
       "priceUsd": "0.0311",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x46f84dc6564cdd93922f7bfb88b03d35308d87c9",
@@ -27798,7 +27789,7 @@ var background = (function() {
       "name": "Wrapped VENOM",
       "symbol": "(WVENOM)",
       "priceUsd": "0.0995",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xE51bA774ebF6392c45Bf1d9E6b334d07992460d3",
@@ -27806,7 +27797,7 @@ var background = (function() {
       "name": "ASML Holding NV (Ondo Tokenized)",
       "symbol": "(ASMLon)",
       "priceUsd": "1,034.19",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7B4328c127B85369D9f82ca0503B000D09CF9180",
@@ -27814,7 +27805,7 @@ var background = (function() {
       "name": "Dogechain Token",
       "symbol": "(DC)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0e22734e078d6e399bcee40a549db591c4ea46cb",
@@ -27822,7 +27813,7 @@ var background = (function() {
       "name": "Streamity",
       "symbol": "(STM)",
       "priceUsd": "0.0426",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd2e57e7019a8faea8b3e4a3738ee5b269975008a",
@@ -27830,7 +27821,7 @@ var background = (function() {
       "name": "THAT",
       "symbol": "(THAT)",
       "priceUsd": "0.0015",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb4272071ecadd69d933adcd19ca99fe80664fc08",
@@ -27838,7 +27829,7 @@ var background = (function() {
       "name": "CryptoFranc",
       "symbol": "(XCHF)",
       "priceUsd": "1.02",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe485e2f1bab389c08721b291f6b59780fec83fd7",
@@ -27846,7 +27837,7 @@ var background = (function() {
       "name": "Shutter Token",
       "symbol": "(SHU)",
       "priceUsd": "0.004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x345887cdb19e12833ed376bbf8b8b38269f5f5c8",
@@ -27854,7 +27845,7 @@ var background = (function() {
       "name": "Carbon",
       "symbol": "(CSIX)",
       "priceUsd": "0.0017",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x09a3ecafa817268f77be1283176b946c4ff2e608",
@@ -27862,7 +27853,7 @@ var background = (function() {
       "name": "Wrapped MIR Token",
       "symbol": "(MIR)",
       "priceUsd": "0.0097",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xD8c0b13B551718b808fc97eAd59499d5Ef862775",
@@ -27870,7 +27861,7 @@ var background = (function() {
       "name": "Gala Music",
       "symbol": "(MUSIC)",
       "priceUsd": "0.0095",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x33f289d91286535c47270c8479f6776fb3adeb3e",
@@ -27878,7 +27869,7 @@ var background = (function() {
       "name": "BoxBet",
       "symbol": "(BXBT)",
       "priceUsd": "0.0177",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3566c8ee9780245e974e759a7716ea6ba0702588",
@@ -27886,7 +27877,7 @@ var background = (function() {
       "name": "eVa-ai",
       "symbol": "(eVa)",
       "priceUsd": "0.0184",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x34bfdFF25F0fdA6d3ad0c33F1e06c0D40bD68885",
@@ -27894,7 +27885,7 @@ var background = (function() {
       "name": "Palo Alto Networks (Ondo Tokenized)",
       "symbol": "(PANWon)",
       "priceUsd": "212.16",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xaaaebe6fe48e54f431b0c390cfaf0b017d09d42d",
@@ -27902,7 +27893,7 @@ var background = (function() {
       "name": "Celsius",
       "symbol": "(CEL)",
       "priceUsd": "0.0412",
-      "decimal": null
+      "decimal": 4
     },
     {
       "id": "0x01B19c68f8A9eE3a480dA788ba401cFAbdf19B93",
@@ -27910,7 +27901,7 @@ var background = (function() {
       "name": "Linde plc (Ondo Tokenized)",
       "symbol": "(LINon)",
       "priceUsd": "453.20",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa0084063ea01d5f09e56ef3ff6232a9e18b0bacd",
@@ -27918,7 +27909,7 @@ var background = (function() {
       "name": "CyberDEX",
       "symbol": "(CYDX)",
       "priceUsd": "0.0044",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb2e96a63479c2edd2fd62b382c89d5ca79f572d3",
@@ -27926,7 +27917,7 @@ var background = (function() {
       "name": "Wrapped ZNN",
       "symbol": "(wZNN)",
       "priceUsd": "0.23",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xe4cfe9eaa8cdb0942a80b7bc68fd8ab0f6d44903",
@@ -27934,7 +27925,7 @@ var background = (function() {
       "name": "XEND",
       "symbol": "(XEND)",
       "priceUsd": "0.0136",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4563554284aa7148d6e6d0351519e954ba3b6e02",
@@ -27942,7 +27933,7 @@ var background = (function() {
       "name": "Xend Real World Asset",
       "symbol": "(RWA)",
       "priceUsd": "0.0136",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8fc8f8269ebca376d046ce292dc7eac40c8d358a",
@@ -27950,7 +27941,7 @@ var background = (function() {
       "name": "DeFiChain Token",
       "symbol": "(DFI)",
       "priceUsd": "0.0016",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x059956483753947536204e89bfaD909E1a434Cc6",
@@ -27958,7 +27949,7 @@ var background = (function() {
       "name": "MLTToken",
       "symbol": "(ML)",
       "priceUsd": "0.0224",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3b991130eaE3CcA364406D718DA22FA1C3E7C256",
@@ -27966,7 +27957,7 @@ var background = (function() {
       "name": "Shrub",
       "symbol": "(SHRUB)",
       "priceUsd": "0.0015",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x54012cDF4119DE84218F7EB90eEB87e25aE6EBd7",
@@ -27974,7 +27965,7 @@ var background = (function() {
       "name": "LUFFY",
       "symbol": "(LUFFY)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x6B9f031D718dDed0d681c20cB754F97b3BB81b78",
@@ -27982,7 +27973,7 @@ var background = (function() {
       "name": "Geeq",
       "symbol": "(GEEQ)",
       "priceUsd": "0.0262",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe453c3409f8ad2b1fe1ed08e189634d359705a5b",
@@ -27990,7 +27981,7 @@ var background = (function() {
       "name": "DGI Game",
       "symbol": "(DGI)",
       "priceUsd": "0.0015",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4737D9b4592B40d51e110b94c9C043c6654067Ae",
@@ -27998,7 +27989,7 @@ var background = (function() {
       "name": "Staked lvlUSD",
       "symbol": "(slvlUSD)",
       "priceUsd": "1.10",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6cc0afD51CE4Cb6920B775F3D6376Ab82b9A93Bb",
@@ -28006,7 +27997,7 @@ var background = (function() {
       "name": "Intuit (Ondo Tokenized)",
       "symbol": "(INTUon)",
       "priceUsd": "671.14",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x610dbd98a28ebba525e9926b6aaf88f9159edbfd",
@@ -28014,7 +28005,7 @@ var background = (function() {
       "name": "Nostra",
       "symbol": "(NSTR)",
       "priceUsd": "0.0142",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x12513335ffD5DAfc2334e98625d27c1CA84bff86",
@@ -28022,7 +28013,7 @@ var background = (function() {
       "name": "AME Token",
       "symbol": "(AME)",
       "priceUsd": "0.0014",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7d1b634d825221e8d8f619c5fa06a3f57dafd5c6",
@@ -28030,7 +28021,7 @@ var background = (function() {
       "name": "Inter Stable Token (IBC)",
       "symbol": "(IST)",
       "priceUsd": "0.998",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x8bCF9012f4b0c1C3D359eDb7133C294f82f80790",
@@ -28038,7 +28029,7 @@ var background = (function() {
       "name": "ServiceNow (Ondo Tokenized)",
       "symbol": "(NOWon)",
       "priceUsd": "919.14",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x99999999999999Cc837C997B882957daFdCb1Af9",
@@ -28046,7 +28037,7 @@ var background = (function() {
       "name": "Wrapped Ultimate Synthetic Delta Neutral",
       "symbol": "(WUSDN)",
       "priceUsd": "1.14",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0cec1a9154ff802e7934fc916ed7ca50bde6844e",
@@ -28054,7 +28045,7 @@ var background = (function() {
       "name": "PoolTogether",
       "symbol": "(POOL)",
       "priceUsd": "0.194",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1095ae55b62174d9ea3bc6a4136acacad461d7ce",
@@ -28062,7 +28053,7 @@ var background = (function() {
       "name": "Ithaca Protocol",
       "symbol": "(ITHACA)",
       "priceUsd": "0.0081",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x34950ff2b487d9e5282c5ab342d08a2f712eb79f",
@@ -28070,7 +28061,7 @@ var background = (function() {
       "name": "EFFORCE IEO",
       "symbol": "(WOZX)",
       "priceUsd": "0.0022",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xdcd85914b8ae28c1e62f1c488e1d968d5aaffe2b",
@@ -28078,7 +28069,7 @@ var background = (function() {
       "name": "TOP Network",
       "symbol": "(TOP)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x892A6f9dF0147e5f079b0993F486F9acA3c87881",
@@ -28086,7 +28077,7 @@ var background = (function() {
       "name": "unification.com/xfund",
       "symbol": "(xFUND)",
       "priceUsd": "138.56",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xac0104cca91d167873b8601d2e71eb3d4d8c33e0",
@@ -28094,7 +28085,7 @@ var background = (function() {
       "name": "Crowns",
       "symbol": "(CWS)",
       "priceUsd": "0.1798",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x41765f0fcddc276309195166c7a62ae522fa09ef",
@@ -28102,7 +28093,7 @@ var background = (function() {
       "name": "Alibaba (Ondo Tokenized)",
       "symbol": "(BABAon)",
       "priceUsd": "174.96",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xD904bCf89B7CedF5c89f9Df7e829191D695F847E",
@@ -28110,7 +28101,7 @@ var background = (function() {
       "name": "General Electric (Ondo Tokenized)",
       "symbol": "(GEon)",
       "priceUsd": "306.07",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xD8e26FcC879b30cB0a0B543925a2B3500f074D81",
@@ -28118,7 +28109,7 @@ var background = (function() {
       "name": "Nike (Ondo Tokenized)",
       "symbol": "(NKEon)",
       "priceUsd": "69.36",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4951beC6F4DFc23935C0Ec8Af92f231F4C20ea03",
@@ -28126,7 +28117,7 @@ var background = (function() {
       "name": "Bytom DAO",
       "symbol": "(BTM)",
       "priceUsd": "0.0009",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x76c4a2b59523eae19594c630aab43288dbb1463f",
@@ -28134,7 +28125,7 @@ var background = (function() {
       "name": "IRISnet",
       "symbol": "(IRIS)",
       "priceUsd": "0.0008",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x580e933d90091b9ce380740e3a4a39c67eb85b4c",
@@ -28142,7 +28133,7 @@ var background = (function() {
       "name": "GameSwift",
       "symbol": "(GSWIFT)",
       "priceUsd": "0.0031",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4EFD92F372898B57F292De69fCe377dd7D912bDd",
@@ -28150,7 +28141,7 @@ var background = (function() {
       "name": "PayPal (Ondo Tokenized)",
       "symbol": "(PYPLon)",
       "priceUsd": "70.49",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa0bEd124a09ac2Bd941b10349d8d224fe3c955eb",
@@ -28158,7 +28149,7 @@ var background = (function() {
       "name": "DePay",
       "symbol": "(DEPAY)",
       "priceUsd": "0.1998",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8bbe1a2961B41340468D0548c2cd5B7DFA9b684c",
@@ -28166,7 +28157,7 @@ var background = (function() {
       "name": "Handy Token",
       "symbol": "(HANDY)",
       "priceUsd": "0.0014",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xdb5c3c46e28b53a39c255aa39a411dd64e5fed9c",
@@ -28174,7 +28165,7 @@ var background = (function() {
       "name": "Neos Credits",
       "symbol": "(NCR)",
       "priceUsd": "0.0326",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xAbA9Ae731Aad63335C604E5f6E6A5db2e05f549d",
@@ -28182,7 +28173,7 @@ var background = (function() {
       "name": "Accenture (Ondo Tokenized)",
       "symbol": "(ACNon)",
       "priceUsd": "248.28",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd0352a019e9ab9d757776f532377aaebd36fd541",
@@ -28190,7 +28181,7 @@ var background = (function() {
       "name": "Fusion",
       "symbol": "(FSN)",
       "priceUsd": "0.0169",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x979aCA85bA37c675e78322ed5d97fa980B9Bdf00",
@@ -28198,7 +28189,7 @@ var background = (function() {
       "name": "Fusion",
       "symbol": "(anyFSN)",
       "priceUsd": "0.0169",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9AfC975EdB8a0B57f066e8e0A72A5e2ADbdCb605",
@@ -28206,7 +28197,7 @@ var background = (function() {
       "name": "Fusion",
       "symbol": "(FSN)",
       "priceUsd": "0.0169",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0316EB71485b0Ab14103307bf65a021042c6d380",
@@ -28214,7 +28205,7 @@ var background = (function() {
       "name": "Huobi BTC",
       "symbol": "(HBTC)",
       "priceUsd": "1,357.98",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x73d2ccEE12C120E7DA265a2dE9d9f952a0101b4f",
@@ -28222,7 +28213,7 @@ var background = (function() {
       "name": "Equinix (Ondo Tokenized)",
       "symbol": "(EQIXon)",
       "priceUsd": "822.71",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xD6C7bB8531295e88D364EA67D5D1acC7D3F87454",
@@ -28230,7 +28221,7 @@ var background = (function() {
       "name": "Fautor",
       "symbol": "(FTR)",
       "priceUsd": "0.0014",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2c95d751da37a5c1d9c5a7fd465c1d50f3d96160",
@@ -28238,7 +28229,7 @@ var background = (function() {
       "name": "WASSIE",
       "symbol": "(WASSIE)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2Da17fAf782ae884faf7dB2208BBC66b6E085C22",
@@ -28246,7 +28237,7 @@ var background = (function() {
       "name": "ZeroLend",
       "symbol": "(ZERO)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xD08DDb436e731f32455Fe302723eE0FD2E9E8706",
@@ -28254,7 +28245,7 @@ var background = (function() {
       "name": "Petrobras (Ondo Tokenized)",
       "symbol": "(PBRon)",
       "priceUsd": "11.79",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4AD2118Da8a65eaa81402A3d583FEF6eE76BDf3F",
@@ -28262,7 +28253,7 @@ var background = (function() {
       "name": "Wells Fargo (Ondo Tokenized)",
       "symbol": "(WFCon)",
       "priceUsd": "86.99",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xde5ed76e7c05ec5e4572cfc88d1acea165109e44",
@@ -28270,7 +28261,7 @@ var background = (function() {
       "name": "DEUS",
       "symbol": "(DEUS)",
       "priceUsd": "7.60",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x954b890704693af242613edef1b603825afcd708",
@@ -28278,7 +28269,7 @@ var background = (function() {
       "name": "Cardstack",
       "symbol": "(CARD)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xF404E5f887dBd5508e16a1198fCDD5DE1A4296B8",
@@ -28286,7 +28277,7 @@ var background = (function() {
       "name": "Marvell Technology (Ondo Tokenized)",
       "symbol": "(MRVLon)",
       "priceUsd": "84.43",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9C32185b81766a051E08dE671207b34466DD1021",
@@ -28294,7 +28285,7 @@ var background = (function() {
       "name": "BTC Proxy",
       "symbol": "(BTCpx)",
       "priceUsd": "4,935.97",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x57270D35A840BC5C094da6FBeCA033FB71eA6Ab0",
@@ -28302,7 +28293,7 @@ var background = (function() {
       "name": "Boeing (Ondo Tokenized)",
       "symbol": "(BAon)",
       "priceUsd": "221.56",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x94b2D91aa89BA30f2E080205C14E83fcdeE310DD",
@@ -28310,7 +28301,7 @@ var background = (function() {
       "name": "World Earn - Play Community",
       "symbol": "(WEPC)",
       "priceUsd": "0.0016",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0391D2021f89DC339F60Fff84546EA23E337750f",
@@ -28318,7 +28309,7 @@ var background = (function() {
       "name": "BarnBridge Governance Token",
       "symbol": "(BOND)",
       "priceUsd": "0.1303",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xebd9d99a3982d547c5bb4db7e3b1f9f14b67eb83",
@@ -28326,7 +28317,7 @@ var background = (function() {
       "name": "Everest ID",
       "symbol": "(ID)",
       "priceUsd": "0.0109",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2ca12a3F9635fD69C21580def14F25C210cA9612",
@@ -28334,7 +28325,7 @@ var background = (function() {
       "name": "Super Micro Computer (Ondo Tokenized)",
       "symbol": "(SMCIon)",
       "priceUsd": "48.46",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4bd70556ae3f8a6ec6c4080a0c327b24325438f3",
@@ -28342,7 +28333,7 @@ var background = (function() {
       "name": "Hxro",
       "symbol": "(HXRO)",
       "priceUsd": "0.002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9d4C6AD12B55E4645b585209F90Cc26614061E91",
@@ -28350,7 +28341,7 @@ var background = (function() {
       "name": "Baidu (Ondo Tokenized)",
       "symbol": "(BIDUon)",
       "priceUsd": "122.73",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe7ae6d0c56cacaf007b7e4d312f9af686a9e9a04",
@@ -28358,7 +28349,7 @@ var background = (function() {
       "name": "Vabble",
       "symbol": "(VAB)",
       "priceUsd": "0.0015",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x25018520138bbab60684ad7983d4432e8b8e926b",
@@ -28366,7 +28357,7 @@ var background = (function() {
       "name": "Chipotle (Ondo Tokenized)",
       "symbol": "(CMGon)",
       "priceUsd": "41.18",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x809e130e10e787139c54e1d12d3d1971b7a675bf",
@@ -28374,7 +28365,7 @@ var background = (function() {
       "name": "MTD",
       "symbol": "(MTD)",
       "priceUsd": "0.0067",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4e9fcd48af4738e3bf1382009dc1e93ebfce698f",
@@ -28382,7 +28373,7 @@ var background = (function() {
       "name": "TAO Inu",
       "symbol": "(TAONU)",
       "priceUsd": "0.0013",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa64d5d1eb67748226d84812b45711453f1118c32",
@@ -28390,7 +28381,7 @@ var background = (function() {
       "name": "CheemsInu",
       "symbol": "(CINU)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xb4371da53140417cbb3362055374b10d97e420bb",
@@ -28398,7 +28389,7 @@ var background = (function() {
       "name": "Switcheo Token",
       "symbol": "(SWTH)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x5e3346444010135322268a4630d2ed5f8d09446c",
@@ -28406,7 +28397,7 @@ var background = (function() {
       "name": "LockTrip",
       "symbol": "(LOC)",
       "priceUsd": "0.0741",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2e1E15C44Ffe4Df6a0cb7371CD00d5028e571d14",
@@ -28414,7 +28405,7 @@ var background = (function() {
       "name": "Mettalex",
       "symbol": "(MTLX)",
       "priceUsd": "1.0859",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6226e00bCAc68b0Fe55583B90A1d727C14fAB77f",
@@ -28422,7 +28413,7 @@ var background = (function() {
       "name": "MultiVAC",
       "symbol": "(MTV)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x241958c86c7744d15d5f6314ba1ea4c81dda2896",
@@ -28430,7 +28421,7 @@ var background = (function() {
       "name": "DoorDash (Ondo Tokenized)",
       "symbol": "(DASHon)",
       "priceUsd": "257.79",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2526ae18c3beeabb248e401368ef0f4515d24f9d",
@@ -28438,7 +28429,7 @@ var background = (function() {
       "name": "Yes Chad",
       "symbol": "(YES)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5Ce215d9c37a195DF88e294a06B8396C296B4e15",
@@ -28446,7 +28437,7 @@ var background = (function() {
       "name": "Futu Holdings (Ondo Tokenized)",
       "symbol": "(FUTUon)",
       "priceUsd": "178.62",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6b8952d61e2cd41a284ffd250deb021a709bdc1c",
@@ -28454,7 +28445,7 @@ var background = (function() {
       "name": "Syncoin",
       "symbol": "(SNC)",
       "priceUsd": "29.59",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9B3a8f7CEC208e247d97dEE13313690977e24459",
@@ -28462,7 +28453,7 @@ var background = (function() {
       "name": "USDp",
       "symbol": "(USDp)",
       "priceUsd": "1.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4b1d0b9f081468d780ca1d5d79132b64301085d1",
@@ -28470,7 +28461,7 @@ var background = (function() {
       "name": "Lumerin",
       "symbol": "(LMR)",
       "priceUsd": "0.002",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xe15Ed6CaD89CB6D71b1f18EfF938C65fBC59B371",
@@ -28478,7 +28469,7 @@ var background = (function() {
       "name": "Stray Dog",
       "symbol": "(STRAYDOG)",
       "priceUsd": "0.0017",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x157a6df6b74f4e5e45af4e4615fde7b49225a662",
@@ -28486,7 +28477,7 @@ var background = (function() {
       "name": "ISLAND",
       "symbol": "(ISLAND)",
       "priceUsd": "0.0085",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1cfa5641c01406ab8ac350ded7d735ec41298372",
@@ -28494,7 +28485,7 @@ var background = (function() {
       "name": "Convertible JPY Token",
       "symbol": "(CJPY)",
       "priceUsd": "0.0056",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7607546645655D4E93EA6839a55339263B3e4986",
@@ -28502,7 +28493,7 @@ var background = (function() {
       "name": "Fusaka",
       "symbol": "(FUSAKA)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xf1264873436a0771e440e2b28072fafcc5eebd01",
@@ -28510,7 +28501,7 @@ var background = (function() {
       "name": "Kenshi",
       "symbol": "(KNS)",
       "priceUsd": "0.0014",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf920e4F3FBEF5B3aD0A25017514B769bDc4Ac135",
@@ -28518,7 +28509,7 @@ var background = (function() {
       "name": "BABB BAX",
       "symbol": "(BAX)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3Cafdbfe682aec17d5acE2f97A2f3ab3dCf6a4A9",
@@ -28526,7 +28517,7 @@ var background = (function() {
       "name": "Taiwan Semiconductor Manufacturing (Ondo Tokenized)",
       "symbol": "(TSMon)",
       "priceUsd": "296.01",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe88f8313e61A97cEc1871EE37fBbe2a8bf3ed1E4",
@@ -28534,7 +28525,7 @@ var background = (function() {
       "name": "Sora Validator Token",
       "symbol": "(VAL)",
       "priceUsd": "0.0202",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x056C1D42Fb1326f57da7f19eBB7dDA4673f1FF55",
@@ -28542,7 +28533,7 @@ var background = (function() {
       "name": "GAINS",
       "symbol": "(GAINS)",
       "priceUsd": "0.0207",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfdd070e34cbd0923d307f3af481be5bddac4f487",
@@ -28550,7 +28541,7 @@ var background = (function() {
       "name": "SimpleAI",
       "symbol": "(SMPL)",
       "priceUsd": "0.0116",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd478161c952357f05f0292b56012cd8457f1cfbf",
@@ -28558,7 +28549,7 @@ var background = (function() {
       "name": "Polkamarkets",
       "symbol": "(POLK)",
       "priceUsd": "0.0126",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xA29dC2102dfc2a0A4A5dCb84Af984315567c9858",
@@ -28566,7 +28557,7 @@ var background = (function() {
       "name": "Mastercard (Ondo Tokenized)",
       "symbol": "(MAon)",
       "priceUsd": "574.72",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa1f410f13B6007fCa76833ee7eb58478D47Bc5Ef",
@@ -28574,7 +28565,7 @@ var background = (function() {
       "name": "Rejuve Token",
       "symbol": "(RJV)",
       "priceUsd": "0.0021",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xfb559ce67ff522ec0b9ba7f5dc9dc7ef6c139803",
@@ -28582,7 +28573,7 @@ var background = (function() {
       "name": "ProBit Token",
       "symbol": "(PROB)",
       "priceUsd": "0.0395",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd7d9babf56a66daff2ac5dc96f7e886c05124676",
@@ -28590,7 +28581,7 @@ var background = (function() {
       "name": "Open Meta City",
       "symbol": "(OMZ)",
       "priceUsd": "0.039",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x10633216e7e8281e33c86f02bf8e565a635d9770",
@@ -28598,7 +28589,7 @@ var background = (function() {
       "name": "Dvision",
       "symbol": "(DVI)",
       "priceUsd": "0.0046",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xCBdE0453d4E7D748077c1b0Ac2216C011DD2f406",
@@ -28606,7 +28597,7 @@ var background = (function() {
       "name": "First City in Mars",
       "symbol": "(TERMINUS)",
       "priceUsd": "0.0114",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x0d54D4279B9E8c54cD8547c2C75A8Ee81A0BcaE8",
@@ -28614,7 +28605,7 @@ var background = (function() {
       "name": "Broadcom (Ondo Tokenized)",
       "symbol": "(AVGOon)",
       "priceUsd": "355.24",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb035c3d5083bdc80074f380aebc9fcb68aba0a28",
@@ -28622,7 +28613,7 @@ var background = (function() {
       "name": "Airbnb (Ondo Tokenized)",
       "symbol": "(ABNBon)",
       "priceUsd": "127.95",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x441761326490cACF7aF299725B6292597EE822c2",
@@ -28630,7 +28621,7 @@ var background = (function() {
       "name": "UNFI",
       "symbol": "(UNFI)",
       "priceUsd": "0.1428",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x294B9dA569c0d694870239813Bbe7B5824FD2339",
@@ -28638,7 +28629,7 @@ var background = (function() {
       "name": "AIR Token",
       "symbol": "(AIR)",
       "priceUsd": "0.0072",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1f36fb2d91d9951cf58ae4c1956c0b77e224f1e9",
@@ -28646,7 +28637,7 @@ var background = (function() {
       "name": "VCGamers",
       "symbol": "(VCG)",
       "priceUsd": "0.0113",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x76aab5fd2243d99eac92d4d9ebf23525d3ace4ec",
@@ -28654,7 +28645,7 @@ var background = (function() {
       "name": "Green Grey MetaGame Token",
       "symbol": "(GGMT)",
       "priceUsd": "0.0009",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x075756F3b6381a79633438fAA8964946bf40163d",
@@ -28662,7 +28653,7 @@ var background = (function() {
       "name": "UnitedHealth (Ondo Tokenized)",
       "symbol": "(UNHon)",
       "priceUsd": "365.04",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xea87148a703adc0de89db2ac2b6b381093ae8ee0",
@@ -28670,7 +28661,7 @@ var background = (function() {
       "name": "I.R.I.S by Virtuals",
       "symbol": "(IRIS)",
       "priceUsd": "0.0022",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4b5f49487ea7b3609b1ad05459be420548789f1f",
@@ -28678,7 +28669,7 @@ var background = (function() {
       "name": "Lever",
       "symbol": "(LEVER)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf6650117017ffd48b725b4ec5a00b414097108a7",
@@ -28686,7 +28677,7 @@ var background = (function() {
       "name": "XIDO FINANCE",
       "symbol": "(XIDO)",
       "priceUsd": "0.0394",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x94e496474f1725f1c1824cb5bdb92d7691a4f03a",
@@ -28694,7 +28685,7 @@ var background = (function() {
       "name": "Banana",
       "symbol": "(BANANA)",
       "priceUsd": "0.2115",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x76887cB94cF29EC539b3219Ba62104BE04F26A5C",
@@ -28702,7 +28693,7 @@ var background = (function() {
       "name": "Nitro",
       "symbol": "(NITRO)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xB299751B088336E165dA313c33e3195B8c6663A6",
@@ -28710,7 +28701,7 @@ var background = (function() {
       "name": "StarHeroes",
       "symbol": "(STAR)",
       "priceUsd": "0.005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x24da31e7bb182cb2cabfef1d88db19c2ae1f5572",
@@ -28718,7 +28709,7 @@ var background = (function() {
       "name": "SHIKOKU INU",
       "symbol": "(SHIK)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4b6d60361faebf0cfe06c442cd0eb151bc261a7a",
@@ -28726,7 +28717,7 @@ var background = (function() {
       "name": "Messiah",
       "symbol": "(MSIA)",
       "priceUsd": "0.0959",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x745407c86df8db893011912d3ab28e68b62e49b0",
@@ -28734,7 +28725,7 @@ var background = (function() {
       "name": "MAHA.xyz",
       "symbol": "(MAHA)",
       "priceUsd": "0.168",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0c8276e4fec072cf7854be69c70f7773d1610857",
@@ -28742,7 +28733,7 @@ var background = (function() {
       "name": "Costco (Ondo Tokenized)",
       "symbol": "(COSTon)",
       "priceUsd": "933.17",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1bb9b64927e0c5e207c9db4093b3738eef5d8447",
@@ -28750,7 +28741,7 @@ var background = (function() {
       "name": "Vector",
       "symbol": "(VEC)",
       "priceUsd": "1.30",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x0cc488a3f6c9a569614912e421115995493fdfec",
@@ -28758,7 +28749,7 @@ var background = (function() {
       "name": "BEFE",
       "symbol": "(BEFE)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x48c276e8d03813224bb1e55f953adb6d02fd3e02",
@@ -28766,7 +28757,7 @@ var background = (function() {
       "name": "Kuma Inu",
       "symbol": "(KUMA)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4c327471C44B2dacD6E90525f9D629bd2e4f662C",
@@ -28774,7 +28765,7 @@ var background = (function() {
       "name": "GHOST",
       "symbol": "(GHOST)",
       "priceUsd": "0.0381",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xae1e1b4d8f590371b77bee27257ef038d4b835a1",
@@ -28782,7 +28773,7 @@ var background = (function() {
       "name": "Chicago coin",
       "symbol": "(CLT)",
       "priceUsd": "0.0039",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x822757d09a8d5db5874be7f367eafae2af32d64b",
@@ -28790,7 +28781,7 @@ var background = (function() {
       "name": "ONINO",
       "symbol": "(ONI)",
       "priceUsd": "0.0268",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xbd8fdda057de7e0162b7a386bec253844b5e07a5",
@@ -28798,7 +28789,7 @@ var background = (function() {
       "name": "JARVIS",
       "symbol": "(JARVIS)",
       "priceUsd": "0.0252",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe0c05ec44775e4ad62cdc2eecdf337aa7a143363",
@@ -28806,7 +28797,7 @@ var background = (function() {
       "name": "Mancium",
       "symbol": "(MANC)",
       "priceUsd": "0.1052",
-      "decimal": null
+      "decimal": 2
     },
     {
       "id": "0x6781a0f84c7e9e846dcb84a9a5bd49333067b104",
@@ -28814,7 +28805,7 @@ var background = (function() {
       "name": "ZAP TOKEN",
       "symbol": "(ZAP)",
       "priceUsd": "0.0023",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf0ee6b27b759c9893ce4f094b49ad28fd15a23e4",
@@ -28822,7 +28813,7 @@ var background = (function() {
       "name": "Enigma",
       "symbol": "(ENG)",
       "priceUsd": "0.0126",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xa62cc35625b0c8dc1faea39d33625bb4c15bd71c",
@@ -28830,7 +28821,7 @@ var background = (function() {
       "name": "StormX",
       "symbol": "(STMX)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf6ad4965f7779c6b8ae4d25bf2a2e009a47c3dae",
@@ -28838,7 +28829,7 @@ var background = (function() {
       "name": "Brainedge Learn Token",
       "symbol": "(LEARN)",
       "priceUsd": "0.0141",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe5dada80aa6477e85d09747f2842f7993d0df71c",
@@ -28846,7 +28837,7 @@ var background = (function() {
       "name": "Dock",
       "symbol": "(DOCK)",
       "priceUsd": "0.0012",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0000000000ca73a6df4c58b84c5b4b847fe8ff39",
@@ -28854,7 +28845,7 @@ var background = (function() {
       "name": "Asterix",
       "symbol": "(ASTX)",
       "priceUsd": "102.8328",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfc0d6cf33e38bce7ca7d89c0e292274031b7157a",
@@ -28862,7 +28853,7 @@ var background = (function() {
       "name": "NETVRK",
       "symbol": "(NTVRK)",
       "priceUsd": "0.0102",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x52498F8d9791736f1D6398fE95ba3BD868114d10",
@@ -28870,7 +28861,7 @@ var background = (function() {
       "name": "NetVRk",
       "symbol": "(NETVR)",
       "priceUsd": "0.0102",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x72Ec8447074DC0BFbedfB516cc250B525f3A4AbA",
@@ -28878,7 +28869,7 @@ var background = (function() {
       "name": "aarna atv111",
       "symbol": "(atv111)",
       "priceUsd": "102.48",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0590cc9232eBF68D81F6707A119898219342ecB9",
@@ -28886,7 +28877,7 @@ var background = (function() {
       "name": "BananaCat",
       "symbol": "(BCAT)",
       "priceUsd": "0.0011",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x557B933a7C2c45672B610F8954A3deB39a51A8Ca",
@@ -28894,7 +28885,7 @@ var background = (function() {
       "name": "REVV",
       "symbol": "(REVV)",
       "priceUsd": "0.0009",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x032deC3372F25C41EA8054B4987a7c4832CDB338",
@@ -28902,7 +28893,7 @@ var background = (function() {
       "name": "Netflix (Ondo Tokenized)",
       "symbol": "(NFLXon)",
       "priceUsd": "1,093.41",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf04a8ac553fcedb5ba99a64799155826c136b0be",
@@ -28910,7 +28901,7 @@ var background = (function() {
       "name": "Flixx",
       "symbol": "(FLIXX)",
       "priceUsd": "0.0119",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8dAEBADE922dF735c38C80C7eBD708Af50815fAa",
@@ -28918,7 +28909,7 @@ var background = (function() {
       "name": "tBTC",
       "symbol": "(TBTC)",
       "priceUsd": "110,973.9555",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x06F3C323f0238c72BF35011071f2b5B7F43A054c",
@@ -28926,7 +28917,7 @@ var background = (function() {
       "name": "MASQ",
       "symbol": "(MASQ)",
       "priceUsd": "0.0289",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xdeB6B89088cA9B7d7756087c8a0F7C6DF46f319C",
@@ -28934,7 +28925,7 @@ var background = (function() {
       "name": "JD.com (Ondo Tokenized)",
       "symbol": "(JDon)",
       "priceUsd": "33.21",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xef7f7820a001aabAc5E0979b175C9ff8Af3Dd4ec",
@@ -28942,7 +28933,7 @@ var background = (function() {
       "name": "Exeedme",
       "symbol": "(XED)",
       "priceUsd": "0.0099",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb9d99c33ea2d86ec5ec6b8a4dd816ebba64404af",
@@ -28950,7 +28941,7 @@ var background = (function() {
       "name": "k21.kanon.art",
       "symbol": "(K21)",
       "priceUsd": "0.0536",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd8E154EDe9401dabb860FE84FeCd2761b895Bc50",
@@ -28958,7 +28949,7 @@ var background = (function() {
       "name": "IoTAI",
       "symbol": "(IoTAI)",
       "priceUsd": "0.0098",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf4c0efc13ea4221ad8278fb53727015471dce938",
@@ -28966,7 +28957,7 @@ var background = (function() {
       "name": "SP500",
       "symbol": "(SP500)",
       "priceUsd": "0.0026",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcf3c8be2e2c42331da80ef210e9b1b307c03d36a",
@@ -28974,7 +28965,7 @@ var background = (function() {
       "name": "BetProtocolToken",
       "symbol": "(BEPRO)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7042a8fFc7c7049684BfBc2fcb41b72380755a43",
@@ -28982,7 +28973,7 @@ var background = (function() {
       "name": "Adobe (Ondo Tokenized)",
       "symbol": "(ADBEon)",
       "priceUsd": "353.64",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc3d93b45249e8e06cfeb01d25a96337e8893265d",
@@ -28990,7 +28981,7 @@ var background = (function() {
       "name": "Disney (Ondo Tokenized)",
       "symbol": "(DISon)",
       "priceUsd": "111.79",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf9c53268e9de692ae1b2ea5216e24e1c3ad7cb1e",
@@ -28998,7 +28989,7 @@ var background = (function() {
       "name": "Idexo Token",
       "symbol": "(IDO)",
       "priceUsd": "0.0116",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0E29e5AbbB5FD88e28b2d355774e73BD47dE3bcd",
@@ -29006,7 +28997,7 @@ var background = (function() {
       "name": "Hakka Finance",
       "symbol": "(HAKKA)",
       "priceUsd": "0.0033",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc40629464351c37c1e1f47b3640ea2e7aec31ea5",
@@ -29014,7 +29005,7 @@ var background = (function() {
       "name": "Home3",
       "symbol": "(HTS)",
       "priceUsd": "0.0108",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2bc7ff0c5da9f1a4a51f96e77c5b0f7165dc06d2",
@@ -29022,7 +29013,7 @@ var background = (function() {
       "name": "American Express (Ondo Tokenized)",
       "symbol": "(AXPon)",
       "priceUsd": "358.37",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8e4d27d772099e18900caf5dcc36cb612dcee886",
@@ -29030,7 +29021,7 @@ var background = (function() {
       "name": "Architex",
       "symbol": "(ARCX)",
       "priceUsd": "0.0961",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4fbb350052bca5417566f188eb2ebce5b19bc964",
@@ -29038,7 +29029,7 @@ var background = (function() {
       "name": "Rigo Token",
       "symbol": "(GRG)",
       "priceUsd": "0.1457",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4554cc10898f92d45378b98d6d6c2dd54c687fb2",
@@ -29046,7 +29037,7 @@ var background = (function() {
       "name": "Juicebox",
       "symbol": "(JBX)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x72953a5c32413614d24c29c84a66ae4b59581bbf",
@@ -29054,7 +29045,7 @@ var background = (function() {
       "name": "CLever Token",
       "symbol": "(CLEV)",
       "priceUsd": "6.56",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7bbcf1b600565ae023a1806ef637af4739de3255",
@@ -29062,7 +29053,7 @@ var background = (function() {
       "name": "PRFI",
       "symbol": "(PRFI)",
       "priceUsd": "0.0823",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x968be3f7bfef0f8edc3c1ad90232ebb0da0867aa",
@@ -29070,7 +29061,7 @@ var background = (function() {
       "name": "Seedworld",
       "symbol": "(SWORLD)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5bf1b2a808598c0ef4af1673a5457d86fe6d7b3d",
@@ -29078,7 +29069,7 @@ var background = (function() {
       "name": "Arm Holdings plc",
       "symbol": "(ARMon)",
       "priceUsd": "170.63",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3807562a482b824c08a564dfefcc471806d3e00a",
@@ -29086,7 +29077,7 @@ var background = (function() {
       "name": "D-Wave Quantum (Ondo Tokenized)",
       "symbol": "(QBTSon)",
       "priceUsd": "33.02",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb0ed33f79d89541dfdcb04a8f04bc2c6be025ecc",
@@ -29094,7 +29085,7 @@ var background = (function() {
       "name": "ZeroLiquid",
       "symbol": "(ZERO)",
       "priceUsd": "0.1199",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xdfc5964141c018485b4d017634660f85aa667714",
@@ -29102,7 +29093,7 @@ var background = (function() {
       "name": "Dejitaru Odin",
       "symbol": "(ODIN)",
       "priceUsd": "0.005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb2a63a5dd36c91ec2da59b188ff047f66fac122a",
@@ -29110,7 +29101,7 @@ var background = (function() {
       "name": "Follow",
       "symbol": "(FOLO)",
       "priceUsd": "0.0032",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xC214A0B73Ce4c30594B4173219e885691254801b",
@@ -29118,7 +29109,7 @@ var background = (function() {
       "name": "TOTO Token",
       "symbol": "(TOTO)",
       "priceUsd": "0.0031",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x5bcd8195e3ef58f677aef9ebc276b5087c027050",
@@ -29126,7 +29117,7 @@ var background = (function() {
       "name": "Uber (Ondo Tokenized)",
       "symbol": "(UBERon)",
       "priceUsd": "92.20",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa49d7499271ae71cd8ab9ac515e6694c755d400c",
@@ -29134,7 +29125,7 @@ var background = (function() {
       "name": "Mute.io",
       "symbol": "(MUTE)",
       "priceUsd": "0.0229",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x33333333fede34409fb7f67c6585047e1f653333",
@@ -29142,7 +29133,7 @@ var background = (function() {
       "name": "ORA Coin",
       "symbol": "(ORA)",
       "priceUsd": "0.0162",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4b520c812e8430659fc9f12f6d0c39026c83588d",
@@ -29150,7 +29141,7 @@ var background = (function() {
       "name": "Decentral Games",
       "symbol": "(DG)",
       "priceUsd": "0.001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xbc843b147DB4C7E00721d76037b8b92e13AfE13f",
@@ -29158,7 +29149,7 @@ var background = (function() {
       "name": "S&P Global (Ondo Tokenized)",
       "symbol": "(SPGIon)",
       "priceUsd": "477.77",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x55720eF5b023Fd043AE5F8D2e526030207978950",
@@ -29166,7 +29157,7 @@ var background = (function() {
       "name": "Salesforce (Ondo Tokenized)",
       "symbol": "(CRMon)",
       "priceUsd": "256.70",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4f08705fb8f33affc231ed66e626b40e84a71870",
@@ -29174,7 +29165,7 @@ var background = (function() {
       "name": "Flute",
       "symbol": "(FLUT)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 11
     },
     {
       "id": "0xad22f63404f7305e4713ccbd4f296f34770513f4",
@@ -29182,7 +29173,7 @@ var background = (function() {
       "name": "Atomic Wallet Token",
       "symbol": "(AWC)",
       "priceUsd": "0.0854",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x9Ed8e7C9604790F7Ec589F99b94361d8AAB64E5E",
@@ -29190,7 +29181,7 @@ var background = (function() {
       "name": "Unistake",
       "symbol": "(UNISTAKE)",
       "priceUsd": "0.0057",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa0cf46eb152656c7090e769916eb44a138aaa406",
@@ -29198,7 +29189,7 @@ var background = (function() {
       "name": "Spheroid",
       "symbol": "(SPH)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2a7cad775fd9c5c43f996a948660ffc21b4e628c",
@@ -29206,7 +29197,7 @@ var background = (function() {
       "name": "D-Drops",
       "symbol": "(DOP)",
       "priceUsd": "0.0051",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xed3618bb8778f8ebbe2f241da532227591771d04",
@@ -29214,7 +29205,7 @@ var background = (function() {
       "name": "iBoxx  High Yield Corporate Bond ETF (Ondo Tokenized)",
       "symbol": "(HYGon)",
       "priceUsd": "82.04",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xdB57d9C14e357Fc01E49035a808779Df41E9B4e2",
@@ -29222,7 +29213,7 @@ var background = (function() {
       "name": "Goldman Sachs (Ondo Tokenized)",
       "symbol": "(GSon)",
       "priceUsd": "752.88",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4A029F7bCf33AcB03547D8fA7be840347973e24e",
@@ -29230,7 +29221,7 @@ var background = (function() {
       "name": "MAZZE",
       "symbol": "(MAZZE)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb62e45c3df611dce236a6ddc7a493d79f9dfadef",
@@ -29238,7 +29229,7 @@ var background = (function() {
       "name": "Wall Street Memes",
       "symbol": "(WSM)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc0a4df35568f116c370e6a6a6022ceb908eeddac",
@@ -29246,7 +29237,7 @@ var background = (function() {
       "name": "UMEE",
       "symbol": "(UMEE)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xdd16ec0f66e54d453e6756713e533355989040e4",
@@ -29254,7 +29245,7 @@ var background = (function() {
       "name": "Tokenomy",
       "symbol": "(TEN)",
       "priceUsd": "0.0076",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5D1a9a9B118fF19721e0111f094f2360b6Ef7A2f",
@@ -29262,7 +29253,7 @@ var background = (function() {
       "name": "Snowflake (Ondo Tokenized)",
       "symbol": "(SNOWon)",
       "priceUsd": "258.27",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8b39b70e39aa811b69365398e0aace9bee238aeb",
@@ -29270,7 +29261,7 @@ var background = (function() {
       "name": "PolkaFoundry",
       "symbol": "(PKF)",
       "priceUsd": "0.006",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x558ec3152e2eb2174905cd19aea4e34a23de9ad6",
@@ -29278,7 +29269,7 @@ var background = (function() {
       "name": "Bread",
       "symbol": "(BRD)",
       "priceUsd": "0.0099",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3d658390460295fb963f54dc0899cfb1c30776df",
@@ -29286,7 +29277,7 @@ var background = (function() {
       "name": "CircuitsOfValue",
       "symbol": "(Coval)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xe3944ab788a60ca266f1eec3c26925b95f6370ad",
@@ -29294,7 +29285,7 @@ var background = (function() {
       "name": "Precipitate.AI",
       "symbol": "(RAIN)",
       "priceUsd": "0.0008",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x421b05cf5ce28Cb7347E73e2278E84472F0E4a88",
@@ -29302,7 +29293,7 @@ var background = (function() {
       "name": "Sentio Protocol",
       "symbol": "(SEN)",
       "priceUsd": "0.0083",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7f0c8B125040f707441cad9e5eD8a8408673b455",
@@ -29310,7 +29301,7 @@ var background = (function() {
       "name": "CSP DAO",
       "symbol": "(NEBO)",
       "priceUsd": "0.6929",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf17a3fe536f8f7847f1385ec1bc967b2ca9cae8d",
@@ -29318,7 +29309,7 @@ var background = (function() {
       "name": "Alongside Crypto Market Index",
       "symbol": "(AMKT)",
       "priceUsd": "314.84",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x91dfbee3965baaee32784c2d546b7a0c62f268c9",
@@ -29326,7 +29317,7 @@ var background = (function() {
       "name": "Bondly",
       "symbol": "(BONDLY)",
       "priceUsd": "0.0008",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcaa1e525acb44aec4e0d17a0e2467aa3ea7ee3a6",
@@ -29334,7 +29325,7 @@ var background = (function() {
       "name": "Marie Rose",
       "symbol": "(MARIE)",
       "priceUsd": "0.002",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x58aEA10748a00D1781D6651f9d78A414EA32CA46",
@@ -29342,7 +29333,7 @@ var background = (function() {
       "name": "Vector Smart Gas",
       "symbol": "(VSG)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3aaDA3e213aBf8529606924d8D1c55CbDc70Bf74",
@@ -29350,7 +29341,7 @@ var background = (function() {
       "name": "XMON",
       "symbol": "(XMON)",
       "priceUsd": "324.39",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9ABFc0f085C82Ec1Be31D30843965FCC63053fFe",
@@ -29358,7 +29349,7 @@ var background = (function() {
       "name": "QSTAR",
       "symbol": "(Q*)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x3D3D35bb9bEC23b06Ca00fe472b50E7A4c692C30",
@@ -29366,7 +29357,7 @@ var background = (function() {
       "name": "Vidya",
       "symbol": "(VIDYA)",
       "priceUsd": "0.019",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe3419710c1f77d44b4dab02316d3f048818c4e59",
@@ -29374,7 +29365,7 @@ var background = (function() {
       "name": "Qualcomm (Ondo Tokenized)",
       "symbol": "(QCOMon)",
       "priceUsd": "167.96",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xaeB3607eC434454ceB308f5Cd540875efb54309A",
@@ -29382,7 +29373,7 @@ var background = (function() {
       "name": "Sturdy Token",
       "symbol": "(STRDY)",
       "priceUsd": "0.0391",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfb62ae373aca027177d1c18ee0862817f9080d08",
@@ -29390,7 +29381,7 @@ var background = (function() {
       "name": "My DeFi Pet Token",
       "symbol": "(DPET)",
       "priceUsd": "0.0159",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2816169A49953C548BfEb3948dCF05c4A0E4657D",
@@ -29398,7 +29389,7 @@ var background = (function() {
       "name": "MercadoLibre (Ondo Tokenized)",
       "symbol": "(MELIon)",
       "priceUsd": "2,160.40",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xacfa209fb73bf3dd5bbfb1101b9bc999c49062a5",
@@ -29406,7 +29397,7 @@ var background = (function() {
       "name": "Blockchain Certified Data Token",
       "symbol": "(BCDT)",
       "priceUsd": "0.0227",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0aee8703d34dd9ae107386d3eff22ae75dd616d1",
@@ -29414,7 +29405,7 @@ var background = (function() {
       "name": "Tranche Finance",
       "symbol": "(SLICE)",
       "priceUsd": "0.0447",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2d886570a0da04885bfd6eb48ed8b8ff01a0eb7e",
@@ -29422,7 +29413,7 @@ var background = (function() {
       "name": "Blockchain Bets",
       "symbol": "(BCB)",
       "priceUsd": "0.0009",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xc0b314a8c08637685fc3dafc477b92028c540cfb",
@@ -29430,7 +29421,7 @@ var background = (function() {
       "name": "Wombat Token",
       "symbol": "(WOM)",
       "priceUsd": "0.0027",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe8fc52b1bb3a40fd8889c0f8f75879676310ddf0",
@@ -29438,7 +29429,7 @@ var background = (function() {
       "name": "Mystiko Token",
       "symbol": "(XZK)",
       "priceUsd": "0.0011",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x482702745260Ffd69FC19943f70cFFE2caCd70e9",
@@ -29446,7 +29437,7 @@ var background = (function() {
       "name": "Caitlyn Jenner",
       "symbol": "(Jenner)",
       "priceUsd": "0.0008",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4D21aFfD27183B07335935F81A5C26b6A5A15355",
@@ -29454,7 +29445,7 @@ var background = (function() {
       "name": "Apollo Global Management (Ondo Tokenized)",
       "symbol": "(APOon)",
       "priceUsd": "126.03",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa41f142b6eb2b164f8164cae0716892ce02f311f",
@@ -29462,7 +29453,7 @@ var background = (function() {
       "name": "Avocado DAO Token",
       "symbol": "(AVG)",
       "priceUsd": "0.0051",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3af33bef05c2dcb3c7288b77fe1c8d2aeba4d789",
@@ -29470,7 +29461,7 @@ var background = (function() {
       "name": "Kromatika",
       "symbol": "(KROM)",
       "priceUsd": "0.0092",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8a23c6baadb88512b30475c83df6a63881e33e1e",
@@ -29478,7 +29469,7 @@ var background = (function() {
       "name": "Oracle (Ondo Tokenized)",
       "symbol": "(ORCLon)",
       "priceUsd": "283.62",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x12c88a3c30a7aabc1dd7f2c08a97145f5dccd830",
@@ -29486,7 +29477,7 @@ var background = (function() {
       "name": "Game7",
       "symbol": "(G7)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1117ac6ad6cdf1a3bc543bad3b133724620522d5",
@@ -29494,7 +29485,7 @@ var background = (function() {
       "name": "moda",
       "symbol": "(MODA)",
       "priceUsd": "0.1434",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4116f14b6d462B32a1C10F98049E4B1765e34FA9",
@@ -29502,7 +29493,7 @@ var background = (function() {
       "name": "dotmoovs",
       "symbol": "(MOOV)",
       "priceUsd": "0.0008",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x900dB999074d9277c5DA2A43F252D74366230DA0",
@@ -29510,7 +29501,7 @@ var background = (function() {
       "name": "Giveth",
       "symbol": "(GIV)",
       "priceUsd": "0.002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x429F0d8233e517f9acf6F0C8293BF35804063a83",
@@ -29518,7 +29509,7 @@ var background = (function() {
       "name": "Powerloom Token",
       "symbol": "(POWER)",
       "priceUsd": "0.0047",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb3ad645db386d7f6d753b2b9c3f4b853da6890b8",
@@ -29526,7 +29517,7 @@ var background = (function() {
       "name": "Concentrator Token",
       "symbol": "(CTR)",
       "priceUsd": "0.6843",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x423071774c43c0aaf4210b439e7cda8c797e2f26",
@@ -29534,7 +29525,7 @@ var background = (function() {
       "name": "GALAXIS Token",
       "symbol": "(GALAXIS)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x57240c3e140f98abe315ca8e0213c7a77f34a334",
@@ -29542,7 +29533,7 @@ var background = (function() {
       "name": "RDO Token",
       "symbol": "(RDO)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x837d904a3799c0769079be9ecbaddf1abd4ccd6e",
@@ -29550,7 +29541,7 @@ var background = (function() {
       "name": "Tarot",
       "symbol": "(TAROT)",
       "priceUsd": "0.0106",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x91fbB2503AC69702061f1AC6885759Fc853e6EaE",
@@ -29558,7 +29549,7 @@ var background = (function() {
       "name": "K9 Finance DAO",
       "symbol": "(KNINE)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2791bfd60d232150bff86b39b7146c0eaaa2ba81",
@@ -29566,7 +29557,7 @@ var background = (function() {
       "name": "BiFi",
       "symbol": "(BiFi)",
       "priceUsd": "0.0012",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe2616122ed554bd693335e9143c47df187a86ef3",
@@ -29574,7 +29565,7 @@ var background = (function() {
       "name": "Immortal Token",
       "symbol": "(IMT)",
       "priceUsd": "0.0033",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x66b5228CfD34d9f4d9f03188d67816286C7c0b74",
@@ -29582,7 +29573,7 @@ var background = (function() {
       "name": "VOLT.WIN",
       "symbol": "(VOLT)",
       "priceUsd": "0.0013",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa393473d64d2F9F026B60b6Df7859A689715d092",
@@ -29590,7 +29581,7 @@ var background = (function() {
       "name": "Lattice Token",
       "symbol": "(LTX)",
       "priceUsd": "0.022",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x40fEd5691e547885cABd7A2990De719DCc8497FC",
@@ -29598,7 +29589,7 @@ var background = (function() {
       "name": "Safe Haven Token",
       "symbol": "(SHA)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8C282C35B5E1088bb208991c151182A782637699",
@@ -29606,7 +29597,7 @@ var background = (function() {
       "name": "MONAI",
       "symbol": "(MONAI)",
       "priceUsd": "0.0256",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc311fd6da9686507f33991543d8158ef5fadd5e7",
@@ -29614,7 +29605,7 @@ var background = (function() {
       "name": "Zaro Coin",
       "symbol": "(ZARO)",
       "priceUsd": "0.001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf97e2A78f1f3D1fD438ff7cC3BB7De01E5945B83",
@@ -29622,7 +29613,7 @@ var background = (function() {
       "name": "holoride",
       "symbol": "(RIDE)",
       "priceUsd": "0.0008",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x28ae7b2ebd6f10f4393f410f6b7896380a949d62",
@@ -29630,7 +29621,7 @@ var background = (function() {
       "name": "CoinCreate",
       "symbol": "(CREA)",
       "priceUsd": "0.0069",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xc4de189abf94c57f396bd4c52ab13b954febefd8",
@@ -29638,7 +29629,7 @@ var background = (function() {
       "name": "B.20",
       "symbol": "(B20)",
       "priceUsd": "0.1394",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x590f21186489ca1612f49a4b1ff5c66acd6796a9",
@@ -29646,7 +29637,7 @@ var background = (function() {
       "name": "Spotify (Ondo Tokenized)",
       "symbol": "(SPOTon)",
       "priceUsd": "649.12",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc06caead870d3a8af2504637b6c5b7248bed6116",
@@ -29654,7 +29645,7 @@ var background = (function() {
       "name": "Business Coin",
       "symbol": "(BUSINESS)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x08a1c30bbb26425c1031ee9e43fa0b9960742539",
@@ -29662,7 +29653,7 @@ var background = (function() {
       "name": "LandX Governance Token",
       "symbol": "(LNDX)",
       "priceUsd": "0.0486",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x95b4b8cad3567b5d7ef7399c2ae1d7070692ab0d",
@@ -29670,7 +29661,7 @@ var background = (function() {
       "name": "Aperios",
       "symbol": "(APRS)",
       "priceUsd": "0.0068",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8a9c67fee641579deba04928c4bc45f66e26343a",
@@ -29678,7 +29669,7 @@ var background = (function() {
       "name": "Jarvis Reward Token",
       "symbol": "(JRT)",
       "priceUsd": "0.0017",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6ad9a31f02f1e790ff85584ea3c3d0001e45cd64",
@@ -29686,7 +29677,7 @@ var background = (function() {
       "name": "Ethane",
       "symbol": "(C2H6)",
       "priceUsd": "0.6842",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x747E550a7B848acE786C3CFe754Aa78feBC8A022",
@@ -29694,7 +29685,7 @@ var background = (function() {
       "name": "DODO",
       "symbol": "(DODO)",
       "priceUsd": "0.0684",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc5102fe9359fd9a28f877a67e36b0f050d81a3cc",
@@ -29702,7 +29693,7 @@ var background = (function() {
       "name": "Hop",
       "symbol": "(HOP)",
       "priceUsd": "0.0091",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3B37A9caF74ead14E521D46AF0bF00737d827828",
@@ -29710,7 +29701,7 @@ var background = (function() {
       "name": "History of Pepe",
       "symbol": "(HOPE)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x76972F054aB43829064d31fF5f3AcC5Fabe57FE8",
@@ -29718,7 +29709,7 @@ var background = (function() {
       "name": "thUSD",
       "symbol": "(thUSD)",
       "priceUsd": "0.9993",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2597342ff387b63846eb456419590781c4bfcdaf",
@@ -29726,7 +29717,7 @@ var background = (function() {
       "name": "Robotaxi",
       "symbol": "(TAXI)",
       "priceUsd": "0.0068",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x519c1001d550c0a1dae7d1fc220f7d14c2a521bb",
@@ -29734,7 +29725,7 @@ var background = (function() {
       "name": "Polkaswap",
       "symbol": "(PSWAP)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc9eb61ffb66d5815d643bbb8195e17c49687ae1e",
@@ -29742,7 +29733,7 @@ var background = (function() {
       "name": "Morpheus Infrastructure Node",
       "symbol": "(MIND)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4a527d8fc13c5203ab24ba0944f4cb14658d1db6",
@@ -29750,7 +29741,7 @@ var background = (function() {
       "name": "Morpheus Infrastructure Token",
       "symbol": "(MITx)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x275f5Ad03be0Fa221B4C6649B8AeE09a42D9412A",
@@ -29758,7 +29749,7 @@ var background = (function() {
       "name": "Monavale",
       "symbol": "(MONA)",
       "priceUsd": "64.63",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x443459d45c30a03f90037d011cbe22e2183d3b12",
@@ -29766,7 +29757,7 @@ var background = (function() {
       "name": "TypeAI",
       "symbol": "(TYPE)",
       "priceUsd": "0.0675",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xF5B5eFc906513b4344EbAbCF47A04901f99F09f3",
@@ -29774,7 +29765,7 @@ var background = (function() {
       "name": "UBX",
       "symbol": "(UBX)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 0
     },
     {
       "id": "0x72b886d09c117654ab7da13a14d603001de0b777",
@@ -29782,7 +29773,7 @@ var background = (function() {
       "name": "XDEFI",
       "symbol": "(XDEFI)",
       "priceUsd": "0.0052",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6e0dade58d2d89ebbe7afc384e3e4f15b70b14d8",
@@ -29790,7 +29781,7 @@ var background = (function() {
       "name": "QuiverX",
       "symbol": "(QRX)",
       "priceUsd": "0.0074",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6958c870a6d9a7a7cca58fede8acfdf1280c12d5",
@@ -29798,7 +29789,7 @@ var background = (function() {
       "name": "Killer Bean",
       "symbol": "(BEAN)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x93581991f68dbae1ea105233b67f7fa0d6bdee7b",
@@ -29806,7 +29797,7 @@ var background = (function() {
       "name": "Wrapped Evmos",
       "symbol": "(WEVMOS)",
       "priceUsd": "0.0013",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0921799CB1d702148131024d18fCdE022129Dc73",
@@ -29814,7 +29805,7 @@ var background = (function() {
       "name": "LightLink",
       "symbol": "(LL)",
       "priceUsd": "0.0082",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcd7492db29e2ab436e819b249452ee1bbdf52214",
@@ -29822,7 +29813,7 @@ var background = (function() {
       "name": "SafeMoon Inu",
       "symbol": "(SMI)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x72e9D9038cE484EE986FEa183f8d8Df93f9aDA13",
@@ -29830,7 +29821,7 @@ var background = (function() {
       "name": "SMARTCREDIT Token",
       "symbol": "(SMARTCREDIT)",
       "priceUsd": "0.3213",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x09675e24CA1EB06023451AC8088EcA1040F47585",
@@ -29838,7 +29829,7 @@ var background = (function() {
       "name": "ApeScreener",
       "symbol": "(APES)",
       "priceUsd": "0.0066",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x255494b830bd4fe7220b3ec4842cba75600b6c80",
@@ -29846,7 +29837,7 @@ var background = (function() {
       "name": "Beast Seller",
       "symbol": "(BEAST)",
       "priceUsd": "0.0095",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x2F573070E6090b3264Fe707e2C9F201716F123c7",
@@ -29854,7 +29845,7 @@ var background = (function() {
       "name": "Mumu",
       "symbol": "(MUMU)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4f878c0852722b0976a955d68b376e4cd4ae99e5",
@@ -29862,7 +29853,7 @@ var background = (function() {
       "name": "WaykiCoin",
       "symbol": "(WIC)",
       "priceUsd": "0.0035",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x3fa55eB91bE2C5d72890da11A4C0269e7f786555",
@@ -29870,7 +29861,7 @@ var background = (function() {
       "name": "Prophet of Ethereum",
       "symbol": "(PROPHET)",
       "priceUsd": "0.0006",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2f32b39023da7d6a6486a85d12b346eb9c2a0d19",
@@ -29878,7 +29869,7 @@ var background = (function() {
       "name": "FER",
       "symbol": "(FER)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x67f3086f7823eaf35f5aaadfb2e9b9c5b09578cf",
@@ -29886,7 +29877,7 @@ var background = (function() {
       "name": "InsightX",
       "symbol": "(INX)",
       "priceUsd": "0.0031",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe8780b48bdb05f928697a5e8155f672ed91462f7",
@@ -29894,7 +29885,7 @@ var background = (function() {
       "name": "Cashaa",
       "symbol": "(CAS)",
       "priceUsd": "0.0006",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x77777777772cf0455fB38eE0e75f38034dFa50DE",
@@ -29902,7 +29893,7 @@ var background = (function() {
       "name": "XY Token",
       "symbol": "(XY)",
       "priceUsd": "0.003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x15e6E0D4ebeAC120F9a97e71FaA6a0235b85ED12",
@@ -29910,7 +29901,7 @@ var background = (function() {
       "name": "SatoshiVM",
       "symbol": "(SAVM)",
       "priceUsd": "0.0865",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x01Ba69727E2860b37bc1a2bd56999c1aFb4C15D8",
@@ -29918,7 +29909,7 @@ var background = (function() {
       "name": "YieldNest RWA MAX",
       "symbol": "(ynRWAx)",
       "priceUsd": "1.002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1155DB64b59265F57533bC0f9AE012FfFd34eB7F",
@@ -29926,7 +29917,7 @@ var background = (function() {
       "name": "YAKU",
       "symbol": "(YAKU)",
       "priceUsd": "0.0013",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x701c244b988a513c945973defa05de933b23fe1d",
@@ -29934,7 +29925,7 @@ var background = (function() {
       "name": "OpenANX",
       "symbol": "(OAX)",
       "priceUsd": "0.0113",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc0f9bd5fa5698b6505f643900ffa515ea5df54a9",
@@ -29942,7 +29933,7 @@ var background = (function() {
       "name": "Donut",
       "symbol": "(DONUT)",
       "priceUsd": "0.0029",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xdf3ac4F479375802A821f7b7b46Cd7EB5E4262cC",
@@ -29950,7 +29941,7 @@ var background = (function() {
       "name": "eUSD",
       "symbol": "(eUSD)",
       "priceUsd": "1.017",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x908266c1192628371cff7ad2f5eba4de061a0ac5",
@@ -29958,7 +29949,7 @@ var background = (function() {
       "name": "Shopify (Ondo Tokenized)",
       "symbol": "(SHOPon)",
       "priceUsd": "173.25",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0c666485b02f7a87d21add7aeb9f5e64975aa490",
@@ -29966,7 +29957,7 @@ var background = (function() {
       "name": "Palantir Technologies (Ondo Tokenized)",
       "symbol": "(PLTRon)",
       "priceUsd": "184.69",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1c700f95df53fc31e83d89ac89e5dd778d4cd310",
@@ -29974,7 +29965,7 @@ var background = (function() {
       "name": "HARD Protocol",
       "symbol": "(HARD)",
       "priceUsd": "0.0045",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x8287c7b963b405b7b8d467db9d79eec40625b13a",
@@ -29982,7 +29973,7 @@ var background = (function() {
       "name": "SWINGBY token",
       "symbol": "(SWINGBY)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1e4746dc744503b53b4a082cb3607b169a289090",
@@ -29990,7 +29981,7 @@ var background = (function() {
       "name": "IPOR Token",
       "symbol": "(IPOR)",
       "priceUsd": "0.0221",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x177ba0cac51bfc7ea24bad39d81dcefd59d74faa",
@@ -29998,7 +29989,7 @@ var background = (function() {
       "name": "KittenFinance",
       "symbol": "(KIF)",
       "priceUsd": "15.79",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xFe459828c90c0BA4bC8b42F5C5D44F316700B430",
@@ -30006,7 +29997,7 @@ var background = (function() {
       "name": "BBS",
       "symbol": "(BBS)",
       "priceUsd": "0.0085",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x781dB9A4D8Ae055571e8796DD4423bc13CeE5dD6",
@@ -30014,7 +30005,7 @@ var background = (function() {
       "name": "DeCenter AI",
       "symbol": "(DeAI)",
       "priceUsd": "0.006",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x990f341946A3fdB507aE7e52d17851B87168017c",
@@ -30022,7 +30013,7 @@ var background = (function() {
       "name": "Strong",
       "symbol": "(STRONG)",
       "priceUsd": "1.48",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3affcca64c2a6f4e3b6bd9c64cd2c969efd1ecbe",
@@ -30030,7 +30021,7 @@ var background = (function() {
       "name": "DSLA",
       "symbol": "(DSLA)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3ebb4a4e91ad83be51f8d596533818b246f4bee1",
@@ -30038,7 +30029,7 @@ var background = (function() {
       "name": "Signata",
       "symbol": "(SATA)",
       "priceUsd": "0.0299",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xD291E7a03283640FDc51b121aC401383A46cC623",
@@ -30046,7 +30037,7 @@ var background = (function() {
       "name": "Rari Governance Token",
       "symbol": "(RGT)",
       "priceUsd": "0.0469",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xdcb2Fa7eAB2507613417Bb9762eFa73093fc6b65",
@@ -30054,7 +30045,7 @@ var background = (function() {
       "name": "Unvest",
       "symbol": "(UNV)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9af4f26941677c706cfecf6d3379ff01bb85d5ab",
@@ -30062,7 +30053,7 @@ var background = (function() {
       "name": "DomRaiderToken",
       "symbol": "(DRT)",
       "priceUsd": "0.001",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x3ba925fdeae6b46d0bb4d424d829982cb2f7309e",
@@ -30070,7 +30061,7 @@ var background = (function() {
       "name": "RabbitX",
       "symbol": "(RBX)",
       "priceUsd": "0.001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x43e3De6745fad70127d7935198311386449fD9dd",
@@ -30078,7 +30069,7 @@ var background = (function() {
       "name": "Swan Token",
       "symbol": "(SWAN)",
       "priceUsd": "0.0017",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe2dca969624795985f2f083bcd0b674337ba130a",
@@ -30086,7 +30077,7 @@ var background = (function() {
       "name": "Saakuru",
       "symbol": "(SKR)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x566957ef80f9fd5526cd2bef8be67035c0b81130",
@@ -30094,7 +30085,7 @@ var background = (function() {
       "name": "USD Coin (PoS)",
       "symbol": "(USDC)",
       "priceUsd": "1.005",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x6cacdb97e3fc8136805a9e7c342d866ab77d0957",
@@ -30102,7 +30093,7 @@ var background = (function() {
       "name": "Swapr",
       "symbol": "(SWPR)",
       "priceUsd": "0.0145",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xD69F306549e9d96f183B1AecA30B8f4353c2ECC3",
@@ -30110,7 +30101,7 @@ var background = (function() {
       "name": "MCHCoin",
       "symbol": "(MCHC)",
       "priceUsd": "0.0209",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9aFa9999e45484Adf5d8EED8D9Dfe0693BACd838",
@@ -30118,7 +30109,7 @@ var background = (function() {
       "name": "Everyworld",
       "symbol": "(EVERY)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa1d65E8fB6e87b60FECCBc582F7f97804B725521",
@@ -30126,7 +30117,7 @@ var background = (function() {
       "name": "DXdao",
       "symbol": "(DXD)",
       "priceUsd": "24.31",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x846c66cf71c43f80403b51fe3906b3599d63336f",
@@ -30134,7 +30125,7 @@ var background = (function() {
       "name": "PumaPay",
       "symbol": "(PMA)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe1bda0c3bfa2be7f740f0119b6a34f057bd58eba",
@@ -30142,7 +30133,7 @@ var background = (function() {
       "name": "Winkies",
       "symbol": "(WNK)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe56a10448c632e44605dcc5201c36122ff9d0250",
@@ -30150,7 +30141,7 @@ var background = (function() {
       "name": "HedgeFi",
       "symbol": "(HEDGE)",
       "priceUsd": "0.0006",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x61c8e619ae7c8cbefbcceb9fb718135afb5d0d93",
@@ -30158,7 +30149,7 @@ var background = (function() {
       "name": "Angel Token",
       "symbol": "(ANGL)",
       "priceUsd": "0.0026",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa487bf43cf3b10dffc97a9a744cbb7036965d3b9",
@@ -30166,7 +30157,7 @@ var background = (function() {
       "name": "Deri",
       "symbol": "(DERI)",
       "priceUsd": "0.0043",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x69babE9811CC86dCfC3B8f9a14de6470Dd18EDA4",
@@ -30174,7 +30165,7 @@ var background = (function() {
       "name": "Baby Pepe",
       "symbol": "(BABYPEPE)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xa9431d354cfad3c6b76e50f0e73b43d48be80cd0",
@@ -30182,7 +30173,7 @@ var background = (function() {
       "name": "Reddit (Ondo Tokenized)",
       "symbol": "(RDDTon)",
       "priceUsd": "215.19",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9ab165d795019b6d8b3e971dda91071421305e5a",
@@ -30190,7 +30181,7 @@ var background = (function() {
       "name": "Aurora",
       "symbol": "(AOA)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xba8a621b4a54e61c442f5ec623687e2a942225ef",
@@ -30198,7 +30189,7 @@ var background = (function() {
       "name": "Sandclock",
       "symbol": "(QUARTZ)",
       "priceUsd": "0.0762",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xCF078DA6e85389de507ceeDE0E3d217e457B9d49",
@@ -30206,7 +30197,7 @@ var background = (function() {
       "name": "SkaiToken",
       "symbol": "(SKAI)",
       "priceUsd": "0.0015",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x01824357D7D7EAF4677Bc17786aBd26CBdEc9Ad7",
@@ -30214,7 +30205,7 @@ var background = (function() {
       "name": "Forward",
       "symbol": "(FORWARD)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf3dcbc6d72a4e1892f7917b7c43b74131df8480e",
@@ -30222,7 +30213,7 @@ var background = (function() {
       "name": "BDPToken",
       "symbol": "(BDP)",
       "priceUsd": "0.0227",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd528cf2e081f72908e086f8800977df826b5a483",
@@ -30230,7 +30221,7 @@ var background = (function() {
       "name": "Paribus",
       "symbol": "(PBX)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0d02755a5700414b26ff040e1de35d337df56218",
@@ -30238,7 +30229,7 @@ var background = (function() {
       "name": "Bend Token",
       "symbol": "(BEND)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x71297312753EA7A2570a5a3278eD70D9a75F4f44",
@@ -30246,7 +30237,7 @@ var background = (function() {
       "name": "ETHEREUM IS GOOD",
       "symbol": "(EBULL)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xb3319f5d18bc0d84dd1b4825dcde5d5f7266d407",
@@ -30254,7 +30245,7 @@ var background = (function() {
       "name": "Compound 0x",
       "symbol": "(cZRX)",
       "priceUsd": "0.004",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x70bc0dc6414eb8974bc70685f798838a87d8cce4",
@@ -30262,7 +30253,7 @@ var background = (function() {
       "name": "Chirpley Token",
       "symbol": "(CHRP)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xeb986DA994E4a118d5956b02d8b7c3C7CE373674",
@@ -30270,7 +30261,7 @@ var background = (function() {
       "name": "Gather",
       "symbol": "(GTH)",
       "priceUsd": "0.0027",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x733b5056a0697e7a4357305fe452999a0c409feb",
@@ -30278,7 +30269,7 @@ var background = (function() {
       "name": "VCORE",
       "symbol": "(VCORE)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe8663a64a96169ff4d95b4299e7ae9a76b905b31",
@@ -30286,7 +30277,7 @@ var background = (function() {
       "name": "Rating",
       "symbol": "(Rating)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xd71ecff9342a5ced620049e616c5035f1db98620",
@@ -30294,7 +30285,7 @@ var background = (function() {
       "name": "Synth sEUR",
       "symbol": "(sEUR)",
       "priceUsd": "0.5287",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x477a3d269266994f15e9c43a8d9c0561c4928088",
@@ -30302,7 +30293,7 @@ var background = (function() {
       "name": "Ÿ",
       "symbol": "(YAI)",
       "priceUsd": "0.0057",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd7b2c1a7f3c67fb0ea57a7ef29bc1f18d7be3195",
@@ -30310,7 +30301,7 @@ var background = (function() {
       "name": "Volumint",
       "symbol": "(vMINT)",
       "priceUsd": "0.0009",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2ad9addd0d97ec3cdba27f92bf6077893b76ab0b",
@@ -30318,7 +30309,7 @@ var background = (function() {
       "name": "PLANET",
       "symbol": "(PLANET)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1b3c515f58857e141a966b33182f2f3feecc10e9",
@@ -30326,7 +30317,7 @@ var background = (function() {
       "name": "Usk",
       "symbol": "(USK)",
       "priceUsd": "0.315",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xface851a4921ce59e912d19329929ce6da6eb0c7",
@@ -30334,7 +30325,7 @@ var background = (function() {
       "name": "Compound ChainLink Token",
       "symbol": "(cLINK)",
       "priceUsd": "0.3643",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xe3818504c1b32bf1557b16c238b2e01fd3149c17",
@@ -30342,7 +30333,7 @@ var background = (function() {
       "name": "PILLAR",
       "symbol": "(PLR)",
       "priceUsd": "0.002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xDdbcDD8637d5CEDd15EeEe398108FCa05A71b32b",
@@ -30350,7 +30341,7 @@ var background = (function() {
       "name": "Cryptify AI",
       "symbol": "(CRAI)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9b4e2b4b13d125238aa0480dd42b4f6fc71b37cc",
@@ -30358,7 +30349,7 @@ var background = (function() {
       "name": "MT Token",
       "symbol": "(MT)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x39b46B212bDF15b42B166779b9d1787A68b9D0c3",
@@ -30366,7 +30357,7 @@ var background = (function() {
       "name": "Dypius",
       "symbol": "(DYP)",
       "priceUsd": "0.0028",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xC65d8d96cddDB31328186EFA113a460b0Af9Ec63",
@@ -30374,7 +30365,7 @@ var background = (function() {
       "name": "PELL Network Token",
       "symbol": "(PELL)",
       "priceUsd": "0.0015",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x87869a9789291a6cec99f3c3ef2ff71fceb12a8e",
@@ -30382,7 +30373,7 @@ var background = (function() {
       "name": "CoinMerge OS",
       "symbol": "(CMOS)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xe5f6d3b2405abdfe6f660e63202b25d23763160d",
@@ -30390,7 +30381,7 @@ var background = (function() {
       "name": "Gamestop xStock",
       "symbol": "(GMEx)",
       "priceUsd": "27.48",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa2791bdf2d5055cda4d46ec17f9f429568275047",
@@ -30398,7 +30389,7 @@ var background = (function() {
       "name": "Nuls",
       "symbol": "(NULS)",
       "priceUsd": "0.0045",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x698b1d54e936b9f772b8f58447194bbc82ec1933",
@@ -30406,7 +30397,7 @@ var background = (function() {
       "name": "Peezy",
       "symbol": "(PEEZY)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x01597e397605bf280674bf292623460b4204c375",
@@ -30414,7 +30405,7 @@ var background = (function() {
       "name": "Bent Token",
       "symbol": "(BENT)",
       "priceUsd": "0.072",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xeeaa40b28a2d1b0b08f6f97bb1dd4b75316c6107",
@@ -30422,7 +30413,7 @@ var background = (function() {
       "name": "GOVI",
       "symbol": "(GOVI)",
       "priceUsd": "0.0162",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x600D601D8b9EB5DE5Ac90fEfC68d0d08801bFd3f",
@@ -30430,7 +30421,7 @@ var background = (function() {
       "name": "Element",
       "symbol": "(ELMT)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xfbcb83037d770b28f758530022897362521b6141",
@@ -30438,7 +30429,7 @@ var background = (function() {
       "name": "BiorBank",
       "symbol": "(BYB)",
       "priceUsd": "0.0006",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xcdb37a4fbc2da5b78aa4e41a432792f9533e85cc",
@@ -30446,7 +30437,7 @@ var background = (function() {
       "name": "CheckDot",
       "symbol": "(CDT)",
       "priceUsd": "0.0683",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xA045Fe936E26e1e1e1Fb27C1f2Ae3643acde0171",
@@ -30454,7 +30445,7 @@ var background = (function() {
       "name": "Kai Ken",
       "symbol": "(KAI)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x09fd37d9aa613789c517e76df1c53aece2b60df4",
@@ -30462,7 +30453,7 @@ var background = (function() {
       "name": "ebUSD Stablecoin",
       "symbol": "(ebUSD)",
       "priceUsd": "0.986",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc8F69A9B46B235DE8d0b77c355FFf7994F1B090f",
@@ -30470,7 +30461,7 @@ var background = (function() {
       "name": "SPEEDY",
       "symbol": "(SPEEDY)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x17906b1cd88aa8efaefc5e82891b52a22219bd45",
@@ -30478,7 +30469,7 @@ var background = (function() {
       "name": "Superseed",
       "symbol": "(SUPR)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5a666c7d92e5fa7edcb6390e4efd6d0cdd69cf37",
@@ -30486,7 +30477,7 @@ var background = (function() {
       "name": "UnmarshalToken",
       "symbol": "(MARSH)",
       "priceUsd": "0.0077",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe6828D65bf5023AE1851D90D8783Cc821ba7eeE1",
@@ -30494,7 +30485,7 @@ var background = (function() {
       "name": "ApeBond",
       "symbol": "(ABOND)",
       "priceUsd": "0.0013",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xB8A914A00664e9361eaE187468EfF94905dfbC15",
@@ -30502,7 +30493,7 @@ var background = (function() {
       "name": "DRIP",
       "symbol": "(DRIP)",
       "priceUsd": "0.0074",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x8bc2bcb1b1896291942c36f3cca3c1afa0aaa7fd",
@@ -30510,7 +30501,7 @@ var background = (function() {
       "name": "3SPACE ART",
       "symbol": "(PACE)",
       "priceUsd": "0.0073",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0f6558eE1D6A1f8d0771b1109823443bE22A33D0",
@@ -30518,7 +30509,7 @@ var background = (function() {
       "name": "BOB",
       "symbol": "(Bitcoin BOB)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xa5ef74068d04ba0809b7379dd76af5ce34ab7c57",
@@ -30526,7 +30517,7 @@ var background = (function() {
       "name": "LunaChow",
       "symbol": "(LUCHOW)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x998f02a9e343ef6e3e6f28700d5a20f839fd74e6",
@@ -30534,7 +30525,7 @@ var background = (function() {
       "name": "Robinhood Markets (Ondo Tokenized)",
       "symbol": "(HOODon)",
       "priceUsd": "139.39",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x323c03c48660fe31186fa82c289b0766d331ce21",
@@ -30542,7 +30533,7 @@ var background = (function() {
       "name": "Open Stablecoin Index",
       "symbol": "(OPEN)",
       "priceUsd": "1.07",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5027Fc44a7Ba114B8f494B1e4970900C6652FEDF",
@@ -30550,7 +30541,7 @@ var background = (function() {
       "name": "Arcana Network",
       "symbol": "(XAR)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x808688c820AB080A6Ff1019F03E5EC227D9b522B",
@@ -30558,7 +30549,7 @@ var background = (function() {
       "name": "Bag",
       "symbol": "(BAG)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xADA86b1b313D1D5267E3FC0bB303f0A2b66D0Ea7",
@@ -30566,7 +30557,7 @@ var background = (function() {
       "name": "Covesting",
       "symbol": "(COV)",
       "priceUsd": "0.0255",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x001a8ffcb0f03e99141652ebcdecdb0384e3bd6c",
@@ -30574,7 +30565,7 @@ var background = (function() {
       "name": "POLKER",
       "symbol": "(PKR)",
       "priceUsd": "0.0009",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa1d6df714f91debf4e0802a542e13067f31b8262",
@@ -30582,7 +30573,7 @@ var background = (function() {
       "name": "RFOX",
       "symbol": "(RFOX)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa0ed3359902eff692e5b8167038133a73d641909",
@@ -30590,7 +30581,7 @@ var background = (function() {
       "name": "DeFi Dollar",
       "symbol": "(USDFI)",
       "priceUsd": "1.002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xed1167b6Dc64E8a366DB86F2E952A482D0981ebd",
@@ -30598,7 +30589,7 @@ var background = (function() {
       "name": "Lybra",
       "symbol": "(LBR)",
       "priceUsd": "0.0114",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6BEB418Fc6E1958204aC8baddCf109B8E9694966",
@@ -30606,7 +30597,7 @@ var background = (function() {
       "name": "Linker Coin",
       "symbol": "(LNC)",
       "priceUsd": "0.0041",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf293d23bf2cdc05411ca0eddd588eb1977e8dcd4",
@@ -30614,7 +30605,7 @@ var background = (function() {
       "name": "Sylo",
       "symbol": "(SYLO)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x048d07Bd350ba516b84587E147284881B593Eb86",
@@ -30622,7 +30613,7 @@ var background = (function() {
       "name": "Synk",
       "symbol": "(SYNK)",
       "priceUsd": "0.0045",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x946fb08103b400d1c79e07acCCDEf5cfd26cd374",
@@ -30630,7 +30621,7 @@ var background = (function() {
       "name": "KIP Protocol",
       "symbol": "(KIP)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd9ADfB67381D392C6e9671F64cDD9014BFcD74F2",
@@ -30638,7 +30629,7 @@ var background = (function() {
       "name": "Morra",
       "symbol": "(MORRA)",
       "priceUsd": "0.0011",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xDb0f18081b505A7DE20B18ac41856BCB4Ba86A1a",
@@ -30646,7 +30637,7 @@ var background = (function() {
       "name": "Poly Ontology Wing Token",
       "symbol": "(pWING)",
       "priceUsd": "0.0851",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x08d32b0da63e2C3bcF8019c9c5d849d7a9d791e6",
@@ -30654,7 +30645,7 @@ var background = (function() {
       "name": "Dentacoin",
       "symbol": "(Dentacoin)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 0
     },
     {
       "id": "0xCabD955322dfbf94C084929ac5E9Eca3fEB5556F",
@@ -30662,7 +30653,7 @@ var background = (function() {
       "name": "MicroStrategy (Ondo Tokenized)",
       "symbol": "(MSTRon)",
       "priceUsd": "290.31",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xee2b9b7e168b5b2d40c507b891c7cfb13a6aaf2b",
@@ -30670,7 +30661,7 @@ var background = (function() {
       "name": "Zygo The Frog",
       "symbol": "(ZYGO)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x073e7a0669833d356fa88ca65cc6d454efaaa3c5",
@@ -30678,7 +30669,7 @@ var background = (function() {
       "name": "Figma (Ondo Tokenized)",
       "symbol": "(FIGon)",
       "priceUsd": "53.97",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd888A5460fFFA4B14340DD9Fe2710cbABd520659",
@@ -30686,7 +30677,7 @@ var background = (function() {
       "name": "ProtoKOLs",
       "symbol": "(KOL)",
       "priceUsd": "0.0441",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4DF812F6064def1e5e029f1ca858777CC98D2D81",
@@ -30694,7 +30685,7 @@ var background = (function() {
       "name": "Xaurum",
       "symbol": "(Xaurum)",
       "priceUsd": "0.0062",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x013062189dc3dcc99e9cee714c513033b8d99e3c",
@@ -30702,7 +30693,7 @@ var background = (function() {
       "name": "Bware",
       "symbol": "(INFRA)",
       "priceUsd": "0.0874",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0db8d8b76bc361bacbb72e2c491e06085a97ab31",
@@ -30710,7 +30701,7 @@ var background = (function() {
       "name": "iQeon",
       "symbol": "(IQN)",
       "priceUsd": "0.0788",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xaee9ba9ce49fe810417a36408e34d9962b653e78",
@@ -30718,7 +30709,7 @@ var background = (function() {
       "name": "Snibbu",
       "symbol": "(SNIBBU)",
       "priceUsd": "0.001",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xbcd4D5AC29E06e4973a1dDcd782cd035d04BC0b7",
@@ -30726,7 +30717,7 @@ var background = (function() {
       "name": "Quick Intel",
       "symbol": "(QKNTL)",
       "priceUsd": "0.0054",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf33893de6eb6ae9a67442e066ae9abd228f5290c",
@@ -30734,7 +30725,7 @@ var background = (function() {
       "name": "GroveC",
       "symbol": "(GRV)",
       "priceUsd": "0.0045",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xf042cfa86cf1d598a75bdb55c3507a1f39f9493b",
@@ -30742,7 +30733,7 @@ var background = (function() {
       "name": "Coinbase (Ondo Tokenized)",
       "symbol": "(COINon)",
       "priceUsd": "354.54",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7ebab7190d3d574ce82d29f2fa1422f18e29969c",
@@ -30750,7 +30741,7 @@ var background = (function() {
       "name": "Squid Pro Quo",
       "symbol": "(SQUILL)",
       "priceUsd": "0.1207",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x63b4f3e3fa4e438698ce330e365e831f7ccd1ef4",
@@ -30758,7 +30749,7 @@ var background = (function() {
       "name": "CyberFi Token",
       "symbol": "(CFi)",
       "priceUsd": "0.1777",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x73fBD93bFDa83B111DdC092aa3a4ca77fD30d380",
@@ -30766,7 +30757,7 @@ var background = (function() {
       "name": "SOPH AI Token",
       "symbol": "(SOPH)",
       "priceUsd": "0.0016",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xF62aC0fCae17F9195280cEd4dE978313eFFE2Daa",
@@ -30774,7 +30765,7 @@ var background = (function() {
       "name": "Nchart Token",
       "symbol": "(CHART)",
       "priceUsd": "0.0423",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3a1bda28adb5b0a812a7cf10a1950c920f79bcd3",
@@ -30782,7 +30773,7 @@ var background = (function() {
       "name": "FLIP",
       "symbol": "(FLP)",
       "priceUsd": "0.0075",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3E9BC21C9b189C09dF3eF1B824798658d5011937",
@@ -30790,7 +30781,7 @@ var background = (function() {
       "name": "Linear Token",
       "symbol": "(LINA)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x21deafd91116fce9fe87c8f15bde03f99a309b72",
@@ -30798,7 +30789,7 @@ var background = (function() {
       "name": "Riot Platforms (Ondo Tokenized)",
       "symbol": "(RIOTon)",
       "priceUsd": "21.49",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x474021845c4643113458ea4414bdb7fb74a01a77",
@@ -30806,7 +30797,7 @@ var background = (function() {
       "name": "UnoRe",
       "symbol": "(UNO)",
       "priceUsd": "0.0018",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x73454acfddb7a36a3cd8eb171fbea86c6a55e550",
@@ -30814,7 +30805,7 @@ var background = (function() {
       "name": "BuildAI",
       "symbol": "(BUILD)",
       "priceUsd": "0.0471",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x4156D3342D5c385a87D264F90653733592000581",
@@ -30822,7 +30813,7 @@ var background = (function() {
       "name": "Salt",
       "symbol": "(SALT)",
       "priceUsd": "0.0047",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x72dd4b6bd852a3aa172be4d6c5a6dbec588cf131",
@@ -30830,7 +30821,7 @@ var background = (function() {
       "name": "NAGA Coin",
       "symbol": "(NGC)",
       "priceUsd": "0.0053",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x37fe0f067fa808ffbdd12891c0858532cfe7361d",
@@ -30838,7 +30829,7 @@ var background = (function() {
       "name": "Civilization",
       "symbol": "(CIV)",
       "priceUsd": "0.0014",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x22B6C31c2bEB8f2d0d5373146Eed41Ab9eDe3caf",
@@ -30846,7 +30837,7 @@ var background = (function() {
       "name": "CocktailBar",
       "symbol": "(COC)",
       "priceUsd": "8.10",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xcb69e5750f8dc3b69647b9d8b1f45466ace0a027",
@@ -30854,7 +30845,7 @@ var background = (function() {
       "name": "XiaoBai",
       "symbol": "(XIAOBAI)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xbba39fd2935d5769116ce38d46a71bde9cf03099",
@@ -30862,7 +30853,7 @@ var background = (function() {
       "name": "choise.com Token",
       "symbol": "(CHO)",
       "priceUsd": "0.0037",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xaac41EC512808d64625576EDdd580e7Ea40ef8B2",
@@ -30870,7 +30861,7 @@ var background = (function() {
       "name": "gameswap.org",
       "symbol": "(GSWAP)",
       "priceUsd": "0.0458",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x473037de59cf9484632f4A27B509CFE8d4a31404",
@@ -30878,7 +30869,7 @@ var background = (function() {
       "name": "GreenSatoshiToken",
       "symbol": "(GST)",
       "priceUsd": "0.0047",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x155040625d7ae3e9cada9a73e3e44f76d3ed1409",
@@ -30886,7 +30877,7 @@ var background = (function() {
       "name": "Revomon",
       "symbol": "(REVO)",
       "priceUsd": "0.0113",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x009c43b42aefac590c719e971020575974122803",
@@ -30894,7 +30885,7 @@ var background = (function() {
       "name": "BIXToken",
       "symbol": "(BIX)",
       "priceUsd": "0.0034",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x006bea43baa3f7a6f765f14f10a1a1b08334ef45",
@@ -30902,7 +30893,7 @@ var background = (function() {
       "name": "Stox",
       "symbol": "(STX)",
       "priceUsd": "0.0077",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xB2492E97a68a6E4B9E9a11B99F6C42E5aCCD38c7",
@@ -30910,7 +30901,7 @@ var background = (function() {
       "name": "Veloce",
       "symbol": "(VEXT)",
       "priceUsd": "0.0013",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x033bbde722ea3cdcec73cffea6581df9f9c257de",
@@ -30918,7 +30909,7 @@ var background = (function() {
       "name": "Velar",
       "symbol": "(VELAR)",
       "priceUsd": "0.0011",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x11dfc652eb62c723ad8c2ae731fcede58ab07564",
@@ -30926,7 +30917,7 @@ var background = (function() {
       "name": "Liquid Agent",
       "symbol": "(LIQUID)",
       "priceUsd": "0.0086",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xB97048628DB6B661D4C2aA833e95Dbe1A905B280",
@@ -30934,7 +30925,7 @@ var background = (function() {
       "name": "TenXPay",
       "symbol": "(PAY)",
       "priceUsd": "0.0033",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x120a3879da835a5af037bb2d1456bebd6b54d4ba",
@@ -30942,7 +30933,7 @@ var background = (function() {
       "name": "Revest",
       "symbol": "(RVST)",
       "priceUsd": "0.0043",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x85cf7f10683c73359e7b06c082eef5851ff2956d",
@@ -30950,7 +30941,7 @@ var background = (function() {
       "name": "LilAI",
       "symbol": "(LILAI)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc5bbae50781be1669306b9e001eff57a2957b09d",
@@ -30958,7 +30949,7 @@ var background = (function() {
       "name": "Gifto",
       "symbol": "(GTO)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 5
     },
     {
       "id": "0x1fcdce58959f536621d76f5b7ffb955baa5a672f",
@@ -30966,7 +30957,7 @@ var background = (function() {
       "name": "The Force Token",
       "symbol": "(FOR)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc7c03b8a3fc5719066e185ea616e87b88eba44a3",
@@ -30974,7 +30965,7 @@ var background = (function() {
       "name": "EligmaToken",
       "symbol": "(ELI)",
       "priceUsd": "0.0016",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x63696fc66795b51d02c1590b536484a41fbddf9a",
@@ -30982,7 +30973,7 @@ var background = (function() {
       "name": "Well",
       "symbol": "(WELL)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x553Afe6468949E0685959022217336717dF5Fbe8",
@@ -30990,7 +30981,7 @@ var background = (function() {
       "name": "Palette",
       "symbol": "(PLT)",
       "priceUsd": "54.7514",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x168e209D7b2F58f1f24b8Ae7B7d35E662bBF11Cc",
@@ -30998,7 +30989,7 @@ var background = (function() {
       "name": "LayerAI Token",
       "symbol": "(LAI)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd4c435f5b09f855c3317c8524cb1f586e42795fa",
@@ -31006,7 +30997,7 @@ var background = (function() {
       "name": "Cindicator",
       "symbol": "(CND)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0202Be363B8a4820f3F4DE7FaF5224fF05943AB1",
@@ -31014,7 +31005,7 @@ var background = (function() {
       "name": "UniLend Finance Token",
       "symbol": "(UFT)",
       "priceUsd": "0.0037",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2b1d36f5b61addaf7da7ebbd11b35fd8cfb0de31",
@@ -31022,7 +31013,7 @@ var background = (function() {
       "name": "Interport Token",
       "symbol": "(ITP)",
       "priceUsd": "0.0107",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x737d461917ccf0fa28a52da30672e2ddc214f0bf",
@@ -31030,7 +31021,7 @@ var background = (function() {
       "name": "OpenZK Network",
       "symbol": "(OZK)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0bBCEfA5F3630Cae34842cb9D9b36BC0d4257a0d",
@@ -31038,7 +31029,7 @@ var background = (function() {
       "name": "Kinetix Finance",
       "symbol": "(KAI)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7c9f94a79b6b859dfb1d3312fc2311b39f89c677",
@@ -31046,7 +31037,7 @@ var background = (function() {
       "name": "believe in somETHing",
       "symbol": "(somETHing)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xe4ad6e3a254d545215089c972056494dfc12406c",
@@ -31054,7 +31045,7 @@ var background = (function() {
       "name": "Kolytics",
       "symbol": "(KOLT)",
       "priceUsd": "0.0461",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x482df7483a52496f4c65ab499966dfcdf4ddfdbc",
@@ -31062,7 +31053,7 @@ var background = (function() {
       "name": "Ledgity Token",
       "symbol": "(LDY)",
       "priceUsd": "0.01",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x957c7fA189a408E78543113412f6Ae1a9b4022C4",
@@ -31070,7 +31061,7 @@ var background = (function() {
       "name": "LF",
       "symbol": "(LF)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4604b0b581269843ac7a6b70A5FC019E7762e511",
@@ -31078,7 +31069,7 @@ var background = (function() {
       "name": "MARA Holdings (Ondo Tokenized)",
       "symbol": "(MARAon)",
       "priceUsd": "19.57",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xccbf1c9e8b4f2cdf3bfba1098b8f56f97d219d53",
@@ -31086,7 +31077,7 @@ var background = (function() {
       "name": "ccCLO",
       "symbol": "(ccCLO)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x80fB784B7eD66730e8b1DBd9820aFD29931aab03",
@@ -31094,7 +31085,7 @@ var background = (function() {
       "name": "EthLend",
       "symbol": "(LEND)",
       "priceUsd": "0.01",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x769916a66fdac0e3d57363129caac59386ea622b",
@@ -31102,7 +31093,7 @@ var background = (function() {
       "name": "Integritee TEER",
       "symbol": "(TEER)",
       "priceUsd": "0.0896",
-      "decimal": null
+      "decimal": 12
     },
     {
       "id": "0x15fa5d3dbd11a831b72b92c1705bc9f801e233cb",
@@ -31110,7 +31101,7 @@ var background = (function() {
       "name": "PointPay Token",
       "symbol": "(PXP)",
       "priceUsd": "0.0118",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0b4bdc478791897274652dc15ef5c135cae61e60",
@@ -31118,7 +31109,7 @@ var background = (function() {
       "name": "DAEX Token",
       "symbol": "(DAX)",
       "priceUsd": "0.001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x73c69d24ad28e2d43d03cbf35f79fe26ebde1011",
@@ -31126,7 +31117,7 @@ var background = (function() {
       "name": "ARCH",
       "symbol": "(ARCH)",
       "priceUsd": "0.0261",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xed0439eacf4c4965ae4613d77a5c2efe10e5f183",
@@ -31134,7 +31125,7 @@ var background = (function() {
       "name": "shroom.finance",
       "symbol": "(SHROOM)",
       "priceUsd": "0.0068",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcbcc0f036ed4788f63fc0fee32873d6a7487b908",
@@ -31142,7 +31133,7 @@ var background = (function() {
       "name": "Humaniq",
       "symbol": "(HMQ)",
       "priceUsd": "0.0018",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xb7b1570e26315baad369b8ea0a943b7f140db9eb",
@@ -31150,7 +31141,7 @@ var background = (function() {
       "name": "DEEPSPACE",
       "symbol": "(DPS)",
       "priceUsd": "0.0047",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x1e4e46b7bf03ece908c88ff7cc4975560010893a",
@@ -31158,7 +31149,7 @@ var background = (function() {
       "name": "Internet of Energy Network",
       "symbol": "(IOEN)",
       "priceUsd": "0.0011",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x396c95abe154b3b2ed204cf45c8726aa7ad47a4d",
@@ -31166,7 +31157,7 @@ var background = (function() {
       "name": "Gradient",
       "symbol": "(GDT)",
       "priceUsd": "0.0246",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x06677dc4fe12d3ba3c7ccfd0df8cd45e4d4095bf",
@@ -31174,7 +31165,7 @@ var background = (function() {
       "name": "Work Quest Token",
       "symbol": "(WQT)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1e762e1fac176bbb341656035daf5601b1c69be5",
@@ -31182,7 +31173,7 @@ var background = (function() {
       "name": "Welshare Health Token",
       "symbol": "(WEL)",
       "priceUsd": "0.0014",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x360ee0225cd8abf0adf1f97f4c0f4079a4bf41ec",
@@ -31190,7 +31181,7 @@ var background = (function() {
       "name": "Catalyse AI",
       "symbol": "(CAI)",
       "priceUsd": "0.0034",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x79c7ef95ad32dcd5ecadb231568bb03df7824815",
@@ -31198,7 +31189,7 @@ var background = (function() {
       "name": "ARIVA",
       "symbol": "(ARV)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xb31ef9e52d94d4120eb44fe1ddfde5b4654a6515",
@@ -31206,7 +31197,7 @@ var background = (function() {
       "name": "DOSE",
       "symbol": "(DOSE)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x630d98424efe0ea27fb1b3ab7741907dffeaad78",
@@ -31214,7 +31205,7 @@ var background = (function() {
       "name": "PEAKDEFI",
       "symbol": "(PEAK)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x6B6EE7393F07B3dD1427b6848d3576F31C313127",
@@ -31222,7 +31213,7 @@ var background = (function() {
       "name": "LollyBomb",
       "symbol": "(BOMB)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0a8b16b27d5219c8c6b57d5442ce31d81573eee4",
@@ -31230,7 +31221,7 @@ var background = (function() {
       "name": "AtromG8",
       "symbol": "(EAG8)",
       "priceUsd": "0.0078",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x6a4402a535d74bd0c9cdb5ce2d51822fc9f6620e",
@@ -31238,7 +31229,7 @@ var background = (function() {
       "name": "Tomo Cat",
       "symbol": "(TOMO)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x82197d7446a435105d6F3a430D72a6713960E34D",
@@ -31246,7 +31237,7 @@ var background = (function() {
       "name": "ROND Coin",
       "symbol": "(ROND)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xdacD69347dE42baBfAEcD09dC88958378780FB62",
@@ -31254,7 +31245,7 @@ var background = (function() {
       "name": "AtariToken",
       "symbol": "(ATRI)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 0
     },
     {
       "id": "0x785c34312dfa6b74f6f1829f79ade39042222168",
@@ -31262,7 +31253,7 @@ var background = (function() {
       "name": "BUMP",
       "symbol": "(BUMP)",
       "priceUsd": "0.0016",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6c2adc2073994fb2ccc5032cc2906fa221e9b391",
@@ -31270,7 +31261,7 @@ var background = (function() {
       "name": "Delphy Token",
       "symbol": "(DPY)",
       "priceUsd": "0.0052",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8f0921f30555624143d427b340b1156914882c10",
@@ -31278,7 +31269,7 @@ var background = (function() {
       "name": "Flyp.me",
       "symbol": "(FYP)",
       "priceUsd": "0.0186",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfe6e6b60e441a383983ece2139e3ca3b3239e49e",
@@ -31286,7 +31277,7 @@ var background = (function() {
       "name": "UBXS Token",
       "symbol": "(UBXS)",
       "priceUsd": "0.0055",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x5fa20d59d2a907e5fed9fb80b4a8d9f0d069a48d",
@@ -31294,7 +31285,7 @@ var background = (function() {
       "name": "Noggles",
       "symbol": "(NOGS)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2a414884a549ef5716bc1a4e648d3dc03f08b2cf",
@@ -31302,7 +31293,7 @@ var background = (function() {
       "name": "PERQ",
       "symbol": "(PERQ)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7483e83b481c69a93cb025395194e0dc4f32d9c4",
@@ -31310,7 +31301,7 @@ var background = (function() {
       "name": "Rubicon Token",
       "symbol": "(RUBI)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xB1e9157c2Fdcc5a856C8DA8b2d89b6C32b3c1229",
@@ -31318,7 +31309,7 @@ var background = (function() {
       "name": "Zenfuse Trading Platform Token",
       "symbol": "(ZEFU)",
       "priceUsd": "0.0049",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x335f4e66b9b61cee5ceade4e727fcec20156b2f0",
@@ -31326,7 +31317,7 @@ var background = (function() {
       "name": "Elmo",
       "symbol": "(ELMO)",
       "priceUsd": "0.001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x075190c6130ea0a3a7e40802f1d77f4ea8f38fe2",
@@ -31334,7 +31325,7 @@ var background = (function() {
       "name": "NToken0031",
       "symbol": "(N0031)",
       "priceUsd": "0.1148",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0e6fa9c050c8a707e7f56a2b3695665e4f9eac9b",
@@ -31342,7 +31333,7 @@ var background = (function() {
       "name": "ROBO INU",
       "symbol": "(RBIF)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x4455ef8b4b4a007a93daa12de63a47eeac700d9d",
@@ -31350,7 +31341,7 @@ var background = (function() {
       "name": "Forest Knight",
       "symbol": "(KNIGHT)",
       "priceUsd": "0.0065",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xdc349913d53b446485e98b76800b6254f43df695",
@@ -31358,7 +31349,7 @@ var background = (function() {
       "name": "Bezoge Earth",
       "symbol": "(BEZOGE)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x73374Ea518De7adDD4c2B624C0e8B113955ee041",
@@ -31366,7 +31357,7 @@ var background = (function() {
       "name": "Juggernaut DeFi",
       "symbol": "(JGN)",
       "priceUsd": "0.002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x36c833Eed0D376f75D1ff9dFDeE260191336065e",
@@ -31374,7 +31365,7 @@ var background = (function() {
       "name": "Gitcoin Staked ETH Index (gtcETH)",
       "symbol": "(gtcETH)",
       "priceUsd": "3,524.58",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xaaf449bf8a33a32575c31ba8cbb90612dd95acfa",
@@ -31382,7 +31373,7 @@ var background = (function() {
       "name": "MBD Financials",
       "symbol": "(MBD)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcA9b8D6df0729D85DCfc8eF8Bb18af1aD1990786",
@@ -31390,7 +31381,7 @@ var background = (function() {
       "name": "Catboy",
       "symbol": "(CATBOY)",
       "priceUsd": "0.0015",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa2762ba628b962f93498d8893b6e4346140fe96d",
@@ -31398,7 +31389,7 @@ var background = (function() {
       "name": "IntrepidToken",
       "symbol": "(INT)",
       "priceUsd": "3.74",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6a8b188fadbe8b52a2c23ea2d0df74f8956e7730",
@@ -31406,7 +31397,7 @@ var background = (function() {
       "name": "Quantum Swap AI",
       "symbol": "(QSWAP)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8ab7404063ec4dbcfd4598215992dc3f8ec853d7",
@@ -31414,7 +31405,7 @@ var background = (function() {
       "name": "Kaon",
       "symbol": "(KAON)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xCa468554e5C0423Ee858fe3942c9568C51FcAa79",
@@ -31422,7 +31413,7 @@ var background = (function() {
       "name": "Hims & Hers Health (Ondo Tokenized)",
       "symbol": "(HIMSon)",
       "priceUsd": "49.22",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf4fb9bf10e489ea3edb03e094939341399587b0c",
@@ -31430,7 +31421,7 @@ var background = (function() {
       "name": "AirDAO",
       "symbol": "(AMB)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x92e187a03b6cd19cb6af293ba17f2745fd2357d5",
@@ -31438,7 +31429,7 @@ var background = (function() {
       "name": "Unit Protocol",
       "symbol": "(DUCK)",
       "priceUsd": "0.0006",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0488401c3f535193fa8df029d9ffe615a06e74e6",
@@ -31446,7 +31437,7 @@ var background = (function() {
       "name": "SparkPoint",
       "symbol": "(SRK)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x107c4504cd79c5d2696ea0030a8dd4e92601b82e",
@@ -31454,7 +31445,7 @@ var background = (function() {
       "name": "Bloom",
       "symbol": "(BLT)",
       "priceUsd": "0.005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7039cd6D7966672F194E8139074C3D5c4e6DCf65",
@@ -31462,7 +31453,7 @@ var background = (function() {
       "name": "Super Trump",
       "symbol": "(STRUMP)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x15f74458ae0bfdaa1a96ca1aa779d715cc1eefe4",
@@ -31470,7 +31461,7 @@ var background = (function() {
       "name": "Gravita Debt Token",
       "symbol": "(GRAI)",
       "priceUsd": "0.9901",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x64442fe778f00b7d7ed1863b9327ca29342cf461",
@@ -31478,7 +31469,7 @@ var background = (function() {
       "name": "MOOMOO THE BULL",
       "symbol": "(MOOMOO)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x3742f3Fcc56B2d46c7B8CA77c23be60Cd43Ca80a",
@@ -31486,7 +31477,7 @@ var background = (function() {
       "name": "Staked Avail",
       "symbol": "(stAVAIL)",
       "priceUsd": "0.0101",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4591dbff62656e7859afe5e45f6f47d3669fbb28",
@@ -31494,7 +31485,7 @@ var background = (function() {
       "name": "Prisma mkUSD",
       "symbol": "(mkUSD)",
       "priceUsd": "1.0011",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4f3afec4e5a3f2a6a1a411def7d7dfe50ee057bf",
@@ -31502,7 +31493,7 @@ var background = (function() {
       "name": "Digix Gold Token",
       "symbol": "(DGX)",
       "priceUsd": "18.08",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x9d9535Dae62F5f12aB83F1183DCa1eAd244b0DB3",
@@ -31510,7 +31501,7 @@ var background = (function() {
       "name": "YieldBricks",
       "symbol": "(YBR)",
       "priceUsd": "0.0011",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfc979087305a826c2b2a0056cfaba50aad3e6439",
@@ -31518,7 +31509,7 @@ var background = (function() {
       "name": "DAFI Token",
       "symbol": "(DAFI)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb9EF770B6A5e12E45983C5D80545258aA38F3B78",
@@ -31526,7 +31517,7 @@ var background = (function() {
       "name": "Zus",
       "symbol": "(ZCN)",
       "priceUsd": "0.0057",
-      "decimal": null
+      "decimal": 10
     },
     {
       "id": "0xd5C5B2883735Fa9B658Dd52e2FCC8d7c0f1A42Ce",
@@ -31534,7 +31525,7 @@ var background = (function() {
       "name": "AppLovin (Ondo Tokenized)",
       "symbol": "(APPon)",
       "priceUsd": "621.45",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8ee325ae3e54e83956ef2d5952d3c8bc1fa6ec27",
@@ -31542,7 +31533,7 @@ var background = (function() {
       "name": "Fable Of The Dragon",
       "symbol": "(TYRANT)",
       "priceUsd": "0.0271",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x71d24baeb0a033ec5f90ff65c4210545af378d97",
@@ -31550,7 +31541,7 @@ var background = (function() {
       "name": "GameStop (Ondo Tokenized)",
       "symbol": "(GMEon)",
       "priceUsd": "23.77",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3e2c956b4ab4807b2f942235c9074d9bd069e9f0",
@@ -31558,7 +31549,7 @@ var background = (function() {
       "name": "IPVERSE",
       "symbol": "(IPV)",
       "priceUsd": "0.0018",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xbbbbbbbb46a1da0f0c3f64522c275baa4c332636",
@@ -31566,7 +31557,7 @@ var background = (function() {
       "name": "ZKBase",
       "symbol": "(ZKB)",
       "priceUsd": "0.0012",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4af8aa621df6dd3e2d653188a357fc2b35c6a037",
@@ -31574,7 +31565,7 @@ var background = (function() {
       "name": "SELF Crypto",
       "symbol": "(SELF)",
       "priceUsd": "0.0015",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1d1498166ddceee616a6d99868e1e0677300056f",
@@ -31582,7 +31573,7 @@ var background = (function() {
       "name": "xSpace Token",
       "symbol": "(xSPACE)",
       "priceUsd": "0.0031",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8bAF5d75CaE25c7dF6d1E0d26C52d19Ee848301a",
@@ -31590,7 +31581,7 @@ var background = (function() {
       "name": "Catalorian",
       "symbol": "(CATALORIAN)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x57d3757a8c3a6612b75480158d77ed853081471f",
@@ -31598,7 +31589,7 @@ var background = (function() {
       "name": "Audit Ai",
       "symbol": "(AUDAI)",
       "priceUsd": "0.0059",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe79031b5aaeb3ee8d0145e3d75b81b36bffe341d",
@@ -31606,7 +31597,7 @@ var background = (function() {
       "name": "Boppy The Bat",
       "symbol": "(BOPPY)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x65fda84473084ba2cca8452883e6ea3561092234",
@@ -31614,7 +31605,7 @@ var background = (function() {
       "name": "Arkefi Token",
       "symbol": "(RKFI)",
       "priceUsd": "0.0018",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xDea67845A51E24461D5fED8084E69B426AF3D5Db",
@@ -31622,7 +31613,7 @@ var background = (function() {
       "name": "HodlTree",
       "symbol": "(HTRE)",
       "priceUsd": "0.0572",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x618679df9efcd19694bb1daa8d00718eacfa2883",
@@ -31630,7 +31621,7 @@ var background = (function() {
       "name": "XYZ Governance Token",
       "symbol": "(XYZ)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4a615bb7166210cce20e6642a6f8fb5d4d044496",
@@ -31638,7 +31629,7 @@ var background = (function() {
       "name": "NAOSToken",
       "symbol": "(NAOS)",
       "priceUsd": "0.0031",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb14ebf566511b9e6002bb286016ab2497b9b9c9d",
@@ -31646,7 +31637,7 @@ var background = (function() {
       "name": "Hypersign Identity Token",
       "symbol": "(HID)",
       "priceUsd": "0.0076",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x725c263e32c72ddc3a19bea12c5a0479a81ee688",
@@ -31654,7 +31645,7 @@ var background = (function() {
       "name": "Bridge Mutual",
       "symbol": "(BMI)",
       "priceUsd": "0.004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x607f451f850cb612a07b37b6315be23f55165610",
@@ -31662,7 +31653,7 @@ var background = (function() {
       "name": "Avarik Saga",
       "symbol": "(AVRK)",
       "priceUsd": "0.0014",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xdBDE08d475bd50E2D1A6af34c7b10DD430D8396e",
@@ -31670,7 +31661,7 @@ var background = (function() {
       "name": "Forkast",
       "symbol": "(CGX)",
       "priceUsd": "0.0015",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5ba19d656b65f1684cfea4af428c23b9f3628f97",
@@ -31678,7 +31669,7 @@ var background = (function() {
       "name": "AAG",
       "symbol": "(AAG)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x72b658bd674f9c2b4954682f517c17d14476e417",
@@ -31686,7 +31677,7 @@ var background = (function() {
       "name": "opTrade AI",
       "symbol": "(OPTR)",
       "priceUsd": "0.2983",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc78B628b060258300218740B1A7a5b3c82b3bd9f",
@@ -31694,7 +31685,7 @@ var background = (function() {
       "name": "Wrapped Commune AI",
       "symbol": "(wCOMAI)",
       "priceUsd": "0.0046",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x49642110b712c1fd7261bc074105e9e44676c68f",
@@ -31702,7 +31693,7 @@ var background = (function() {
       "name": "DinoLFG",
       "symbol": "(DINO)",
       "priceUsd": "0.0008",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf4CD3d3Fda8d7Fd6C5a500203e38640A70Bf9577",
@@ -31710,7 +31701,7 @@ var background = (function() {
       "name": "YfDAI.finance",
       "symbol": "(Yf-DAI)",
       "priceUsd": "12.37",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc53ac24320e3a54c7211e4993c8095078a0cb3cf",
@@ -31718,7 +31709,7 @@ var background = (function() {
       "name": "Wild Goat Coin",
       "symbol": "(WGC)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xDB99B0477574Ac0B2d9c8cec56B42277DA3fdb82",
@@ -31726,7 +31717,7 @@ var background = (function() {
       "name": "DEC Token",
       "symbol": "(DECT)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5Ee3188A3f8aDee1D736EdD4AE85000105C88f66",
@@ -31734,7 +31725,7 @@ var background = (function() {
       "name": "Pentagon",
       "symbol": "(PEN)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x44f5909e97e1cbf5fbbdf0fc92fd83cde5d5c58a",
@@ -31742,7 +31733,7 @@ var background = (function() {
       "name": "Acria Token",
       "symbol": "(ACRIA)",
       "priceUsd": "0.0022",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x38e4adb44ef08f22f5b5b76a8f0c2d0dcbe7dca1",
@@ -31750,7 +31741,7 @@ var background = (function() {
       "name": "Concentrated Voting Power",
       "symbol": "(CVP)",
       "priceUsd": "0.0077",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe50365f5d679cb98a1dd62d6f6e58e59321bcddf",
@@ -31758,7 +31749,7 @@ var background = (function() {
       "name": "LAtoken",
       "symbol": "(LA)",
       "priceUsd": "0.0041",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0ebe30595a44e5288c24161ddfc1e9fa08e33a0c",
@@ -31766,7 +31757,7 @@ var background = (function() {
       "name": "Nyan Meme Coin",
       "symbol": "(NYAN)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xaf9f549774ecedbd0966c52f250acc548d3f36e5",
@@ -31774,7 +31765,7 @@ var background = (function() {
       "name": "Rio Fuel Token",
       "symbol": "(RFuel)",
       "priceUsd": "0.0011",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x16cda4028e9e872a38acb903176719299beaed87",
@@ -31782,7 +31773,7 @@ var background = (function() {
       "name": "MARS4",
       "symbol": "(MARS4)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfdb46864a7c476f0914c5e82cded3364a9f56f8a",
@@ -31790,7 +31781,7 @@ var background = (function() {
       "name": "SharpLink Gaming (Ondo Tokenized)",
       "symbol": "(SBETon)",
       "priceUsd": "14.04",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1796ae0b0fa4862485106a0de9b654efe301d0b2",
@@ -31798,7 +31789,7 @@ var background = (function() {
       "name": "Polkamon",
       "symbol": "(PMON)",
       "priceUsd": "0.0418",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x08711d3b02c8758f2fb3ab4e80228418a7f8e39c",
@@ -31806,7 +31797,7 @@ var background = (function() {
       "name": "Edgeless",
       "symbol": "(EDG)",
       "priceUsd": "0.0021",
-      "decimal": null
+      "decimal": 0
     },
     {
       "id": "0xd502f487e1841fdc805130e13eae80c61186bc98",
@@ -31814,7 +31805,7 @@ var background = (function() {
       "name": "Integral",
       "symbol": "(ITGR)",
       "priceUsd": "0.0029",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x038a68ff68c393373ec894015816e33ad41bd564",
@@ -31822,7 +31813,7 @@ var background = (function() {
       "name": "Glitch",
       "symbol": "(GLCH)",
       "priceUsd": "0.0035",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb40865a6ed718f57468cd3f4f60825a130b89a51",
@@ -31830,7 +31821,7 @@ var background = (function() {
       "name": "DESU",
       "symbol": "(DESU)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xfA5047c9c78B8877af97BDcb85Db743fD7313d4a",
@@ -31838,7 +31829,7 @@ var background = (function() {
       "name": "ROOK",
       "symbol": "(ROOK)",
       "priceUsd": "0.3854",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9ebb0895bd9c7c9dfab0d8d877c66ba613ac98ea",
@@ -31846,7 +31837,7 @@ var background = (function() {
       "name": "MAGA AGAIN",
       "symbol": "(MAGAA)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x48fd84c0dFC47F1b61eD6a86367895AaA6ad2a45",
@@ -31854,7 +31845,7 @@ var background = (function() {
       "name": "Twin Token",
       "symbol": "(TWIN)",
       "priceUsd": "0.0009",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9B3A8159e119eb09822115AE08Ee1526849e1116",
@@ -31862,7 +31853,7 @@ var background = (function() {
       "name": "Meme Alliance",
       "symbol": "(MMA)",
       "priceUsd": "0.0027",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x018dd3a0dd7f213cc822076b3800816d3ce1ed86",
@@ -31870,7 +31861,7 @@ var background = (function() {
       "name": "HotKeySwap",
       "symbol": "(HOTKEY)",
       "priceUsd": "0.0025",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x571e21a545842c6ce596663cda5caa8196ac1c7a",
@@ -31878,7 +31869,7 @@ var background = (function() {
       "name": "Champignons of Arborethia",
       "symbol": "(CHAMPZ)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xe07A836f5201A46f376934A8A4a17185Df1708c4",
@@ -31886,7 +31877,7 @@ var background = (function() {
       "name": "Champz",
       "symbol": "(CHAMPZ)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xA67E9F021B9d208F7e3365B2A155E3C55B27de71",
@@ -31894,7 +31885,7 @@ var background = (function() {
       "name": "KleeKai",
       "symbol": "(KLEE)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x25500000d700bbe27104577cccce8eabcc96c8ad",
@@ -31902,7 +31893,7 @@ var background = (function() {
       "name": "Kroma",
       "symbol": "(KRO)",
       "priceUsd": "0.0025",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7b6f71c8b123b38aa8099e0098bec7fbc35b8a13",
@@ -31910,7 +31901,7 @@ var background = (function() {
       "name": "Nerve Network",
       "symbol": "(NVT)",
       "priceUsd": "0.0008",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xf816507e690f5aa4e29d164885eb5fa7a5627860",
@@ -31918,7 +31909,7 @@ var background = (function() {
       "name": "Rato The Rat",
       "symbol": "(RATO)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x109Ba5f0230B7b39E4a8AB56e7361dB89Fa0E108",
@@ -31926,7 +31917,7 @@ var background = (function() {
       "name": "TURBO.WIN",
       "symbol": "(TURBO)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xadd5e881984783dd432f80381fb52f45b53f3e70",
@@ -31934,7 +31925,7 @@ var background = (function() {
       "name": "Vite",
       "symbol": "(VITE)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2d869ae129e308f94cc47e66eaefb448cee0d03e",
@@ -31942,7 +31933,7 @@ var background = (function() {
       "name": "OraiDEX Token",
       "symbol": "(ORAIX)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcfeb09c3c5f0f78ad72166d55f9e6e9a60e96eec",
@@ -31950,7 +31941,7 @@ var background = (function() {
       "name": "vEmpire Gamer Token",
       "symbol": "(VEMP)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xddf7fd345d54ff4b40079579d4c4670415dbfd0a",
@@ -31958,7 +31949,7 @@ var background = (function() {
       "name": "SocialGood",
       "symbol": "(SG)",
       "priceUsd": "0.0098",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfAE4Ee59CDd86e3Be9e8b90b53AA866327D7c090",
@@ -31966,7 +31957,7 @@ var background = (function() {
       "name": "CPChain",
       "symbol": "(CPC)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x696a1012a7f694a6f34a95872f806eda633ea463",
@@ -31974,7 +31965,7 @@ var background = (function() {
       "name": "SLIPPY",
       "symbol": "(SLIPPY)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9c6666d5ff4b53b5eb3bd866664c15d0bfcecaa7",
@@ -31982,7 +31973,7 @@ var background = (function() {
       "name": "Zeni",
       "symbol": "(ZENI)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xaeF420fd77477d9Dc8B46D704D44dD09d6c27866",
@@ -31990,7 +31981,7 @@ var background = (function() {
       "name": "Cogito Governance Token",
       "symbol": "(CGV)",
       "priceUsd": "0.0026",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x1cdd2eab61112697626f7b4bb0e23da4febf7b7c",
@@ -31998,7 +31989,7 @@ var background = (function() {
       "name": "USDT (Wormhole)",
       "symbol": "(USDT)",
       "priceUsd": "1.001",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x2f141ce366a2462f02cea3d12cf93e4dca49e4fd",
@@ -32006,7 +31997,7 @@ var background = (function() {
       "name": "Free Coin",
       "symbol": "(FREE)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xbc19712feb3a26080ebf6f2f7849b417fdd792ca",
@@ -32014,7 +32005,7 @@ var background = (function() {
       "name": "BoringDAO",
       "symbol": "(BORING)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3df6336c7b98b2a07e26089eed6f693b04cc0687",
@@ -32022,7 +32013,7 @@ var background = (function() {
       "name": "SimiliScan",
       "symbol": "(SMS)",
       "priceUsd": "0.0022",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0AaCfbeC6a24756c20D41914F2caba817C0d8521",
@@ -32030,7 +32021,7 @@ var background = (function() {
       "name": "YAM",
       "symbol": "(YAM)",
       "priceUsd": "0.0147",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7240aC91f01233BaAf8b064248E80feaA5912BA3",
@@ -32038,7 +32029,7 @@ var background = (function() {
       "name": "Octo.fi",
       "symbol": "(OCTO)",
       "priceUsd": "0.2704",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf278c1ca969095ffddded020290cf8b5c424ace2",
@@ -32046,7 +32037,7 @@ var background = (function() {
       "name": "RUFF",
       "symbol": "(RUFF)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2fA39203cb335d08E0Af7731a8B9ae23d5a59449",
@@ -32054,7 +32045,7 @@ var background = (function() {
       "name": "SCRATCH",
       "symbol": "(SCRATCH)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x054D64b73d3D8A21Af3D764eFd76bCaA774f3Bb2",
@@ -32062,7 +32053,7 @@ var background = (function() {
       "name": "Plasma",
       "symbol": "(PPAY)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9ac07635ddbde5db18648c360defb00f5f22537e",
@@ -32070,7 +32061,7 @@ var background = (function() {
       "name": "Museum of Crypto Art",
       "symbol": "(MOCA)",
       "priceUsd": "0.0812",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x777172d858dc1599914a1c4c6c9fc48c99a60990",
@@ -32078,7 +32069,7 @@ var background = (function() {
       "name": "Solidly",
       "symbol": "(SOLID)",
       "priceUsd": "0.0162",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x28b5e12cce51f15594b0b91d5b5adaa70f684a02",
@@ -32086,7 +32077,7 @@ var background = (function() {
       "name": "NapoleonX",
       "symbol": "(NPX)",
       "priceUsd": "0.0082",
-      "decimal": null
+      "decimal": 2
     },
     {
       "id": "0x34Be5b8C30eE4fDe069DC878989686aBE9884470",
@@ -32094,7 +32085,7 @@ var background = (function() {
       "name": "SENATE",
       "symbol": "(SENATE)",
       "priceUsd": "0.0015",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x96610186F3ab8d73EBEe1CF950C750f3B1Fb79C2",
@@ -32102,7 +32093,7 @@ var background = (function() {
       "name": "Enjinstarter",
       "symbol": "(EJS)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa31b1767e09f842ecfd4bc471fe44f830e3891aa",
@@ -32110,7 +32101,7 @@ var background = (function() {
       "name": "ROOBEE",
       "symbol": "(ROOBEE)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xC28E27870558cF22ADD83540d2126da2e4b464c2",
@@ -32118,7 +32109,7 @@ var background = (function() {
       "name": "SashimiToken",
       "symbol": "(SASHIMI)",
       "priceUsd": "0.0009",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6499999951f0b5ba8b9187958884f9f5b50e45fd",
@@ -32126,7 +32117,7 @@ var background = (function() {
       "name": "OrbitAI",
       "symbol": "(ORBIT)",
       "priceUsd": "0.0214",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x64b78325d7495D6d4be92f234fa3f3B8d8964B8b",
@@ -32134,7 +32125,7 @@ var background = (function() {
       "name": "SHOP",
       "symbol": "(SHOP)",
       "priceUsd": "0.002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x02de007d412266a2e0fa9287c103474170f06560",
@@ -32142,7 +32133,7 @@ var background = (function() {
       "name": "Exorde Network Token",
       "symbol": "(EXD)",
       "priceUsd": "0.0042",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfc05987bd2be489accf0f509e44b0145d68240f7",
@@ -32150,7 +32141,7 @@ var background = (function() {
       "name": "ESSENTIA",
       "symbol": "(ESS)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4f640f2529ee0cf119a2881485845fa8e61a782a",
@@ -32158,7 +32149,7 @@ var background = (function() {
       "name": "pTokens ORE",
       "symbol": "(ORE)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9E78b8274e1D6a76a0dBbf90418894DF27cBCEb5",
@@ -32166,7 +32157,7 @@ var background = (function() {
       "name": "UniFi",
       "symbol": "(UniFi)",
       "priceUsd": "0.1786",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4D2eE5DAe46C86DA2FF521F7657dad98834f97b8",
@@ -32174,7 +32165,7 @@ var background = (function() {
       "name": "Pepemon",
       "symbol": "(PPBLZ)",
       "priceUsd": "14.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x830eB1204380E9c44434Db8700257025358707c6",
@@ -32182,7 +32173,7 @@ var background = (function() {
       "name": "Goons of Balatroon",
       "symbol": "(GOB)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc690f7c7fcffa6a82b79fab7508c466fefdfc8c5",
@@ -32190,7 +32181,7 @@ var background = (function() {
       "name": "Lympo tokens",
       "symbol": "(LYM)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x693c216aa181ebf776730d16c7ba06842548415e",
@@ -32198,7 +32189,7 @@ var background = (function() {
       "name": "Papi",
       "symbol": "(PAPI)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x87904bE82BC1C29E94a0b99474d183B4e08a7E47",
@@ -32206,7 +32197,7 @@ var background = (function() {
       "name": "AI Crypto Marketplace",
       "symbol": "(AICM)",
       "priceUsd": "0.001",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x0de00d731e7e3339ab44b21db06ad46f494e6431",
@@ -32214,7 +32205,7 @@ var background = (function() {
       "name": "Ethernity CLOUD",
       "symbol": "(ECLD)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0a77ef9bf662d62fbf9ba4cf861eaa83f9cc4fec",
@@ -32222,7 +32213,7 @@ var background = (function() {
       "name": "XWG",
       "symbol": "(XWG)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe0b0c16038845bed3fcf70304d3e167df81ce225",
@@ -32230,7 +32221,7 @@ var background = (function() {
       "name": "CrossSwap.com",
       "symbol": "(CSWAP)",
       "priceUsd": "0.0096",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xD23Ac27148aF6A2f339BD82D0e3CFF380b5093de",
@@ -32238,7 +32229,7 @@ var background = (function() {
       "name": "SIREN",
       "symbol": "(SI)",
       "priceUsd": "0.0085",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf970b8e36e23f7fc3fd752eea86f8be8d83375a6",
@@ -32246,7 +32237,7 @@ var background = (function() {
       "name": "RipioCreditNetwork",
       "symbol": "(RCN)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf0187b76be05c1fcaa24f39c0a3aab4434099c4f",
@@ -32254,7 +32245,7 @@ var background = (function() {
       "name": "Aether Games",
       "symbol": "(AEG)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4824a7b64e3966b0133f4f4ffb1b9d6beb75fff7",
@@ -32262,7 +32253,7 @@ var background = (function() {
       "name": "TokenClub Token",
       "symbol": "(TCT)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x60be1e1fe41c1370adaf5d8e66f07cf1c2df2268",
@@ -32270,7 +32261,7 @@ var background = (function() {
       "name": "Perion Credits",
       "symbol": "(PERC)",
       "priceUsd": "0.0047",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8971f9fd7196e5cee2c1032b50f656855af7dd26",
@@ -32278,7 +32269,7 @@ var background = (function() {
       "name": "Lambda",
       "symbol": "(LAMB)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x761adda96819c4b31640679cd784594766f2681f",
@@ -32286,7 +32277,7 @@ var background = (function() {
       "name": "Amped Finance",
       "symbol": "(AMPED)",
       "priceUsd": "0.0064",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x36F3FD68E7325a35EB768F1AedaAe9EA0689d723",
@@ -32294,7 +32285,7 @@ var background = (function() {
       "name": "Empty Set Dollar",
       "symbol": "(ESD)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x28cb7e841ee97947a86B06fA4090C8451f64c0be",
@@ -32302,7 +32293,7 @@ var background = (function() {
       "name": "YFLink",
       "symbol": "(YFL)",
       "priceUsd": "3.98",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0000e3705d8735ee724a76f3440c0a7ea721ed00",
@@ -32310,7 +32301,7 @@ var background = (function() {
       "name": "Saitama Inu",
       "symbol": "(SAITAMA)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x69a80a841f3385ec8ddc6c24d2ad2f615d2ad1f2",
@@ -32318,7 +32309,7 @@ var background = (function() {
       "name": "Totakeke",
       "symbol": "(Totakeke)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 10
     },
     {
       "id": "0x5d65D971895Edc438f465c17DB6992698a52318D",
@@ -32326,7 +32317,7 @@ var background = (function() {
       "name": "Nebulas",
       "symbol": "(NAS)",
       "priceUsd": "0.0041",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x155ff1A85F440EE0A382eA949f24CE4E0b751c65",
@@ -32334,7 +32325,7 @@ var background = (function() {
       "name": "Behodler.io",
       "symbol": "(EYE)",
       "priceUsd": "0.0333",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x522ec96bced6dc26325120edf3931d34e417a620",
@@ -32342,7 +32333,7 @@ var background = (function() {
       "name": "Market Stalker",
       "symbol": "(STLKR)",
       "priceUsd": "0.0019",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xC57d533c50bC22247d49a368880fb49a1caA39F7",
@@ -32350,7 +32341,7 @@ var background = (function() {
       "name": "PowerTrade Fuel Token",
       "symbol": "(PTF)",
       "priceUsd": "0.0075",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc55c2175e90a46602fd42e931f62b3acc1a013ca",
@@ -32358,7 +32349,7 @@ var background = (function() {
       "name": "Mogul Stars",
       "symbol": "(STARS)",
       "priceUsd": "0.0006",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x820802fa8a99901f52e39acd21177b0be6ee2974",
@@ -32366,7 +32357,7 @@ var background = (function() {
       "name": "EUROe Stablecoin",
       "symbol": "(EUROe)",
       "priceUsd": "1.17",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x5ea49ff332b7ad99c486347c1c2bcc73d1e22b9b",
@@ -32374,7 +32365,7 @@ var background = (function() {
       "name": "SyntheticAI",
       "symbol": "(SAI)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8db1d28ee0d822367af8d220c0dc7cb6fe9dc442",
@@ -32382,7 +32373,7 @@ var background = (function() {
       "name": "ETHPAD.network",
       "symbol": "(ETHPAD)",
       "priceUsd": "0.0013",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4674a4f24c5f63d53f22490fb3a08eaaad739ff8",
@@ -32390,7 +32381,7 @@ var background = (function() {
       "name": "Brokoli Token",
       "symbol": "(BRKL)",
       "priceUsd": "0.0034",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x102c776DDB30C754dEd4fDcC77A19230A60D4e4f",
@@ -32398,7 +32389,7 @@ var background = (function() {
       "name": "Flooring Lab Credit",
       "symbol": "(FLC)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x26e75307fc0c021472feb8f727839531f112f317",
@@ -32406,7 +32397,7 @@ var background = (function() {
       "name": "Crypto20",
       "symbol": "(C20)",
       "priceUsd": "0.0045",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa150Db9b1Fa65b44799d4dD949D922c0a33Ee606",
@@ -32414,7 +32405,7 @@ var background = (function() {
       "name": "Digital Reserve Currency",
       "symbol": "(DRC)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 0
     },
     {
       "id": "0x724Af984b63FD53fDEdb5dEd17063001e3Afc3e5",
@@ -32422,7 +32413,7 @@ var background = (function() {
       "name": "Rock",
       "symbol": "(ROCK)",
       "priceUsd": "0.0095",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf5174c9752c46208c30d0f1870b326c9a20c0679",
@@ -32430,7 +32421,7 @@ var background = (function() {
       "name": "Maximize AI",
       "symbol": "(MAXI)",
       "priceUsd": "0.0019",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xb26631c6dda06ad89b93c71400d25692de89c068",
@@ -32438,7 +32429,7 @@ var background = (function() {
       "name": "Minds",
       "symbol": "(MINDS)",
       "priceUsd": "0.0192",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd794DD1CAda4cf79C9EebaAb8327a1B0507ef7d4",
@@ -32446,7 +32437,7 @@ var background = (function() {
       "name": "HYVE",
       "symbol": "(HYVE)",
       "priceUsd": "0.0023",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2e7b0d4f9b2eaf782ed3d160e3a0a4b1a7930ada",
@@ -32454,7 +32445,7 @@ var background = (function() {
       "name": "Ceres",
       "symbol": "(CERES)",
       "priceUsd": "7.68",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xff19138b039d938db46bdda0067dc4ba132ec71c",
@@ -32462,7 +32453,7 @@ var background = (function() {
       "name": "Snetwork",
       "symbol": "(SNET)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x2BA8349123de45E931a8C8264c332E6e9CF593F9",
@@ -32470,7 +32461,7 @@ var background = (function() {
       "name": "Blockchain Monster Coin",
       "symbol": "(BCMC)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3927FB89F34BbeE63351A6340558Eebf51A19FB8",
@@ -32478,7 +32469,7 @@ var background = (function() {
       "name": "SPURDO",
       "symbol": "(SPURDO)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3c8D2FCE49906e11e71cB16Fa0fFeB2B16C29638",
@@ -32486,7 +32477,7 @@ var background = (function() {
       "name": "Nifty League",
       "symbol": "(NFTL)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xbfc66d8cce39e668fd5d3c10fd1b1eabb82c27b7",
@@ -32494,7 +32485,7 @@ var background = (function() {
       "name": "OVO",
       "symbol": "(OVO)",
       "priceUsd": "0.001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x333A4823466879eeF910A04D473505da62142069",
@@ -32502,7 +32493,7 @@ var background = (function() {
       "name": "Nation3",
       "symbol": "(NATION)",
       "priceUsd": "8.95",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2b915b505c017abb1547aa5ab355fbe69865cc6d",
@@ -32510,7 +32501,7 @@ var background = (function() {
       "name": "Maps.me Token",
       "symbol": "(MAPS)",
       "priceUsd": "0.0038",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x2e7e487d84b5baba5878a9833fb394bc89633fd7",
@@ -32518,7 +32509,7 @@ var background = (function() {
       "name": "OMNIA Protocol",
       "symbol": "(OMNIA)",
       "priceUsd": "0.0054",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfAc0403a24229d7e2Edd994D50F5940624CBeac2",
@@ -32526,7 +32517,7 @@ var background = (function() {
       "name": "Theopetra",
       "symbol": "(THEO)",
       "priceUsd": "0.0029",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xc434268603ca8854e0be1a3ff15cad73bd6ec49a",
@@ -32534,7 +32525,7 @@ var background = (function() {
       "name": "Zapicorn",
       "symbol": "(ZAPI)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x4f2cef6f39114ade3d8af4020fa1de1d064cadaf",
@@ -32542,7 +32533,7 @@ var background = (function() {
       "name": "Hokkaidu Inu",
       "symbol": "(HOKK)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0d8ca4b20b115d4da5c13dc45dd582a5de3e78bf",
@@ -32550,7 +32541,7 @@ var background = (function() {
       "name": "GeneraitivAI",
       "symbol": "(GAI)",
       "priceUsd": "0.0224",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x104f3152d8ebfc3f679392977356962ff36566ac",
@@ -32558,7 +32549,7 @@ var background = (function() {
       "name": "ChainPort Token",
       "symbol": "(PORTX)",
       "priceUsd": "0.001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xba0Dda8762C24dA9487f5FA026a9B64b695A07Ea",
@@ -32566,7 +32557,7 @@ var background = (function() {
       "name": "OX Coin",
       "symbol": "(OX)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x777fd20c983d6658c1d50b3958b3a1733d1cd1e1",
@@ -32574,7 +32565,7 @@ var background = (function() {
       "name": "PUBLISH",
       "symbol": "(NEWS)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xad0b2fcd6314e9cf8c0873d5129dde3ead1dcc65",
@@ -32582,7 +32573,7 @@ var background = (function() {
       "name": "United States of Memerica",
       "symbol": "(MEMERICA)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5cAf454Ba92e6F2c929DF14667Ee360eD9fD5b26",
@@ -32590,7 +32581,7 @@ var background = (function() {
       "name": "Dev",
       "symbol": "(DEV)",
       "priceUsd": "0.0619",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7A41e0517a5ecA4FdbC7FbebA4D4c47B9fF6DC63",
@@ -32598,7 +32589,7 @@ var background = (function() {
       "name": "ZeusShieldCoin",
       "symbol": "(ZSC)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xbbff34e47e559ef680067a6b1c980639eeb64d24",
@@ -32606,7 +32597,7 @@ var background = (function() {
       "name": "Leverj Gluon",
       "symbol": "(L2)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4123a133ae3c521fd134d7b13a2dec35b56c2463",
@@ -32614,7 +32605,7 @@ var background = (function() {
       "name": "Open Custody Protocol",
       "symbol": "(OPEN)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xf073bAC22DAb7FaF4a3Dd6c6189a70D54110525C",
@@ -32622,7 +32613,7 @@ var background = (function() {
       "name": "InceptionLRT restaked ETH",
       "symbol": "(InETH)",
       "priceUsd": "4,462.09",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xE2432110C32D0717E33c245fe0CFA2B26c07f47a",
@@ -32630,7 +32621,7 @@ var background = (function() {
       "name": "AGIX",
       "symbol": "(AGX)",
       "priceUsd": "0.0017",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x40e9187078032afe1a30cfcf76e4fe3d7ab5c6c5",
@@ -32638,7 +32629,7 @@ var background = (function() {
       "name": "AIgentX",
       "symbol": "(AIX)",
       "priceUsd": "0.0017",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4c2e59d098df7b6cbae0848d66de2f8a4889b9c3",
@@ -32646,7 +32637,7 @@ var background = (function() {
       "name": "Fodl",
       "symbol": "(FODL)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x95665780ef4fafe7822f6915a17b6d1b2d3e93d0",
@@ -32654,7 +32645,7 @@ var background = (function() {
       "name": "COREMIND",
       "symbol": "(CORE)",
       "priceUsd": "0.0016",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x544c42fbb96b39b21df61cf322b5edc285ee7429",
@@ -32662,7 +32653,7 @@ var background = (function() {
       "name": "InsurAce",
       "symbol": "(INSUR)",
       "priceUsd": "0.0023",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x089453742936dd35134383aee9d78bEe63A69b01",
@@ -32670,7 +32661,7 @@ var background = (function() {
       "name": "GOLD",
       "symbol": "(GOLD)",
       "priceUsd": "0.0094",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf88baf18fab7e330fa0c4f83949e23f52fececce",
@@ -32678,7 +32669,7 @@ var background = (function() {
       "name": "Granary Token",
       "symbol": "(GRAIN)",
       "priceUsd": "0.0006",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x78965B1c638a7Ff408d1697a96d7b8E47Bb7C75F",
@@ -32686,7 +32677,7 @@ var background = (function() {
       "name": "chainpal",
       "symbol": "(CPAL)",
       "priceUsd": "0.0202",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd567b5f02b9073ad3a982a099a23bf019ff11d1c",
@@ -32694,7 +32685,7 @@ var background = (function() {
       "name": "Game Coin",
       "symbol": "(GAME)",
       "priceUsd": "0.0022",
-      "decimal": null
+      "decimal": 5
     },
     {
       "id": "0x1A688D3d294ee7BcC1f59011DE93d608Dc21c377",
@@ -32702,7 +32693,7 @@ var background = (function() {
       "name": "Archethic Universal Coin",
       "symbol": "(UCO)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x196c81385bc536467433014042788eb707703934",
@@ -32710,7 +32701,7 @@ var background = (function() {
       "name": "CTASK Token",
       "symbol": "(CTASK)",
       "priceUsd": "0.1152",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb62e24b747eaa41454857cf6011832117df59cb8",
@@ -32718,7 +32709,7 @@ var background = (function() {
       "name": "Epiko Regal",
       "symbol": "(EPIKO)",
       "priceUsd": "0.0009",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe226b7ae83a44bb98f67bea28c4ad73b0925c49e",
@@ -32726,7 +32717,7 @@ var background = (function() {
       "name": "Quantlink",
       "symbol": "(QLK)",
       "priceUsd": "0.0015",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf9fbe825bfb2bf3e387af0dc18cac8d87f29dea8",
@@ -32734,7 +32725,7 @@ var background = (function() {
       "name": "Radar",
       "symbol": "(RADAR)",
       "priceUsd": "0.003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x989fa855ce126275bc269e0ec8f04a57b4af02b4",
@@ -32742,7 +32733,7 @@ var background = (function() {
       "name": "Trailblaze",
       "symbol": "(XBLAZE)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x89bd2e7e388fab44ae88bef4e1ad12b4f1e0911c",
@@ -32750,7 +32741,7 @@ var background = (function() {
       "name": "NUX Peanut.trade",
       "symbol": "(NUX)",
       "priceUsd": "0.003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe530441f4f73bdb6dc2fa5af7c3fc5fd551ec838",
@@ -32758,7 +32749,7 @@ var background = (function() {
       "name": "GSENetwork",
       "symbol": "(GSE)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 4
     },
     {
       "id": "0x1cc7047E15825F639E0752Eb1b89E4225F5327F2",
@@ -32766,7 +32757,7 @@ var background = (function() {
       "name": "Pullix",
       "symbol": "(PLX)",
       "priceUsd": "0.0018",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0fF6ffcFDa92c53F615a4A75D982f399C989366b",
@@ -32774,7 +32765,7 @@ var background = (function() {
       "name": "Unilayer",
       "symbol": "(LAYER)",
       "priceUsd": "0.0041",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x12b6893ce26ea6341919fe289212ef77e51688c8",
@@ -32782,7 +32773,7 @@ var background = (function() {
       "name": "Tamadoge",
       "symbol": "(TAMA)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x07150e919b4de5fd6a63de1f9384828396f25fdc",
@@ -32790,7 +32781,7 @@ var background = (function() {
       "name": "Base Protocol",
       "symbol": "(BASE)",
       "priceUsd": "0.3019",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x41B1f9dcd5923c9542b6957B9B72169595ACBc5C",
@@ -32798,7 +32789,7 @@ var background = (function() {
       "name": "Cheems",
       "symbol": "(CHEEMS)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4229725d41e2233d75b47675b55c6781df0b56a7",
@@ -32806,7 +32797,7 @@ var background = (function() {
       "name": "CADAICO",
       "symbol": "(wCADAI)",
       "priceUsd": "0.0086",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0880164084017b8d49Baa0A33F545aD55914E9Fd",
@@ -32814,7 +32805,7 @@ var background = (function() {
       "name": "Donald Trump Inu",
       "symbol": "(DTI)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xf3768d6e78e65fc64b8f12ffc824452130bd5394",
@@ -32822,7 +32813,7 @@ var background = (function() {
       "name": "Kerosene",
       "symbol": "(KEROSENE)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf4d861575ecc9493420a3f5a14f85b13f0b50eb3",
@@ -32830,7 +32821,7 @@ var background = (function() {
       "name": "Fractal Protocol Token",
       "symbol": "(FCL)",
       "priceUsd": "0.0011",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xde496a902836601e86e79d5b10e713c95580640b",
@@ -32838,7 +32829,7 @@ var background = (function() {
       "name": "CLOAK",
       "symbol": "(CLOAK)",
       "priceUsd": "0.0014",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x469eDA64aEd3A3Ad6f868c44564291aA415cB1d9",
@@ -32846,7 +32837,7 @@ var background = (function() {
       "name": "FLUX",
       "symbol": "(FLUX)",
       "priceUsd": "0.0298",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3914BDB4130306f80F5d8ee099C180442d19680D",
@@ -32854,7 +32845,7 @@ var background = (function() {
       "name": "Deployyyyer",
       "symbol": "(DEPLOY)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc77336FdD91e22c737B0f5EC33f4c429Caa1D13b",
@@ -32862,7 +32853,7 @@ var background = (function() {
       "name": "BALTO",
       "symbol": "(BALTO)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x8A0a9b663693A22235B896f70a229C4A22597623",
@@ -32870,7 +32861,7 @@ var background = (function() {
       "name": "Scalia Infrastructure",
       "symbol": "(SCALE)",
       "priceUsd": "0.0014",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x20a62aCA58526836165cA53fE67dd884288c8Abf",
@@ -32878,7 +32869,7 @@ var background = (function() {
       "name": "Rentible",
       "symbol": "(RNB)",
       "priceUsd": "0.0138",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd0ebfe04adb5ef449ec5874e450810501dc53ed5",
@@ -32886,7 +32877,7 @@ var background = (function() {
       "name": "Brume",
       "symbol": "(BRUME)",
       "priceUsd": "0.0496",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x491e136ff7ff03e6ab097e54734697bb5802fc1c",
@@ -32894,7 +32885,7 @@ var background = (function() {
       "name": "Kattana",
       "symbol": "(KTN)",
       "priceUsd": "0.0146",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x446c9033e7516d820cc9a2ce2d0b7328b579406f",
@@ -32902,7 +32893,7 @@ var background = (function() {
       "name": "Healthcare Administration Token",
       "symbol": "(SOLVE)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xa059b81568FeE88791de88232e838465826cf419",
@@ -32910,7 +32901,7 @@ var background = (function() {
       "name": "Three Protocol Token",
       "symbol": "(THREE)",
       "priceUsd": "0.0014",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xb67cf01958b1a06c330f5a46501fe1fb2ec82aaa",
@@ -32918,7 +32909,7 @@ var background = (function() {
       "name": "OptionsAI",
       "symbol": "(OPTION)",
       "priceUsd": "0.0159",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x066798d9ef0833ccc719076Dab77199eCbd178b0",
@@ -32926,7 +32917,7 @@ var background = (function() {
       "name": "SakeToken",
       "symbol": "(SAKE)",
       "priceUsd": "0.0013",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x94ec918ddeecfdfcbf8c8d3e848b7c3e8d8ceaa1",
@@ -32934,7 +32925,7 @@ var background = (function() {
       "name": "WRAPPED ZYNECOIN",
       "symbol": "(WZYN)",
       "priceUsd": "0.0032",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe65ee7c03bbb3c950cfd4895c24989afa233ef01",
@@ -32942,7 +32933,7 @@ var background = (function() {
       "name": "Zynecoin",
       "symbol": "(ZYN)",
       "priceUsd": "0.0032",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x92043c4306886f2b1ce0f1894046ec8b9f8e9aab",
@@ -32950,7 +32941,7 @@ var background = (function() {
       "name": "Bux The Rabbit",
       "symbol": "(BUX)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x0Ae055097C6d159879521C384F1D2123D1f195e6",
@@ -32958,7 +32949,7 @@ var background = (function() {
       "name": "STAKE",
       "symbol": "(STAKE)",
       "priceUsd": "0.072",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4dFae3690b93c47470b03036A17B23C1Be05127C",
@@ -32966,7 +32957,7 @@ var background = (function() {
       "name": "Pepe",
       "symbol": "(PEPE)",
       "priceUsd": "3.54",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa7DE087329BFcda5639247F96140f9DAbe3DeED1",
@@ -32974,7 +32965,7 @@ var background = (function() {
       "name": "Statera",
       "symbol": "(STA)",
       "priceUsd": "0.0017",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xE52a736828c782C2a4A345bBE8052aed010fc82D",
@@ -32982,7 +32973,7 @@ var background = (function() {
       "name": "Huanghuali Token",
       "symbol": "(HLT)",
       "priceUsd": "0.8008",
-      "decimal": null
+      "decimal": 2
     },
     {
       "id": "0x11A001DC777f5bf8A5d63f246664d3Bb67Be496C",
@@ -32990,7 +32981,7 @@ var background = (function() {
       "name": "Oggie",
       "symbol": "(OGGIE)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xeda8db2f0f8f00f0aedd6fdd756402ed86cd002f",
@@ -32998,7 +32989,7 @@ var background = (function() {
       "name": "OpMentis",
       "symbol": "(OPM)",
       "priceUsd": "0.0017",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x3FA729B4548beCBAd4EaB6EF18413470e6D5324C",
@@ -33006,7 +32997,7 @@ var background = (function() {
       "name": "Mover",
       "symbol": "(MOVE)",
       "priceUsd": "0.0148",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8074836637eB9cC73a01a65D5700907Fc639c4E9",
@@ -33014,7 +33005,7 @@ var background = (function() {
       "name": "DuelNow",
       "symbol": "(DNOW)",
       "priceUsd": "0.0014",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x960fCE8724aA127184B6d13Af41a711755236c77",
@@ -33022,7 +33013,7 @@ var background = (function() {
       "name": "henlo",
       "symbol": "(henlo)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x904f36d74bed2ef2729eaa1c7a5b70dea2966a02",
@@ -33030,7 +33021,7 @@ var background = (function() {
       "name": "Blueberry",
       "symbol": "(BLB)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5de869e3e62b0fb2c15573246ba3bb3fd97a2275",
@@ -33038,7 +33029,7 @@ var background = (function() {
       "name": "Sheboshis",
       "symbol": "(SHEB)",
       "priceUsd": "6.1644",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x64a60493d888728cf42616e034a0dfeae38efcf0",
@@ -33046,7 +33037,7 @@ var background = (function() {
       "name": "Oneledger Token",
       "symbol": "(OLT)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe533c2480983e46664b15717d6fc02c0a1dad537",
@@ -33054,7 +33045,7 @@ var background = (function() {
       "name": "TAIKI INU",
       "symbol": "(TAIKI)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x89Ab32156e46F46D02ade3FEcbe5Fc4243B9AAeD",
@@ -33062,7 +33053,7 @@ var background = (function() {
       "name": "pNetwork Token",
       "symbol": "(PNT)",
       "priceUsd": "0.0014",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe95076d9fe7155c17b455ac49497e78912c4ab65",
@@ -33070,7 +33061,7 @@ var background = (function() {
       "name": "Dollar",
       "symbol": "(DOLLAR)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x306fD3e7b169Aa4ee19412323e1a5995B8c1a1f4",
@@ -33078,7 +33069,7 @@ var background = (function() {
       "name": "Black Agnus",
       "symbol": "(FTW)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x75cb71325a44fb102a742626b723054acb7e1394",
@@ -33086,7 +33077,7 @@ var background = (function() {
       "name": "Anime",
       "symbol": "(ANI)",
       "priceUsd": "0.002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x524d524B4c9366be706D3A90dcf70076ca037aE3",
@@ -33094,7 +33085,7 @@ var background = (function() {
       "name": "RMRK",
       "symbol": "(RMRK)",
       "priceUsd": "0.0131",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x471Ea49dd8E60E697f4cac262b5fafCc307506e4",
@@ -33102,7 +33093,7 @@ var background = (function() {
       "name": "xcRMRK",
       "symbol": "(xcRMRK)",
       "priceUsd": "0.0131",
-      "decimal": null
+      "decimal": 10
     },
     {
       "id": "0x69fa0fee221ad11012bab0fdb45d444d3d2ce71c",
@@ -33110,7 +33101,7 @@ var background = (function() {
       "name": "XRUNE Token",
       "symbol": "(XRUNE)",
       "priceUsd": "0.0015",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4092678e4e78230f46a1534c0fbc8fa39780892b",
@@ -33118,7 +33109,7 @@ var background = (function() {
       "name": "OCoin",
       "symbol": "(OCN)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x58f9102bf53cf186682bd9a281d3cd3c616eec41",
@@ -33126,7 +33117,7 @@ var background = (function() {
       "name": "Triall",
       "symbol": "(TRL)",
       "priceUsd": "0.0028",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x385d65ed9241e415cfc689c3e0bcf5ab2f0505c2",
@@ -33134,7 +33125,7 @@ var background = (function() {
       "name": "MollarsToken",
       "symbol": "(MOLLARS)",
       "priceUsd": "0.0169",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xdb726152680ece3c9291f1016f1d36f3995f6941",
@@ -33142,7 +33133,7 @@ var background = (function() {
       "name": "Media Network Token",
       "symbol": "(MEDIA)",
       "priceUsd": "0.467",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xa58a4f5c4Bb043d2CC1E170613B74e767c94189B",
@@ -33150,7 +33141,7 @@ var background = (function() {
       "name": "UTU Coin",
       "symbol": "(UTU)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x40FD72257597aA14C7231A7B1aaa29Fce868F677",
@@ -33158,7 +33149,7 @@ var background = (function() {
       "name": "Sora Token",
       "symbol": "(XOR)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x67d9c7daecc5b87c3e68ac89f33ee924fac88c05",
@@ -33166,7 +33157,7 @@ var background = (function() {
       "name": "Moo Cow",
       "symbol": "(MOOCOW)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xe0ad1806fd3e7edf6ff52fdb822432e847411033",
@@ -33174,7 +33165,7 @@ var background = (function() {
       "name": "OnX.finance",
       "symbol": "(ONX)",
       "priceUsd": "0.0117",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x11a7C8C9E9d5Fc47134c305c59CEbfCD1A4A9943",
@@ -33182,7 +33173,7 @@ var background = (function() {
       "name": "Bog",
       "symbol": "(BOG)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x765f0c16d1ddc279295c1a7c24b0883f62d33f75",
@@ -33190,7 +33181,7 @@ var background = (function() {
       "name": "DaTa eXchange Token",
       "symbol": "(DTX)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x748509433ef209c4d11ada51347d5724a5da0ca5",
@@ -33198,7 +33189,7 @@ var background = (function() {
       "name": "ANDY",
       "symbol": "(ANDY)",
       "priceUsd": "0.119",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x226f7b842E0F0120b7E194D05432b3fd14773a9D",
@@ -33206,7 +33197,7 @@ var background = (function() {
       "name": "UNION Protocol Governance Token",
       "symbol": "(UNN)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x888888888889c00c67689029d7856aac1065ec11",
@@ -33214,7 +33205,7 @@ var background = (function() {
       "name": "Opium Governance Token",
       "symbol": "(OPIUM)",
       "priceUsd": "0.0272",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0800394f6e23dd539929c8b77a3d45c96f76aefc",
@@ -33222,7 +33213,7 @@ var background = (function() {
       "name": "TURT",
       "symbol": "(TURT)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xdf49c9f599a0a9049d97cff34d0c30e468987389",
@@ -33230,7 +33221,7 @@ var background = (function() {
       "name": "Smart Advertising Transaction Token",
       "symbol": "(SATT)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5200B34E6a519F289f5258dE4554eBd3dB12E822",
@@ -33238,7 +33229,7 @@ var background = (function() {
       "name": "Goatseus Maximus",
       "symbol": "(GOAT)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xffB1018eff5FC021E15215290732F02a89b008E7",
@@ -33246,7 +33237,7 @@ var background = (function() {
       "name": "Noti",
       "symbol": "(NOTI)",
       "priceUsd": "0.0035",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9389434852b94bbad4c8afed5b7bdbc5ff0c2275",
@@ -33254,7 +33245,7 @@ var background = (function() {
       "name": "TTC Protocol (TTC)",
       "symbol": "(TTC)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xE1c7E30C42C24582888C758984f6e382096786bd",
@@ -33262,7 +33253,7 @@ var background = (function() {
       "name": "Curate",
       "symbol": "(XCUR)",
       "priceUsd": "0.0022",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xe477292f1b3268687a29376116b0ed27a9c76170",
@@ -33270,7 +33261,7 @@ var background = (function() {
       "name": "Herocoin",
       "symbol": "(PLAY)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6bfDB6f4E65Ead27118592A41eB927cEa6956198",
@@ -33278,7 +33269,7 @@ var background = (function() {
       "name": "Fame AI",
       "symbol": "(FMC)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x661ab0ed68000491d98c796146bcf28c20d7c559",
@@ -33286,7 +33277,7 @@ var background = (function() {
       "name": "Shadows Network",
       "symbol": "(DOWS)",
       "priceUsd": "0.004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x62dc4817588d53a056cbbd18231d91ffccd34b2a",
@@ -33294,7 +33285,7 @@ var background = (function() {
       "name": "DeHive.finance",
       "symbol": "(DHV)",
       "priceUsd": "0.0266",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8b227d72570d3ead66014bca8305cbef7f90d1ee",
@@ -33302,7 +33293,7 @@ var background = (function() {
       "name": "LIZA",
       "symbol": "(LIZA)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb6c0189080a6441caf056b856dd4d795b909c460",
@@ -33310,7 +33301,7 @@ var background = (function() {
       "name": "Black Unicorn Corp.",
       "symbol": "(MOON)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x19848077f45356b21164c412eff3d3e4ff6ebc31",
@@ -33318,7 +33309,7 @@ var background = (function() {
       "name": "SPIKE",
       "symbol": "(SPIKE)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xbe8eff45293598919c99d1cbe5297f2a6935bc64",
@@ -33326,7 +33317,7 @@ var background = (function() {
       "name": "Tigra",
       "symbol": "(TIGRA)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x68d57c9a1c35f63e2c83ee8e49a64e9d70528d25",
@@ -33334,7 +33325,7 @@ var background = (function() {
       "name": "SIRIN",
       "symbol": "(SRN)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0ec9f76202a7061eb9b3a7d6b59d36215a7e37da",
@@ -33342,7 +33333,7 @@ var background = (function() {
       "name": "BlackPool Token",
       "symbol": "(BPT)",
       "priceUsd": "0.0053",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1f557fb2aa33dce484902695ca1374f413875519",
@@ -33350,7 +33341,7 @@ var background = (function() {
       "name": "VESTATE",
       "symbol": "(VES)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xaf4dce16da2877f8c9e00544c93b62ac40631f16",
@@ -33358,7 +33349,7 @@ var background = (function() {
       "name": "Monetha",
       "symbol": "(MTH)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 5
     },
     {
       "id": "0x8e42FE26FC1697f57076C9f2A8d1FF69Cf7F6Fda",
@@ -33366,7 +33357,7 @@ var background = (function() {
       "name": "Aguri-Chan",
       "symbol": "(AGURI)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x49e833337ece7afe375e44f4e3e8481029218e5c",
@@ -33374,7 +33365,7 @@ var background = (function() {
       "name": "Value Liquidity",
       "symbol": "(VALUE)",
       "priceUsd": "0.0221",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd5eb7e91ae88ea2550f9bfd04208399c95df4dc7",
@@ -33382,7 +33373,7 @@ var background = (function() {
       "name": "DogLibre",
       "symbol": "(DOGL)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0F719591e2bCb6fcc3E68b16D2A88C89C6ae0D42",
@@ -33390,7 +33381,7 @@ var background = (function() {
       "name": "Evolve Network",
       "symbol": "(EVOLVE)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7c5b267ed81009aa7374b5ca7e5137da47045ba8",
@@ -33398,7 +33389,7 @@ var background = (function() {
       "name": "TAIKAI Token",
       "symbol": "(TKAI)",
       "priceUsd": "0.0014",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x516d339afa72f6959b8e06a31fbc32da3e49348b",
@@ -33406,7 +33397,7 @@ var background = (function() {
       "name": "Connect",
       "symbol": "(CNCT)",
       "priceUsd": "0.0013",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8a462E6a0051d006E33152FBEaDFB9A14198DE30",
@@ -33414,7 +33405,7 @@ var background = (function() {
       "name": "Fyde",
       "symbol": "(FYDE)",
       "priceUsd": "0.0059",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1337def16f9b486faed0293eb623dc8395dfe46a",
@@ -33422,7 +33413,7 @@ var background = (function() {
       "name": "Armor",
       "symbol": "(ARMOR)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4207a81284dc4f114cbb391c3bcdc605cb7d2fbe",
@@ -33430,7 +33421,7 @@ var background = (function() {
       "name": "Dogenerates",
       "symbol": "(DOGEN)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x48d41FC014865c32BE82C50ee647b6a4BFAb38A8",
@@ -33438,7 +33429,7 @@ var background = (function() {
       "name": "Kumaneene",
       "symbol": "(KUMANEENE)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x0B3EAEAd748facDb9d943d3407011f16Eb17D0Cf",
@@ -33446,7 +33437,7 @@ var background = (function() {
       "name": "Primex Finance",
       "symbol": "(PMX)",
       "priceUsd": "0.0008",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xA1AFFfE3F4D611d252010E3EAf6f4D77088b0cd7",
@@ -33454,7 +33445,7 @@ var background = (function() {
       "name": "reflect.finance",
       "symbol": "(RFI)",
       "priceUsd": "0.0109",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x90b7E285ab6cf4e3A2487669dba3E339dB8a3320",
@@ -33462,7 +33453,7 @@ var background = (function() {
       "name": "Yellow Duckies",
       "symbol": "(DUCKIES)",
       "priceUsd": "0.002",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x8e0fe2947752be0d5acf73aae77362daf79cb379",
@@ -33470,7 +33461,7 @@ var background = (function() {
       "name": "NFTrade Token",
       "symbol": "(NFTD)",
       "priceUsd": "0.0022",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x420110d74c4c3ea14043a09e81fad53e1932f54c",
@@ -33478,7 +33469,7 @@ var background = (function() {
       "name": "Groggo By Matt Furie",
       "symbol": "(GROGGO)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x50de6856358cc35f3a9a57eaaa34bd4cb707d2cd",
@@ -33486,7 +33477,7 @@ var background = (function() {
       "name": "RAZOR",
       "symbol": "(RAZOR)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xaade1d6701173bd924c9de2d56a00ef4e3d9de4d",
@@ -33494,7 +33485,7 @@ var background = (function() {
       "name": "Blockchain Web Services",
       "symbol": "(BWS)",
       "priceUsd": "0.001",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x88Ce174C655B6d11210A069B2c106632DaBDB068",
@@ -33502,7 +33493,7 @@ var background = (function() {
       "name": "Yawn's World",
       "symbol": "(YAWN)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc03fbf20a586fa89c2a5f6f941458e1fbc40c661",
@@ -33510,7 +33501,7 @@ var background = (function() {
       "name": "ComboToken",
       "symbol": "(COMBO)",
       "priceUsd": "0.0012",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x809826cceab68c387726af962713b64cb5cb3cca",
@@ -33518,7 +33509,7 @@ var background = (function() {
       "name": "NucleusVision",
       "symbol": "(nCash)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x16c22a91c705ec3c2d5945dbe2aca37924f1d2ed",
@@ -33526,7 +33517,7 @@ var background = (function() {
       "name": "ERIC",
       "symbol": "(ERIC)",
       "priceUsd": "0.001",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xac506C7DC601500E997caD42Ea446624ED40c743",
@@ -33534,7 +33525,7 @@ var background = (function() {
       "name": "XCeption",
       "symbol": "(XCEPT)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6230f552A1c825D02E1140Ccc0d3f5EEEC81ca84",
@@ -33542,7 +33533,7 @@ var background = (function() {
       "name": "FusionBot",
       "symbol": "(FUSION)",
       "priceUsd": "0.0986",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x3DB228FE836D99Ccb25Ec4dfdC80ED6d2CDdCB4b",
@@ -33550,7 +33541,7 @@ var background = (function() {
       "name": "ynUSD Max",
       "symbol": "(ynUSDx)",
       "priceUsd": "1.03",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6fA5E1c43b5a466CBD1CAe7993B67C982400d481",
@@ -33558,7 +33549,7 @@ var background = (function() {
       "name": "CoinBot",
       "symbol": "(COINBT)",
       "priceUsd": "0.0983",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe796d6ca1ceb1b022ece5296226bf784110031cd",
@@ -33566,7 +33557,7 @@ var background = (function() {
       "name": "Blind Boxes Token",
       "symbol": "(BLES)",
       "priceUsd": "0.0054",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9b99cca871be05119b2012fd4474731dd653febe",
@@ -33574,7 +33565,7 @@ var background = (function() {
       "name": "Antimatter.Finance Governance Token",
       "symbol": "(MATTER)",
       "priceUsd": "0.0029",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1Fac00CceE478eCeD6A120a50Ed2Ab28EE7FE32b",
@@ -33582,7 +33573,7 @@ var background = (function() {
       "name": "Bitune AI Platform Token",
       "symbol": "(TUNE)",
       "priceUsd": "0.0029",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xbE33F57f41a20b2f00DEc91DcC1169597f36221F",
@@ -33590,7 +33581,7 @@ var background = (function() {
       "name": "Rug",
       "symbol": "(RUG)",
       "priceUsd": "9.68",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6d46c52805a4f94ef31082634ba75118df9f92e0",
@@ -33598,7 +33589,7 @@ var background = (function() {
       "name": "HedgePay",
       "symbol": "(HPAY)",
       "priceUsd": "0.0006",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xD0E6D04c2f105344860D07912A857AD21204fC97",
@@ -33606,7 +33597,7 @@ var background = (function() {
       "name": "NEOT",
       "symbol": "(NeoTech)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x429881672B9AE42b8EbA0E26cD9C73711b891Ca5",
@@ -33614,7 +33605,7 @@ var background = (function() {
       "name": "PickleToken",
       "symbol": "(PICKLE)",
       "priceUsd": "0.055",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd0929d411954c47438dc1d871dd6081f5c5e149c",
@@ -33622,7 +33613,7 @@ var background = (function() {
       "name": "Refereum",
       "symbol": "(RFR)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 4
     },
     {
       "id": "0x5fa3418d828e5cd3c61a66e0fc7fa4a35dadf960",
@@ -33630,7 +33621,7 @@ var background = (function() {
       "name": "AVATLY",
       "symbol": "(AVATLY)",
       "priceUsd": "0.0015",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb68e430c56ed9e548e864a68a60f9d41f993b32c",
@@ -33638,7 +33629,7 @@ var background = (function() {
       "name": "aarna afi 802v2",
       "symbol": "(afi 802v2)",
       "priceUsd": "50.91",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x55C08ca52497e2f1534B59E2917BF524D4765257",
@@ -33646,7 +33637,7 @@ var background = (function() {
       "name": "UwU Lend",
       "symbol": "(UwU)",
       "priceUsd": "0.0086",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xec2bC2B25Ab6ED8e669E202CD0Ee533e24C9A068",
@@ -33654,7 +33645,7 @@ var background = (function() {
       "name": "zkExchange",
       "symbol": "(ZKEX)",
       "priceUsd": "0.0009",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3449fc1cd036255ba1eb19d65ff4ba2b8903a69a",
@@ -33662,7 +33653,7 @@ var background = (function() {
       "name": "BAC",
       "symbol": "(BAC)",
       "priceUsd": "0.0017",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x220b71671b649c03714da9c621285943f3cbcdc6",
@@ -33670,7 +33661,7 @@ var background = (function() {
       "name": "TosDis",
       "symbol": "(DIS)",
       "priceUsd": "1.24",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x798d1be841a82a273720ce31c822c61a67a601c3",
@@ -33678,7 +33669,7 @@ var background = (function() {
       "name": "Digg",
       "symbol": "(DIGG)",
       "priceUsd": "364.46",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x29cbd0510eec0327992cd6006e63f9fa8e7f33b7",
@@ -33686,7 +33677,7 @@ var background = (function() {
       "name": "Tidal Token",
       "symbol": "(TIDAL)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6fc13eace26590b80cccab1ba5d51890577d83b2",
@@ -33694,7 +33685,7 @@ var background = (function() {
       "name": "Umbrella",
       "symbol": "(UMB)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x39795344CBCc76cC3Fb94B9D1b15C23c2070C66D",
@@ -33702,7 +33693,7 @@ var background = (function() {
       "name": "Seigniorage Shares",
       "symbol": "(SHARE)",
       "priceUsd": "0.0047",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xc6dddb5bc6e61e0841c54f3e723ae1f3a807260b",
@@ -33710,7 +33701,7 @@ var background = (function() {
       "name": "Aurox Token",
       "symbol": "(URUS)",
       "priceUsd": "0.188",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x288741b45ad4042f7b124e38b53cec5e9cca0376",
@@ -33718,7 +33709,7 @@ var background = (function() {
       "name": "KOLZ",
       "symbol": "(KOLZ)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xA728Aa2De568766E2Fa4544Ec7A77f79c0bf9F97",
@@ -33726,7 +33717,7 @@ var background = (function() {
       "name": "Jok",
       "symbol": "(JOK)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6595b8fd9c920c81500dca94e53cdc712513fb1f",
@@ -33734,7 +33725,7 @@ var background = (function() {
       "name": "Olyseum",
       "symbol": "(OLY)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfa99a87b14b02e2240c79240c5a20f945ca5ef76",
@@ -33742,7 +33733,7 @@ var background = (function() {
       "name": "GGToken",
       "symbol": "(GGTK)",
       "priceUsd": "0.0025",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xdfc3829b127761a3218bfcee7fc92e1232c9d116",
@@ -33750,7 +33741,7 @@ var background = (function() {
       "name": "Wrapped PRCY",
       "symbol": "(WPRCY)",
       "priceUsd": "0.0062",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xE7f58A92476056627f9FdB92286778aBd83b285F",
@@ -33758,7 +33749,7 @@ var background = (function() {
       "name": "Decentraweb",
       "symbol": "(DWEB)",
       "priceUsd": "0.0018",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xB6ff96B8A8d214544Ca0dBc9B33f7AD6503eFD32",
@@ -33766,7 +33757,7 @@ var background = (function() {
       "name": "SYNC",
       "symbol": "(SYNC)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8080779e8366ea28cd1c99bd66ac6d04fce73bf9",
@@ -33774,7 +33765,7 @@ var background = (function() {
       "name": "The America Party",
       "symbol": "(TAP)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x8d75959f1e61ec2571aa72798237101f084de63a",
@@ -33782,7 +33773,7 @@ var background = (function() {
       "name": "Substratum",
       "symbol": "(SUB)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe5caef4af8780e59df925470b050fb23c43ca68c",
@@ -33790,7 +33781,7 @@ var background = (function() {
       "name": "Ferrum Network Token",
       "symbol": "(FRM)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x6F87D756DAf0503d08Eb8993686c7Fc01Dc44fB1",
@@ -33798,7 +33789,7 @@ var background = (function() {
       "name": "UniTrade",
       "symbol": "(TRADE)",
       "priceUsd": "0.0025",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x06ddb3a8bc0abc14f85e974cf1a93a6f8d4909d9",
@@ -33806,7 +33797,7 @@ var background = (function() {
       "name": "8PAY Network v2",
       "symbol": "(8PAY v2)",
       "priceUsd": "0.0013",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7815bda662050d84718b988735218cffd32f75ea",
@@ -33814,7 +33805,7 @@ var background = (function() {
       "name": "YEL Token",
       "symbol": "(YEL)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x949185D3BE66775Ea648F4a306740EA9eFF9C567",
@@ -33822,7 +33813,7 @@ var background = (function() {
       "name": "YELToken",
       "symbol": "(YEL)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1735db6ab5baa19ea55d0adceed7bcdc008b3136",
@@ -33830,7 +33821,7 @@ var background = (function() {
       "name": "UREEQA Token",
       "symbol": "(URQA)",
       "priceUsd": "0.0021",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa5c45d48d36607741E90c0CCa29545A46f5eE121",
@@ -33838,7 +33829,7 @@ var background = (function() {
       "name": "Chiba",
       "symbol": "(CHIB)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x5eca7b975e34567d9460fa613013a7a6993ad185",
@@ -33846,7 +33837,7 @@ var background = (function() {
       "name": "Blacksmith Token",
       "symbol": "(BS)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6c936d4ae98e6d2172db18c16c4b601c99918ee6",
@@ -33854,7 +33845,7 @@ var background = (function() {
       "name": "Life Crypto",
       "symbol": "(LIFE)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9ab70e92319f0b9127df78868fd3655fb9f1e322",
@@ -33862,7 +33853,7 @@ var background = (function() {
       "name": "WeWay Token",
       "symbol": "(WWY)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x00a35fd824c717879bf370e70ac6868b95870dfb",
@@ -33870,7 +33861,7 @@ var background = (function() {
       "name": "IronBank",
       "symbol": "(IB)",
       "priceUsd": "0.4488",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x872952d3c1Caf944852c5ADDa65633F1Ef218A26",
@@ -33878,7 +33869,7 @@ var background = (function() {
       "name": "Liquid Crypto",
       "symbol": "(LQDX)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1e797Ce986C3CFF4472F7D38d5C4aba55DfEFE40",
@@ -33886,7 +33877,7 @@ var background = (function() {
       "name": "BCDN",
       "symbol": "(BCDN)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 15
     },
     {
       "id": "0x8eEF5a82E6Aa222a60F009ac18c24EE12dBf4b41",
@@ -33894,7 +33885,7 @@ var background = (function() {
       "name": "Tixl Token",
       "symbol": "(TXL)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5d285f735998f36631f678ff41fb56a10a4d0429",
@@ -33902,7 +33893,7 @@ var background = (function() {
       "name": "MixMarvel Token",
       "symbol": "(MIX)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe507c2043ef812e95648d1454276387e3b39950b",
@@ -33910,7 +33901,7 @@ var background = (function() {
       "name": "IYO-CHAN",
       "symbol": "(IYO)",
       "priceUsd": "0.0008",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x0257fFD7eA2eBba4aAA090C7AdBDD032A08c1F74",
@@ -33918,7 +33909,7 @@ var background = (function() {
       "name": "ZELIX",
       "symbol": "(ZELIX)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5fE72ed557d8a02FFf49B3B826792c765d5cE162",
@@ -33926,7 +33917,7 @@ var background = (function() {
       "name": "Shezmu",
       "symbol": "(SHEZMU)",
       "priceUsd": "0.0529",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x57B49219614859176Ddb029298486B6c30193Cbd",
@@ -33934,7 +33925,7 @@ var background = (function() {
       "name": "Oracle AI",
       "symbol": "(ORACLE)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5f018e73C185aB23647c82bD039e762813877f0e",
@@ -33942,7 +33933,7 @@ var background = (function() {
       "name": "Shack Token",
       "symbol": "(SHACK)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf680429328caaacabee69b7a9fdb21a71419c063",
@@ -33950,7 +33941,7 @@ var background = (function() {
       "name": "Butterfly Protocol Governance Token",
       "symbol": "(BFLY)",
       "priceUsd": "0.0043",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x740df024ce73f589acd5e8756b377ef8c6558bab",
@@ -33958,7 +33949,7 @@ var background = (function() {
       "name": "Holograph Utility Token",
       "symbol": "(HLG)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xBd356a39BFf2cAda8E9248532DD879147221Cf76",
@@ -33966,7 +33957,7 @@ var background = (function() {
       "name": "WOM Token",
       "symbol": "(WOM)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x45080a6531d671DDFf20DB42f93792a489685e32",
@@ -33974,7 +33965,7 @@ var background = (function() {
       "name": "Finance.Vote Token",
       "symbol": "(FVT)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3893b9422cd5d70a81edeffe3d5a1c6a978310bb",
@@ -33982,7 +33973,7 @@ var background = (function() {
       "name": "Mithril Token",
       "symbol": "(MITH)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa3c31927a092bd54eb9a0b5dfe01d9db5028bd4f",
@@ -33990,7 +33981,7 @@ var background = (function() {
       "name": "Espresso",
       "symbol": "(ESPR)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x0563dce613d559a47877ffd1593549fb9d3510d6",
@@ -33998,7 +33989,7 @@ var background = (function() {
       "name": "SuperBid",
       "symbol": "(SUPERBID)",
       "priceUsd": "0.0102",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc9E503562d0Db0A2629288a5D3b1c94Ea7741869",
@@ -34006,7 +33997,7 @@ var background = (function() {
       "name": "MetalCore",
       "symbol": "(MCG)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3a0b022f32b3191d44e5847da12dc0b63fb07c91",
@@ -34014,7 +34005,7 @@ var background = (function() {
       "name": "SPELLFIRE Token",
       "symbol": "(SPELLFIRE)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc813EA5e3b48BEbeedb796ab42A30C5599b01740",
@@ -34022,7 +34013,7 @@ var background = (function() {
       "name": "Autonio",
       "symbol": "(NIOX)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 4
     },
     {
       "id": "0xccccb68e1a848cbdb5b60a974e07aae143ed40c3",
@@ -34030,7 +34021,7 @@ var background = (function() {
       "name": "TOPIA",
       "symbol": "(TOPIA)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9040e237c3bf18347bb00957dc22167d0f2b999d",
@@ -34038,7 +34029,7 @@ var background = (function() {
       "name": "Standard",
       "symbol": "(STND)",
       "priceUsd": "0.0009",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5da42c37dea61d1c31e7a810e7d2aff736a41643",
@@ -34046,7 +34037,7 @@ var background = (function() {
       "name": "Yes Chad",
       "symbol": "(YES)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6602e9319f2c5ec0ba31ffcdc4301d7ef03b709e",
@@ -34054,7 +34045,7 @@ var background = (function() {
       "name": "Wrapped-BRGE",
       "symbol": "(wBRGE)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xbd100d061e120b2c67a24453cf6368e63f1be056",
@@ -34062,7 +34053,7 @@ var background = (function() {
       "name": "iDeFiYieldProtocol",
       "symbol": "(iDYP)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x580c8520deda0a441522aeae0f9f7a5f29629afa",
@@ -34070,7 +34061,7 @@ var background = (function() {
       "name": "Dawn",
       "symbol": "(DAWN)",
       "priceUsd": "0.001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9A594F5ed8D119B73525dfE23aDBCeCa77fD828D",
@@ -34078,7 +34069,7 @@ var background = (function() {
       "name": "dancing triangle",
       "symbol": "(triangle)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb2a25f7d864636e44bc1bf7a316897652bf07463",
@@ -34086,7 +34077,7 @@ var background = (function() {
       "name": "LEGION",
       "symbol": "(LEGION)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x23ddBD36547d43627afa9B42d4e9FB0515F48B09",
@@ -34094,7 +34085,7 @@ var background = (function() {
       "name": "hiBEANZ",
       "symbol": "(hiBEANZ)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3A8cCCB969a61532d1E6005e2CE12C200caeCe87",
@@ -34102,7 +34093,7 @@ var background = (function() {
       "name": "TitanSwap",
       "symbol": "(Titan)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2328434559f7dec44373822cf68052de0d671b7f",
@@ -34110,7 +34101,7 @@ var background = (function() {
       "name": "Simon the Gator",
       "symbol": "(SIMON)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x3739426e21d912b604c106f852d136ba58f61517",
@@ -34118,7 +34109,7 @@ var background = (function() {
       "name": "Doggo Inu",
       "symbol": "(DOGGO)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xac1d3d7a8878e655cbb063d58e453540641f4117",
@@ -34126,7 +34117,7 @@ var background = (function() {
       "name": "Acid Toad",
       "symbol": "(TOAD)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x358AA737e033F34df7c54306960a38d09AaBd523",
@@ -34134,7 +34125,7 @@ var background = (function() {
       "name": "Ares Protocol",
       "symbol": "(ARES)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3ab6ed69ef663bd986ee59205ccad8a20f98b4c2",
@@ -34142,7 +34133,7 @@ var background = (function() {
       "name": "DREP",
       "symbol": "(DREP)",
       "priceUsd": "0.0013",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8f2Bf2f59cDF7bE4aeE71500B9419623202b8636",
@@ -34150,7 +34141,7 @@ var background = (function() {
       "name": "Chefdotfun",
       "symbol": "(CHEF)",
       "priceUsd": "0.0009",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0f7F961648aE6Db43C75663aC7E5414Eb79b5704",
@@ -34158,7 +34149,7 @@ var background = (function() {
       "name": "XIO Network",
       "symbol": "(XIO)",
       "priceUsd": "0.002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1a4e7febd24b6689704b10685857d8b30885f05e",
@@ -34166,7 +34157,7 @@ var background = (function() {
       "name": "eBeat AI",
       "symbol": "(BEATAI)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xdc5864ede28bd4405aa04d93e05a0531797d9d59",
@@ -34174,7 +34165,7 @@ var background = (function() {
       "name": "Falcon",
       "symbol": "(FNT)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x4eDDb15A0abfa2c349e8065aF9214E942d9A6D36",
@@ -34182,7 +34173,7 @@ var background = (function() {
       "name": "XYRO",
       "symbol": "(XYRO)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5A59dD979754B09EA686ce93C98D4CE8bDCb43F2",
@@ -34190,7 +34181,7 @@ var background = (function() {
       "name": "Cros Token",
       "symbol": "(CROS)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0478F82a19269e7593a6F99E2865e6F026997B74",
@@ -34198,7 +34189,7 @@ var background = (function() {
       "name": "Omniminds",
       "symbol": "(OMNIS)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x79fe521199697c9cf94d16d5d49277c933ccc38b",
@@ -34206,7 +34197,7 @@ var background = (function() {
       "name": "Nova AI",
       "symbol": "(NOVA)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5972169d49654dda92af57D11D4362fa72c15B03",
@@ -34214,7 +34205,7 @@ var background = (function() {
       "name": "Zegent AI",
       "symbol": "(ZGEN)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcca28c3aba68ae6dc88f63ceb43efa11a9ca144e",
@@ -34222,7 +34213,7 @@ var background = (function() {
       "name": "Kiwi",
       "symbol": "(KIWI)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xc36b4311B21Fc0c2eAd46f1eA6ce97c9C4D98D3d",
@@ -34230,7 +34221,7 @@ var background = (function() {
       "name": "Creaticles",
       "symbol": "(CRE8)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x781D201db8C837EA2aEFEa7394554071Da45fF0f",
@@ -34238,7 +34229,7 @@ var background = (function() {
       "name": "Artemis AI",
       "symbol": "(ATAI)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8716fc5da009d3a208f0178b637a50f4ef42400f",
@@ -34246,7 +34237,7 @@ var background = (function() {
       "name": "UltrainGas",
       "symbol": "(UGAS)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4dAeb4a06F70f4b1A5C329115731fE4b89C0B227",
@@ -34254,7 +34245,7 @@ var background = (function() {
       "name": "Quasacoin",
       "symbol": "(QUA)",
       "priceUsd": "0.0009",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7F9b09f4717072CF4DC18b95D1b09E2B30C76790",
@@ -34262,7 +34253,7 @@ var background = (function() {
       "name": "VaultTech",
       "symbol": "(VAULT)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x426a688ee72811773eb64f5717a32981b56f10c1",
@@ -34270,7 +34261,7 @@ var background = (function() {
       "name": "AMC",
       "symbol": "(AMC)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9c78ee466d6cb57a4d01fd887d2b5dfb2d46288f",
@@ -34278,7 +34269,7 @@ var background = (function() {
       "name": "Must",
       "symbol": "(MUST)",
       "priceUsd": "0.6801",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4166673521e31eD98801E45e8b068b4bC227A110",
@@ -34286,7 +34277,7 @@ var background = (function() {
       "name": "Ponzi Express",
       "symbol": "(PONZIE)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x69A95185ee2a045CDC4bCd1b1Df10710395e4e23",
@@ -34294,7 +34285,7 @@ var background = (function() {
       "name": "Poolz Finance",
       "symbol": "(POOLZ)",
       "priceUsd": "0.0152",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9625ce7753ace1fa1865a47aae2c5c2ce4418569",
@@ -34302,7 +34293,7 @@ var background = (function() {
       "name": "KAP Games Token",
       "symbol": "(KAP)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4CF488387F035FF08c371515562CBa712f9015d4",
@@ -34310,7 +34301,7 @@ var background = (function() {
       "name": "WePower",
       "symbol": "(WPR)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x969786c4a8884013d1c9ff18dcca2aedbbbfaa8f",
@@ -34318,7 +34309,7 @@ var background = (function() {
       "name": "LFG Token [via ChainPort.io]",
       "symbol": "(LFG)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3be7bf1a5f23bd8336787d0289b70602f1940875",
@@ -34326,7 +34317,7 @@ var background = (function() {
       "name": "VIDT DAO",
       "symbol": "(VIDT)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7d4b8cce0591c9044a22ee543533b72e976e36c3",
@@ -34334,7 +34325,7 @@ var background = (function() {
       "name": "ChangeBank",
       "symbol": "(CAG)",
       "priceUsd": "0.0035",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe91598331A36A78f7fEfe277cE7C1915DA0AfB93",
@@ -34342,7 +34333,7 @@ var background = (function() {
       "name": "RunesBridge",
       "symbol": "(RB)",
       "priceUsd": "0.0011",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x45448e05020576929fcdeabc228e35b420098840",
@@ -34350,7 +34341,7 @@ var background = (function() {
       "name": "Idavoll",
       "symbol": "(IDV)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xad996a45fd2373ed0b10efa4a8ecb9de445a4302",
@@ -34358,7 +34349,7 @@ var background = (function() {
       "name": "Shirtum",
       "symbol": "(SHI)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6cb25129314123BCD5aDCdc844cEaEEAd65A0896",
@@ -34366,7 +34357,7 @@ var background = (function() {
       "name": "Cultur",
       "symbol": "(CULTUR)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x0101013d11e4320d29759f40508c61110f525211",
@@ -34374,7 +34365,7 @@ var background = (function() {
       "name": "Beer Frog",
       "symbol": "(FROG)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x7e4c9923fd8f18442532a737365c1bfb52579d2f",
@@ -34382,7 +34373,7 @@ var background = (function() {
       "name": "ArcadiaOS",
       "symbol": "(ARCOS)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xD015422879A1308ba557510345E944B912b9aB73",
@@ -34390,7 +34381,7 @@ var background = (function() {
       "name": "FreeTrump",
       "symbol": "(TRUMP)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2c2f7e7c5604d162d75641256b80f1bf6f4dc796",
@@ -34398,7 +34389,7 @@ var background = (function() {
       "name": "PolkaRareToken",
       "symbol": "(PRARE)",
       "priceUsd": "0.0013",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1ce9345d16cd3f9332438fc2c18dfa6556c5658e",
@@ -34406,7 +34397,7 @@ var background = (function() {
       "name": "Lylo.ai",
       "symbol": "(LYLO)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xde67d97b8770dc98c746a3fc0093c538666eb493",
@@ -34414,7 +34405,7 @@ var background = (function() {
       "name": "Bitrock",
       "symbol": "(BITROCK)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x2Ab6Bb8408ca3199B8Fa6C92d5b455F820Af03c4",
@@ -34422,7 +34413,7 @@ var background = (function() {
       "name": "TE-FOOD/TustChain",
       "symbol": "(TONE)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x174c47d6a4e548ed2b7d369dc0ffb2e60a6ac0f8",
@@ -34430,7 +34421,7 @@ var background = (function() {
       "name": "Amulet",
       "symbol": "(AMU)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xecca809227d43b895754382f1fd871628d7e51fb",
@@ -34438,7 +34429,7 @@ var background = (function() {
       "name": "LanLan Cat",
       "symbol": "(LANLAN)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xb2ee0adbe0ef1281025d0676511bb1df14600f4d",
@@ -34446,7 +34437,7 @@ var background = (function() {
       "name": "FORE Protocol",
       "symbol": "(FORE)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x44FAcE2e310E543F6D85867eB06FB251e3bFE1fC",
@@ -34454,7 +34445,7 @@ var background = (function() {
       "name": "404 Bakery",
       "symbol": "(BAKE)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x1a7a8bd9106f2b8d977e08582dc7d24c723ab0db",
@@ -34462,7 +34453,7 @@ var background = (function() {
       "name": "AppCoins",
       "symbol": "(APPC)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x91a69021b0baef3445e51726458a0ce601471846",
@@ -34470,7 +34461,7 @@ var background = (function() {
       "name": "Ethos Reserve Note",
       "symbol": "(ERN)",
       "priceUsd": "0.9189",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x33e07f5055173cf8febede8b21b12d1e2b523205",
@@ -34478,7 +34469,7 @@ var background = (function() {
       "name": "Etherland",
       "symbol": "(ELAND)",
       "priceUsd": "0.0016",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x24a6a37576377f63f194caa5f518a60f45b42921",
@@ -34486,7 +34477,7 @@ var background = (function() {
       "name": "Float Bank",
       "symbol": "(BANK)",
       "priceUsd": "0.4666",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x08389495d7456e1951ddf7c3a1314a4bfb646d8b",
@@ -34494,7 +34485,7 @@ var background = (function() {
       "name": "CRPT",
       "symbol": "(CRPT)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xddd6a0ecc3c6f6c102e5ea3d8af7b801d1a77ac8",
@@ -34502,7 +34493,7 @@ var background = (function() {
       "name": "UniX Gaming",
       "symbol": "(UNIX)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x95a4492F028aa1fd432Ea71146b433E7B4446611",
@@ -34510,7 +34501,7 @@ var background = (function() {
       "name": "APY Governance Token",
       "symbol": "(APY)",
       "priceUsd": "0.0009",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8ae4bf2c33a8e667de34b54938b0ccd03eb8cc06",
@@ -34518,7 +34509,7 @@ var background = (function() {
       "name": "Patientory",
       "symbol": "(PTOY)",
       "priceUsd": "0.0008",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x364c65347bdd77e6196fad96d42dbbd6d55cf719",
@@ -34526,7 +34517,7 @@ var background = (function() {
       "name": "BRK690k",
       "symbol": "(BRK)",
       "priceUsd": "618.67",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe1d7c7a4596b038ced2a84bf65b8647271c53208",
@@ -34534,7 +34525,7 @@ var background = (function() {
       "name": "NFTY Token",
       "symbol": "(NFTY)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x15ee3f09712F4715904e1923C1Ad504a673e88Ac",
@@ -34542,7 +34533,7 @@ var background = (function() {
       "name": "Nvidia Inu",
       "symbol": "(NINU)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb0e1fc65c1a741b4662b813eb787d369b8614af1",
@@ -34550,7 +34541,7 @@ var background = (function() {
       "name": "Impossible Finance",
       "symbol": "(IF)",
       "priceUsd": "0.006",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4ee438be38f8682abb089f2bfea48851c5e71eaf",
@@ -34558,7 +34549,7 @@ var background = (function() {
       "name": "Cryptonovae",
       "symbol": "(YAE)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0e573ce2736dd9637a0b21058352e1667925c7a8",
@@ -34566,7 +34557,7 @@ var background = (function() {
       "name": "USDV",
       "symbol": "(USDV)",
       "priceUsd": "0.10",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x791A5c2261823dBF69b27B63E851B7745532Cfa2",
@@ -34574,7 +34565,7 @@ var background = (function() {
       "name": "Atua AI",
       "symbol": "(TUA)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd559f20296ff4895da39b5bd9add54b442596a61",
@@ -34582,7 +34573,7 @@ var background = (function() {
       "name": "FintruX Network",
       "symbol": "(FTX)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x06113abcef9d163c026441b112e70c82ee1c4a79",
@@ -34590,7 +34581,7 @@ var background = (function() {
       "name": "Omira",
       "symbol": "(OMIRA)",
       "priceUsd": "0.0006",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9c4ab3c926ad52e1281f6e8783cb4fe4512c5e3f",
@@ -34598,7 +34589,7 @@ var background = (function() {
       "name": "Cellex",
       "symbol": "(CELLEX)",
       "priceUsd": "0.0006",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd43be54c1aedf7ee4099104f2dae4ea88b18a249",
@@ -34606,7 +34597,7 @@ var background = (function() {
       "name": "TRAXX",
       "symbol": "(TRAXX)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb870679a7fa65b924026f496de7f27c1dd0e5c5f",
@@ -34614,7 +34605,7 @@ var background = (function() {
       "name": "Pet Token",
       "symbol": "(PET)",
       "priceUsd": "0.003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x55baa11e5b004f8aeeec7f78e1070d0156c13057",
@@ -34622,7 +34613,7 @@ var background = (function() {
       "name": "AITradeusMaximus",
       "symbol": "(AIM)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x374cb8c27130e2c9e04f44303f3c8351b9de61c1",
@@ -34630,7 +34621,7 @@ var background = (function() {
       "name": "BaoToken",
       "symbol": "(BAO)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8ffe40a3d0f80c0ce6b203d5cdc1a6a86d9acaea",
@@ -34638,7 +34629,7 @@ var background = (function() {
       "name": "IG Gold",
       "symbol": "(IGG)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xd88611a629265c9af294ffdd2e7fa4546612273e",
@@ -34646,7 +34637,7 @@ var background = (function() {
       "name": "MPRO",
       "symbol": "(MPRO)",
       "priceUsd": "0.0034",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfc2c4d8f95002c14ed0a7aa65102cac9e5953b5e",
@@ -34654,7 +34645,7 @@ var background = (function() {
       "name": "Rublix",
       "symbol": "(RBLX)",
       "priceUsd": "0.0028",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xce391315b414d4c7555956120461d21808a69f3a",
@@ -34662,7 +34653,7 @@ var background = (function() {
       "name": "Bao Token V2",
       "symbol": "(BAO)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2E6a60492fB5b58F5b5D08c7cAFc75e740E6Dc8e",
@@ -34670,7 +34661,7 @@ var background = (function() {
       "name": "Tsutsuji | Doge's sister",
       "symbol": "(TSUJI)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x727f064a78dc734d33eec18d5370aef32ffd46e4",
@@ -34678,7 +34669,7 @@ var background = (function() {
       "name": "Orion Money Token",
       "symbol": "(ORION)",
       "priceUsd": "0.0006",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc61edb127f58f42f47a8be8aebe83cf602a53878",
@@ -34686,7 +34677,7 @@ var background = (function() {
       "name": "Castle of Blackwater",
       "symbol": "(COBE)",
       "priceUsd": "0.0072",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5362ca75aa3c0e714bc628296640c43dc5cb9ed6",
@@ -34694,7 +34685,7 @@ var background = (function() {
       "name": "Dejitaru Hoshi",
       "symbol": "(HOSHI)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x1842f548295b222c56939745d8ddf74981d40030",
@@ -34702,7 +34693,7 @@ var background = (function() {
       "name": "QuDefi",
       "symbol": "(QUDEFI)",
       "priceUsd": "0.0006",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf0939011a9bb95c3b791f0cb546377ed2693a574",
@@ -34710,7 +34701,7 @@ var background = (function() {
       "name": "Zero.Exchange Token",
       "symbol": "(ZERO)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xee9801669c6138e84bd50deb500827b776777d28",
@@ -34718,7 +34709,7 @@ var background = (function() {
       "name": "O3 Swap Token",
       "symbol": "(O3)",
       "priceUsd": "0.0016",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x76c4ec0068923da13ee11527d6cf9b7521000049",
@@ -34726,7 +34717,7 @@ var background = (function() {
       "name": "Hat",
       "symbol": "(HAT)",
       "priceUsd": "0.0039",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x40d09d1c989fcb3a68623fe1c1acb3b769e0d237",
@@ -34734,7 +34725,7 @@ var background = (function() {
       "name": "Boss Burger",
       "symbol": "(BOSSBURGER)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x8c088775e4139af116ac1fa6f281bbf71e8c1c73",
@@ -34742,7 +34733,7 @@ var background = (function() {
       "name": "PUMLx",
       "symbol": "(PUMLx)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf3db5fa2c66b7af3eb0c0b782510816cbe4813b8",
@@ -34750,7 +34741,7 @@ var background = (function() {
       "name": "Everex",
       "symbol": "(EVX)",
       "priceUsd": "0.0025",
-      "decimal": null
+      "decimal": 4
     },
     {
       "id": "0x79126d32a86e6663F3aAac4527732d0701c1AE6c",
@@ -34758,7 +34749,7 @@ var background = (function() {
       "name": "Dark Matter Token",
       "symbol": "(DMT)",
       "priceUsd": "5.41",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x79874E049A65c330b23f99cf09dd93E58B1f46aD",
@@ -34766,7 +34757,7 @@ var background = (function() {
       "name": "Babble AI",
       "symbol": "(BBL)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcbd55D4fFc43467142761A764763652b48b969ff",
@@ -34774,7 +34765,7 @@ var background = (function() {
       "name": "AstroTools.io",
       "symbol": "(ASTRO)",
       "priceUsd": "0.027",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4594cffbfc09bc5e7ecf1c2e1c1e24f0f7d29036",
@@ -34782,7 +34773,7 @@ var background = (function() {
       "name": "Zero Knowledge Network",
       "symbol": "(0KN)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5eeaa2dcb23056f4e8654a349e57ebe5e76b5e6e",
@@ -34790,7 +34781,7 @@ var background = (function() {
       "name": "Virtue Player Points",
       "symbol": "(VPP)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2C974B2d0BA1716E644c1FC59982a89DDD2fF724",
@@ -34798,7 +34789,7 @@ var background = (function() {
       "name": "VIB",
       "symbol": "(VIB)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf74f23b65e15910676877d45ced8ee0556a9c508",
@@ -34806,7 +34797,7 @@ var background = (function() {
       "name": "Dogecast",
       "symbol": "(DOGE)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x06e0feb0d74106c7ada8497754074d222ec6bcdf",
@@ -34814,7 +34805,7 @@ var background = (function() {
       "name": "BitBall",
       "symbol": "(BTB)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcd2828fc4d8e8a0ede91bb38cf64b1a81de65bf6",
@@ -34822,7 +34813,7 @@ var background = (function() {
       "name": "OddzToken",
       "symbol": "(ODDZ)",
       "priceUsd": "0.0006",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x556bB0B27E855e6f2cEBb47174495B9BBEB97fF1",
@@ -34830,7 +34821,7 @@ var background = (function() {
       "name": "CTRL",
       "symbol": "(CTRL)",
       "priceUsd": "0.0084",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1D7ECbD285bC74D88d922E40D7b443CFa52420e9",
@@ -34838,7 +34829,7 @@ var background = (function() {
       "name": "Wrapped MOODENG Token",
       "symbol": "(MOODENG)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf2478a732e5232acd0acef5e410e230b49b35a12",
@@ -34846,7 +34837,7 @@ var background = (function() {
       "name": "Rouge Studio",
       "symbol": "(ROUGE)",
       "priceUsd": "0.0025",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x910dfc18d6ea3d6a7124a6f8b5458f281060fa4c",
@@ -34854,7 +34845,7 @@ var background = (function() {
       "name": "X8XToken",
       "symbol": "(X8X)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x21e133e07b6cb3ff846b5a32fa9869a1e5040da1",
@@ -34862,7 +34853,7 @@ var background = (function() {
       "name": "Syntor AI",
       "symbol": "(TOR)",
       "priceUsd": "0.0006",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x60697825812ecc1fff07f41e2d3f5cf314674fa6",
@@ -34870,7 +34861,7 @@ var background = (function() {
       "name": "aarna atv 808",
       "symbol": "(atv808)",
       "priceUsd": "124.78",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xDb05EA0877A2622883941b939f0bb11d1ac7c400",
@@ -34878,7 +34869,7 @@ var background = (function() {
       "name": "Opacity",
       "symbol": "(OPCT)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2903Bd7dB50f300b0884f7a15904bAffc77f3eC7",
@@ -34886,7 +34877,7 @@ var background = (function() {
       "name": "Arcade Token",
       "symbol": "(ARC)",
       "priceUsd": "0.0014",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3408636A7825E894ac5521cA55494F89F96DF240",
@@ -34894,7 +34885,7 @@ var background = (function() {
       "name": "PymeDAO",
       "symbol": "(PYME)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6fd46112c8ec76e7940dbfdc150774ee6eff27b2",
@@ -34902,7 +34893,7 @@ var background = (function() {
       "name": "Homestar Runner",
       "symbol": "(RUNNER)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0f71b8de197a1c84d31de0f1fa7926c365f052b3",
@@ -34910,7 +34901,7 @@ var background = (function() {
       "name": "Arcona Distribution Contract",
       "symbol": "(ARCONA)",
       "priceUsd": "0.0032",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd199e23e2396b4ad8734b7321ca0d435a97017a0",
@@ -34918,7 +34909,7 @@ var background = (function() {
       "name": "TrenchDigger",
       "symbol": "(TRENCH)",
       "priceUsd": "0.0489",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6aeb95f06cda84ca345c2de0f3b7f96923a44f4c",
@@ -34926,7 +34917,7 @@ var background = (function() {
       "name": "Berry",
       "symbol": "(BERRY)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 14
     },
     {
       "id": "0xb8c35e66b4faafdccace27e8b5062f45cb381e31",
@@ -34934,7 +34925,7 @@ var background = (function() {
       "name": "Moaner by Matt Furie",
       "symbol": "(MOANER)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x68E2e5c9DFF32419A108713f83274a4Fb5e194CA",
@@ -34942,7 +34933,7 @@ var background = (function() {
       "name": "Glacier Network",
       "symbol": "(GLS)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3b6564b5da73a41d3a66e6558a98fd0e9e1e77ad",
@@ -34950,7 +34941,7 @@ var background = (function() {
       "name": "Unitus",
       "symbol": "(UTS)",
       "priceUsd": "0.0008",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x740623d2c797b7D8D1EcB98e9b4Afcf99Ec31E14",
@@ -34958,7 +34949,7 @@ var background = (function() {
       "name": "DoYourTip",
       "symbol": "(DYT)",
       "priceUsd": "0.0327",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0007efdf427313313c904ad88cba4d00a672e327",
@@ -34966,7 +34957,7 @@ var background = (function() {
       "name": "Ishi Go",
       "symbol": "(ISHI)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xb012be90957d70d9a070918027655f998c123a88",
@@ -34974,7 +34965,7 @@ var background = (function() {
       "name": "Hermes",
       "symbol": "(HMX)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4946fcea7c692606e8908002e55a582af44ac121",
@@ -34982,7 +34973,7 @@ var background = (function() {
       "name": "FOAM Token",
       "symbol": "(FOAM)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x622f2962ae78e8686ecc1e30cf2f9a6e5ac35626",
@@ -34990,7 +34981,7 @@ var background = (function() {
       "name": "WrappedPolis",
       "symbol": "(WPOLIS)",
       "priceUsd": "0.0048",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6704b673c70de9bf74c8fba4b4bd748f0e2190e1",
@@ -34998,7 +34989,7 @@ var background = (function() {
       "name": "UBEX Token",
       "symbol": "(UBEX)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x35f3bad2fcc8053869086885f7898a3d4309db4e",
@@ -35006,7 +34997,7 @@ var background = (function() {
       "name": "Ember",
       "symbol": "(EMBER)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x668DbF100635f593A3847c0bDaF21f0a09380188",
@@ -35014,7 +35005,7 @@ var background = (function() {
       "name": "bns.finance",
       "symbol": "(BNSD)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfe9A29aB92522D14Fc65880d817214261D8479AE",
@@ -35022,7 +35013,7 @@ var background = (function() {
       "name": "SnowSwap",
       "symbol": "(SNOW)",
       "priceUsd": "0.1325",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x67d85a291fcdc862a78812a3c26d55e28ffb2701",
@@ -35030,7 +35021,7 @@ var background = (function() {
       "name": "Asymetrix Governance Token",
       "symbol": "(ASX)",
       "priceUsd": "0.0087",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0c9c7712c83b3c70e7c5e11100d33d9401bdf9dd",
@@ -35038,7 +35029,7 @@ var background = (function() {
       "name": "Wombat",
       "symbol": "(WOMBAT)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd69a0a9682f679f50e34de40105a93bebb2ff43d",
@@ -35046,7 +35037,7 @@ var background = (function() {
       "name": "Mackerel",
       "symbol": "(MACKE)",
       "priceUsd": "0.0267",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1ed81e03d7ddb67a21755d02ed2f24da71c27c55",
@@ -35054,7 +35045,7 @@ var background = (function() {
       "name": "Meta Apes Peel",
       "symbol": "(PEEL)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9e456714f6d4101d230b1f0aa9d9a25f72780ca6",
@@ -35062,7 +35053,7 @@ var background = (function() {
       "name": "OmniAgent",
       "symbol": "(OMAGENT)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xd9641fC2826Ecc9beBf4F3852fe4ED92a5239F02",
@@ -35070,7 +35061,7 @@ var background = (function() {
       "name": "Aventa",
       "symbol": "(AVENT)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x30dcba0405004cf124045793e1933c798af9e66a",
@@ -35078,7 +35069,7 @@ var background = (function() {
       "name": "Yieldification",
       "symbol": "(YDF)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x81de7654a08b0a37d136eb6e31a54543cdabeb15",
@@ -35086,7 +35077,7 @@ var background = (function() {
       "name": "OddsNotify",
       "symbol": "(ODDS)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x7076De6fF1d91e00Be7E92458089C833De99E22E",
@@ -35094,7 +35085,7 @@ var background = (function() {
       "name": "FLEABONE",
       "symbol": "(BONE)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x20945cA1df56D237fD40036d47E866C7DcCD2114",
@@ -35102,7 +35093,7 @@ var background = (function() {
       "name": "Nsure Network Token",
       "symbol": "(Nsure)",
       "priceUsd": "0.0019",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1bf7fd22709733ccd7c45ab27dd02c7ec8e50078",
@@ -35110,7 +35101,7 @@ var background = (function() {
       "name": "Qtcon",
       "symbol": "(QTCON)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x18a8d75f70eaead79b5a55903d036ce337f623a5",
@@ -35118,7 +35109,7 @@ var background = (function() {
       "name": "Sigma",
       "symbol": "(SIGMA)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6dDa263994aAB33F5Ed612294E26f2A13DF0dA05",
@@ -35126,7 +35117,7 @@ var background = (function() {
       "name": "IQ Protocol Token",
       "symbol": "(IQT)",
       "priceUsd": "0.001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xD8E3FB3b08eBA982F2754988d70D57eDc0055ae6",
@@ -35134,7 +35125,7 @@ var background = (function() {
       "name": "Zoracles",
       "symbol": "(ZORA)",
       "priceUsd": "7.9886",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x488e0369f9bc5c40c002ea7c1fe4fd01a198801c",
@@ -35142,7 +35133,7 @@ var background = (function() {
       "name": "Golff.finance",
       "symbol": "(GOF)",
       "priceUsd": "0.0037",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x80ce3027a70e0a928d9268994e9b85d03bd4cdcf",
@@ -35150,7 +35141,7 @@ var background = (function() {
       "name": "Polkalokr",
       "symbol": "(LKR)",
       "priceUsd": "0.0011",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2a897de60073e13c1f34f672033c1c1d08657fbb",
@@ -35158,7 +35149,7 @@ var background = (function() {
       "name": "DAWAE",
       "symbol": "(DAWAE)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x333000333b26eE30214B4af6419D9ab07a450400",
@@ -35166,7 +35157,7 @@ var background = (function() {
       "name": "Meld",
       "symbol": "(MELD)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xbb8954f008016055fda6aa1c27fa769578cae213",
@@ -35174,7 +35165,7 @@ var background = (function() {
       "name": "NeurochainAI Token",
       "symbol": "(NCN)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x90001c5F2C6fFD4B90A801AfDDEfcbf31965c667",
@@ -35182,7 +35173,7 @@ var background = (function() {
       "name": "O'Malley",
       "symbol": "(OMALLEY)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x391883a5d2438716796336f2e420a92e52B45eFe",
@@ -35190,7 +35181,7 @@ var background = (function() {
       "name": "New Ancient DNA",
       "symbol": "(REMUS)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x04C293144ACc45a19Da9c2817C08d1352e5Be70e",
@@ -35198,7 +35189,7 @@ var background = (function() {
       "name": "Mugi",
       "symbol": "(MUGI)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x048fe49be32adfc9ed68c37d32b5ec9df17b3603",
@@ -35206,7 +35197,7 @@ var background = (function() {
       "name": "Skrumble Network V2",
       "symbol": "(SKM)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfe5f141bf94fe84bc28ded0ab966c16b17490657",
@@ -35214,7 +35205,7 @@ var background = (function() {
       "name": "LibraToken",
       "symbol": "(LBA)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6100dd79fcaa88420750dcee3f735d168abcb771",
@@ -35222,7 +35213,7 @@ var background = (function() {
       "name": "Ethereans",
       "symbol": "(OS)",
       "priceUsd": "0.0479",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xac5b038058bcd0424c9c252c6487c25f032e5ddc",
@@ -35230,7 +35221,7 @@ var background = (function() {
       "name": "EpiK Protocol",
       "symbol": "(AIEPK)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x880eeea0637f91bb259dfd7bb261638a42bddb25",
@@ -35238,7 +35229,7 @@ var background = (function() {
       "name": "BlockInsightAI",
       "symbol": "(BIAI)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x4f5fa8f2d12e5eb780f6082dd656c565c48e0f24",
@@ -35246,7 +35237,7 @@ var background = (function() {
       "name": "GourmetGalaxy",
       "symbol": "(GUM)",
       "priceUsd": "0.0122",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x00f5b16C8D28E20DaC8674fC96B232B72c6c6CFa",
@@ -35254,7 +35245,7 @@ var background = (function() {
       "name": "Marvin The Robot",
       "symbol": "(MARVIN)",
       "priceUsd": "0.0051",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x07bac35846e5ed502aa91adf6a9e7aa210f2dcbe",
@@ -35262,7 +35253,7 @@ var background = (function() {
       "name": "erowan",
       "symbol": "(erowan)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x035df12e0f3ac6671126525f1015e47d79dfeddf",
@@ -35270,7 +35261,7 @@ var background = (function() {
       "name": "0xMonero",
       "symbol": "(0xMR)",
       "priceUsd": "0.0213",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd86830e9c56785e2b703eb0029ae71a943e4d442",
@@ -35278,7 +35269,7 @@ var background = (function() {
       "name": "Kobushi",
       "symbol": "(KOBUSHI)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x7f1f2d3dfa99678675ece1c243d3f7bc3746db5d",
@@ -35286,7 +35277,7 @@ var background = (function() {
       "name": "Tapmydata",
       "symbol": "(TAP)",
       "priceUsd": "0.0015",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4b4d2e899658fb59b1d518b68fe836b100ee8958",
@@ -35294,7 +35285,7 @@ var background = (function() {
       "name": "MIS",
       "symbol": "(MIS)",
       "priceUsd": "0.1098",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x024b6e7dc26f4d5579bdd936f8d7bc31f2339999",
@@ -35302,7 +35293,7 @@ var background = (function() {
       "name": "MIS3",
       "symbol": "(MIS3)",
       "priceUsd": "0.1098",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x327673ae6b33bd3d90f0096870059994f30dc8af",
@@ -35310,7 +35301,7 @@ var background = (function() {
       "name": "Lympo Market Token",
       "symbol": "(LMT)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0a0894fd840fc1b56974b475bb0b314814730cf4",
@@ -35318,7 +35309,7 @@ var background = (function() {
       "name": "BonkersMemeToken",
       "symbol": "(Bonkers)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x69d26c4901765ffa6d7716045b680c9574cb00b5",
@@ -35326,7 +35317,7 @@ var background = (function() {
       "name": "Honkler",
       "symbol": "(HONKLER)",
       "priceUsd": "0.0006",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xffffffff2ba8f66d4e51811c5190992176930278",
@@ -35334,7 +35325,7 @@ var background = (function() {
       "name": "Furucombo",
       "symbol": "(COMBO)",
       "priceUsd": "0.0008",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x71DA932ccdA723BA3ab730C976bC66DaAF9C598c",
@@ -35342,7 +35333,7 @@ var background = (function() {
       "name": "Magnify Cash",
       "symbol": "(MAG)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd20523b39fAF1D6e9023a4D6085f87B7b0DE7926",
@@ -35350,7 +35341,7 @@ var background = (function() {
       "name": "Oath Token",
       "symbol": "(OATH)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2f109021afe75b949429fe30523ee7c0d5b27207",
@@ -35358,7 +35349,7 @@ var background = (function() {
       "name": "OCC",
       "symbol": "(OCC)",
       "priceUsd": "0.0015",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0b5326da634f9270fb84481dd6f94d3dc2ca7096",
@@ -35366,7 +35357,7 @@ var background = (function() {
       "name": "Wrapped ETHO",
       "symbol": "(ETHO)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3543638ed4a9006e4840b105944271bcea15605d",
@@ -35374,7 +35365,7 @@ var background = (function() {
       "name": "UNetworkToken",
       "symbol": "(UUU)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7ce89243Cc0d9e746609c57845ECCbD9bB4B7315",
@@ -35382,7 +35373,7 @@ var background = (function() {
       "name": "Lily's Coin",
       "symbol": "(LILY)",
       "priceUsd": "0.0022",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1da87b114f35e1dc91f72bf57fc07a768ad40bb0",
@@ -35390,7 +35381,7 @@ var background = (function() {
       "name": "Equalizer",
       "symbol": "(EQZ)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xaec2e87e0a235266d9c5adc9deb4b2e29b54d009",
@@ -35398,7 +35389,7 @@ var background = (function() {
       "name": "SNGLS",
       "symbol": "(SNGLS)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 0
     },
     {
       "id": "0x1c43cD666F22878ee902769FCCdA61F401814EFb",
@@ -35406,7 +35397,7 @@ var background = (function() {
       "name": "Incept",
       "symbol": "(INCEPT)",
       "priceUsd": "3.70",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x475b72cb2a45324329d16d4ddf14240a1f35b159",
@@ -35414,7 +35405,7 @@ var background = (function() {
       "name": "Abe",
       "symbol": "(ABE)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9ca98c8b217c3b45074834908555d36af2ac6449",
@@ -35422,7 +35413,7 @@ var background = (function() {
       "name": "SatsBridge",
       "symbol": "(SABR)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3f5dd1a1538a4f9f82e543098f01f22480b0a3a8",
@@ -35430,7 +35421,7 @@ var background = (function() {
       "name": "KumaDex Token",
       "symbol": "(dKUMA)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5BB15141bb6DeF6d2BafeED8ff84BF889c0C573B",
@@ -35438,7 +35429,7 @@ var background = (function() {
       "name": "LakeView",
       "symbol": "(LVM)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb868cca38a8e6348d8d299c9b3c80e63d45abe4c",
@@ -35446,7 +35437,7 @@ var background = (function() {
       "name": "Fusion AI",
       "symbol": "(FUSION)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xae9f227a68a307afa799fa024198ba6d1d83da4b",
@@ -35454,7 +35445,7 @@ var background = (function() {
       "name": "TARO",
       "symbol": "(TARO)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x2a9db31f0f0329b03ddd7a8a4b5297815bba0124",
@@ -35462,7 +35453,7 @@ var background = (function() {
       "name": "Snibbu",
       "symbol": "(SNIBBU)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xbebdab6da046bc49ffbb61fbd7b33157eb270d05",
@@ -35470,7 +35461,7 @@ var background = (function() {
       "name": "Shard",
       "symbol": "(SHARD)",
       "priceUsd": "0.0021",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb2606492712D311be8f41d940AFE8CE742A52D44",
@@ -35478,7 +35469,7 @@ var background = (function() {
       "name": "zkLend Token",
       "symbol": "(ZEND)",
       "priceUsd": "0.0006",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6bba316c48b49bd1eac44573c5c871ff02958469",
@@ -35486,7 +35477,7 @@ var background = (function() {
       "name": "Gas DAO",
       "symbol": "(GAS)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x910524678C0B1B23FFB9285a81f99C29C11CBaEd",
@@ -35494,7 +35485,7 @@ var background = (function() {
       "name": "DokiDokiAzuki",
       "symbol": "(AZUKI)",
       "priceUsd": "0.0014",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6604C7d7e343e2ABd10aA66F6c496abEe875cF71",
@@ -35502,7 +35493,7 @@ var background = (function() {
       "name": "Live AI",
       "symbol": "(Lai)",
       "priceUsd": "0.0354",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xa13f0743951b4f6e3e3aa039f682e17279f52bc3",
@@ -35510,7 +35501,7 @@ var background = (function() {
       "name": "Sentinel Chain",
       "symbol": "(SENC)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x188e817b02e635d482ae4d81e25dda98a97c4a42",
@@ -35518,7 +35509,7 @@ var background = (function() {
       "name": "Lithium",
       "symbol": "(LITH)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9b2b931d6ab97b6a887b2c5d8529537e6fe73ebe",
@@ -35526,7 +35517,7 @@ var background = (function() {
       "name": "All In",
       "symbol": "(AllIn)",
       "priceUsd": "0.0376",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xa71261C2b51cB8030700F5601Ca597c522dc232e",
@@ -35534,7 +35525,7 @@ var background = (function() {
       "name": "Sage Market",
       "symbol": "(SAGE)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x95CcffaE3Eb8767D4a941Ec43280961dde89F4dE",
@@ -35542,7 +35533,7 @@ var background = (function() {
       "name": "TaoBank",
       "symbol": "(TBANK)",
       "priceUsd": "0.0023",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1BB4aFbF2cE0C9ec86E6414ad4Ba4d9aab1c0De4",
@@ -35550,7 +35541,7 @@ var background = (function() {
       "name": "TORA NEKO",
       "symbol": "(TORA)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xba2Ae4e0a9c6ECaF172015Aa2cdd70a21F5A290B",
@@ -35558,7 +35549,7 @@ var background = (function() {
       "name": "Iro-Chan",
       "symbol": "(IRO)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xd2d6158683aee4cc838067727209a0aaf4359de3",
@@ -35566,7 +35557,7 @@ var background = (function() {
       "name": "Bounty0x",
       "symbol": "(BNTY)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6e9730ecffbed43fd876a264c982e254ef05a0de",
@@ -35574,7 +35565,7 @@ var background = (function() {
       "name": "Nord Token",
       "symbol": "(NORD)",
       "priceUsd": "0.0044",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x80c8c3dcfb854f9542567c8dac3f44d709ebc1de",
@@ -35582,7 +35573,7 @@ var background = (function() {
       "name": "MilkyWay Token by SpaceSwap v2",
       "symbol": "(MILK2)",
       "priceUsd": "0.0015",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x24c19f7101c1731b85f1127eaa0407732e36ecdd",
@@ -35590,7 +35581,7 @@ var background = (function() {
       "name": "Sharedstake.finance",
       "symbol": "(SGT)",
       "priceUsd": "0.0121",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x404d3295c8b1c61662068db584125a7Ebcc0d651",
@@ -35598,7 +35589,7 @@ var background = (function() {
       "name": "Mambo",
       "symbol": "(MAMBO)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcff252a3299be44fa73402966f30a0159308b2ad",
@@ -35606,7 +35597,7 @@ var background = (function() {
       "name": "Envoy A.I",
       "symbol": "(ENVOY)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x103143acf2E717aCf8f021823E86A1DBfE944Fb5",
@@ -35614,7 +35605,7 @@ var background = (function() {
       "name": "Cheeseball the Wizard",
       "symbol": "(CHEESEBALL)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x17c5ac827ec8c4ec55b6e572f6d22c151c302c2f",
@@ -35622,7 +35613,7 @@ var background = (function() {
       "name": "Dogenarii coin",
       "symbol": "(DOGENARII)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x8808434a831efea81170a56a9ddc57cc9e6de1d8",
@@ -35630,7 +35621,7 @@ var background = (function() {
       "name": "Bork",
       "symbol": "(BORK)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa0b93b9e90ab887e53f9fb8728c009746e989b53",
@@ -35638,7 +35629,7 @@ var background = (function() {
       "name": "Standard Token",
       "symbol": "(TST)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x582dd5e7c8af79d45a96de4af5d1152a061abb50",
@@ -35646,7 +35637,7 @@ var background = (function() {
       "name": "Rizz",
       "symbol": "(RIZZ)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x3595e426a7808e2482667ee4e453ef280fbb9cf4",
@@ -35654,7 +35645,7 @@ var background = (function() {
       "name": "Nose Candy",
       "symbol": "(COCAINE)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xf7413489c474ca4399eee604716c72879eea3615",
@@ -35662,7 +35653,7 @@ var background = (function() {
       "name": "APYSwap",
       "symbol": "(APYS)",
       "priceUsd": "0.0033",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xA7DfBA2DFd3aD9Bc0a30D69db439957e92Daf1Bc",
@@ -35670,7 +35661,7 @@ var background = (function() {
       "name": "ARYZE eGold",
       "symbol": "(eGold)",
       "priceUsd": "96.09",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd7f0cc50ad69408ae58be033f4f85d2367c2e468",
@@ -35678,7 +35669,7 @@ var background = (function() {
       "name": "Vera",
       "symbol": "(VERA)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x683C8e87E74F3f8f27C0D2EBd4350Fe4DbA814eF",
@@ -35686,7 +35677,7 @@ var background = (function() {
       "name": "0xGen",
       "symbol": "(XGN)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x317eb4ad9cfac6232f0046831322e895507bcbeb",
@@ -35694,7 +35685,7 @@ var background = (function() {
       "name": "Tidex Token",
       "symbol": "(TDX)",
       "priceUsd": "0.0031",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa3bc09171c009f05df7f0b8aaa818ee42d8a91bc",
@@ -35702,7 +35693,7 @@ var background = (function() {
       "name": "TSLA6900",
       "symbol": "(TSLA)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x8fc17671D853341D9e8B001F5Fc3C892d09CB53A",
@@ -35710,7 +35701,7 @@ var background = (function() {
       "name": "BlockGames",
       "symbol": "(BLOCK)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6b15602f008a05D9694D777dEaD2F05586216cB4",
@@ -35718,7 +35709,7 @@ var background = (function() {
       "name": "Cyclix Games",
       "symbol": "(CYG)",
       "priceUsd": "0.0021",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x999903502c1c7fea3591fb17315544c6bdde7699",
@@ -35726,7 +35717,7 @@ var background = (function() {
       "name": "XAU9999",
       "symbol": "(XAU)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x32FCdE91CF683212299eb054f8a62b705892Cb60",
@@ -35734,7 +35725,7 @@ var background = (function() {
       "name": "Aurivis",
       "symbol": "(AURI)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x535887989b9EdffB63b1Fd5C6b99a4d45443b49a",
@@ -35742,7 +35733,7 @@ var background = (function() {
       "name": "47th President of the United States",
       "symbol": "(TRUMP47)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x767a98a4f0ac1d1c09e93e97c752f357b8f86976",
@@ -35750,7 +35741,7 @@ var background = (function() {
       "name": "weblumeAI",
       "symbol": "(WLAI)",
       "priceUsd": "0.003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd2a08ff5f31d2f2d70c91960323c2ed31268ae25",
@@ -35758,7 +35749,7 @@ var background = (function() {
       "name": "Neos.ai",
       "symbol": "(NEOS)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9e6b19874e97fe8E8CAD77f2c0AB5E7a693E5dbf",
@@ -35766,7 +35757,7 @@ var background = (function() {
       "name": "Stronghands Finance",
       "symbol": "(ISHND)",
       "priceUsd": "0.002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x666e3ed8a1995b2f1972b0187983e75b0c8978ab",
@@ -35774,7 +35765,7 @@ var background = (function() {
       "name": "Shrek2HulkSimbaAnusHannahMontanInu",
       "symbol": "(ETH)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x5c64031c62061865e5fd0f53d3cdaef80f72e99d",
@@ -35782,7 +35773,7 @@ var background = (function() {
       "name": "HASHGARD",
       "symbol": "(GARD)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x697ef32b4a3f5a4c39de1cb7563f24ca7bfc5947",
@@ -35790,7 +35781,7 @@ var background = (function() {
       "name": "Insula",
       "symbol": "(ISLA)",
       "priceUsd": "0.0321",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc3Eb2622190c57429aac3901808994443b64B466",
@@ -35798,7 +35789,7 @@ var background = (function() {
       "name": "ORO Token",
       "symbol": "(ORO)",
       "priceUsd": "0.0025",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xD89CC9D79aD3c49e2CD477A8bBc8E63dee53f82E",
@@ -35806,7 +35797,7 @@ var background = (function() {
       "name": "Keeshond",
       "symbol": "(KEE)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0f8c45b896784a1e408526b9300519ef8660209c",
@@ -35814,7 +35805,7 @@ var background = (function() {
       "name": "XMAX",
       "symbol": "(XMX)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x70401dFD142A16dC7031c56E862Fc88Cb9537Ce0",
@@ -35822,7 +35813,7 @@ var background = (function() {
       "name": "Bird.Money",
       "symbol": "(BIRD)",
       "priceUsd": "0.2409",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd94A8f9caeD25E63eCc90EDfefAf3635eA1e182a",
@@ -35830,7 +35821,7 @@ var background = (function() {
       "name": "Stablecomp",
       "symbol": "(SCOMP)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x45e412e1878080815d6d51d47b83d17869433459",
@@ -35838,7 +35829,7 @@ var background = (function() {
       "name": "Chief Troll Officer",
       "symbol": "(CTO)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfac77a24e52b463ba9857d6b758ba41ae20e31ff",
@@ -35846,7 +35837,7 @@ var background = (function() {
       "name": "LSD Coin",
       "symbol": "(LSD)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x42069f39c71816cea208451598425b492dd2b380",
@@ -35854,7 +35845,7 @@ var background = (function() {
       "name": "Goompy",
       "symbol": "(GOOMPY)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x6D0F5149c502faf215C89ab306ec3E50b15e2892",
@@ -35862,7 +35853,7 @@ var background = (function() {
       "name": "Portion Token",
       "symbol": "(PRT)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xB8BAa0e4287890a5F79863aB62b7F175ceCbD433",
@@ -35870,7 +35861,7 @@ var background = (function() {
       "name": "Swerve DAO Token",
       "symbol": "(SWRV)",
       "priceUsd": "0.0015",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1a6658f40e51b372e593b7d2144c1402d5cf33e8",
@@ -35878,7 +35869,7 @@ var background = (function() {
       "name": "PUBLX",
       "symbol": "(PUBLX)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf1F508c7C9f0d1b15a76fbA564eEf2d956220cf7",
@@ -35886,7 +35877,7 @@ var background = (function() {
       "name": "Pepedex",
       "symbol": "(PPDEX)",
       "priceUsd": "0.0495",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2eDf094dB69d6Dcd487f1B3dB9febE2eeC0dd4c5",
@@ -35894,7 +35885,7 @@ var background = (function() {
       "name": "ZeroSwapToken",
       "symbol": "(ZEE)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x147faf8de9d8d8daae129b187f0d02d819126750",
@@ -35902,7 +35893,7 @@ var background = (function() {
       "name": "GeoDB Coin",
       "symbol": "(GEO)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xFd03723a9A3AbE0562451496a9a394D2C4bad4ab",
@@ -35910,7 +35901,7 @@ var background = (function() {
       "name": "DYAD Stable",
       "symbol": "(DYAD)",
       "priceUsd": "1.65",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xea3983fc6d0fbbc41fb6f6091f68f3e08894dc06",
@@ -35918,7 +35909,7 @@ var background = (function() {
       "name": "Unido",
       "symbol": "(UDO)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xaDD353fb2e2c563383FF3272a500f3e7134DAfe4",
@@ -35926,7 +35917,7 @@ var background = (function() {
       "name": "Tuna Chain",
       "symbol": "(TUNA)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xE90CE7764d8401d19ed3733a211bd3b06c631Bc0",
@@ -35934,7 +35925,7 @@ var background = (function() {
       "name": "The Other Party",
       "symbol": "(POD)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc47db7535b063a494f3619317b7633041737c8e9",
@@ -35942,7 +35933,7 @@ var background = (function() {
       "name": "Shiba Wing",
       "symbol": "(WING)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5f8b6827ec4c0de4787e19c30d9eda1e264a7858",
@@ -35950,7 +35941,7 @@ var background = (function() {
       "name": "Cryptify",
       "symbol": "(CRYPT)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5981e98440e41fa993b26912b080922b8ed023c3",
@@ -35958,7 +35949,7 @@ var background = (function() {
       "name": "Smiling Dolphin",
       "symbol": "(MIHARU)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xea1ea0972fa092dd463f2968f9bb51cc4c981d71",
@@ -35966,7 +35957,7 @@ var background = (function() {
       "name": "Modefi",
       "symbol": "(MOD)",
       "priceUsd": "0.0016",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcbfef8fdd706cde6f208460f2bf39aa9c785f05d",
@@ -35974,7 +35965,7 @@ var background = (function() {
       "name": "Kine Governance Token",
       "symbol": "(KINE)",
       "priceUsd": "0.0013",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4730fb1463a6f1f44aeb45f6c5c422427f37f4d0",
@@ -35982,7 +35973,7 @@ var background = (function() {
       "name": "The 4th Pillar Token",
       "symbol": "(FOUR)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x92868a5255c628da08f550a858a802f5351c5223",
@@ -35990,7 +35981,7 @@ var background = (function() {
       "name": "Cross-Chain Bridge Token",
       "symbol": "(BRIDGE)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2025bf4e0c1117685b1bf2ea2be56c7deb11bc99",
@@ -35998,7 +35989,7 @@ var background = (function() {
       "name": "Robie",
       "symbol": "(Robie)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xCA7Af58da871736994Ce360f51eC6cd28351A3Df",
@@ -36006,7 +35997,7 @@ var background = (function() {
       "name": "GATSBY",
       "symbol": "(GATSBY)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe516d78d784c77d479977be58905b3f2b1111126",
@@ -36014,7 +36005,7 @@ var background = (function() {
       "name": "BitSpawn Token",
       "symbol": "(SPWN)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x66186008C1050627F979d464eABb258860563dbE",
@@ -36022,7 +36013,7 @@ var background = (function() {
       "name": "MediShares",
       "symbol": "(MDS)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xbf52f2ab39e26e0951d2a02b49b7702abe30406a",
@@ -36030,7 +36021,7 @@ var background = (function() {
       "name": "ODEM Token",
       "symbol": "(ODEM)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x515d7E9D75E2b76DB60F8a051Cd890eBa23286Bc",
@@ -36038,7 +36029,7 @@ var background = (function() {
       "name": "Governor",
       "symbol": "(GDAO)",
       "priceUsd": "0.0084",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf1bb41f9ed87e6c7e1f70e921b7b4bee1df7ae9c",
@@ -36046,7 +36037,7 @@ var background = (function() {
       "name": "Dogcoin",
       "symbol": "(DCOIN)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x20e7125677311fca903a8897042b9983f22ea295",
@@ -36054,7 +36045,7 @@ var background = (function() {
       "name": "FreewayToken",
       "symbol": "(FWT)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0c572544a4ee47904d54aaa6a970af96b6f00e1b",
@@ -36062,7 +36053,7 @@ var background = (function() {
       "name": "Wasder Token",
       "symbol": "(WAS)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x77791a1f85B8c67F17C43bA4a324f9BcD6E83113",
@@ -36070,7 +36061,7 @@ var background = (function() {
       "name": "WAGMI",
       "symbol": "(WAGMI)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9b25889c493ae6df34ceef1ecb10d77c1ba73318",
@@ -36078,7 +36069,7 @@ var background = (function() {
       "name": "MEAN",
       "symbol": "(MEAN)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x93dfaf57d986b9ca77df9376c50878e013d9c7c8",
@@ -36086,7 +36077,7 @@ var background = (function() {
       "name": "RARE.UNIQUE",
       "symbol": "(RARE)",
       "priceUsd": "0.0097",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x68d009f251ff3a271477f77acb704c3b0f32a0c0",
@@ -36094,7 +36085,7 @@ var background = (function() {
       "name": "Chad",
       "symbol": "(CHAD)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd8f1460044925d2d5c723c7054cd9247027415b7",
@@ -36102,7 +36093,7 @@ var background = (function() {
       "name": "SAIL Token",
       "symbol": "(SAIL)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xea38eaa3c86c8f9b751533ba2e562deb9acded40",
@@ -36110,7 +36101,7 @@ var background = (function() {
       "name": "Fuel Token",
       "symbol": "(FUEL)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x594dd710e3bef17cb0585ffb863e0fc9e0f257ab",
@@ -36118,7 +36109,7 @@ var background = (function() {
       "name": "The America Party",
       "symbol": "(TAP)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x6953f27db0701e22616e701dba91acc2e4b6deca",
@@ -36126,7 +36117,7 @@ var background = (function() {
       "name": "Starbot",
       "symbol": "(STAR)",
       "priceUsd": "0.0032",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xeda8b016efa8b1161208cf041cd86972eee0f31e",
@@ -36134,7 +36125,7 @@ var background = (function() {
       "name": "I HOUSE TOKEN",
       "symbol": "(IHT)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xeda8b016efa8b1161208cf041cd86972eee0f31e",
@@ -36142,7 +36133,7 @@ var background = (function() {
       "name": "I HOUSE TOKEN",
       "symbol": "(IHT)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4c6ec08cf3fc987c6c4beb03184d335a2dfc4042",
@@ -36150,7 +36141,7 @@ var background = (function() {
       "name": "Paint",
       "symbol": "(PAINT)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x875773784Af8135eA0ef43b5a374AaD105c5D39e",
@@ -36158,7 +36149,7 @@ var background = (function() {
       "name": "Idle",
       "symbol": "(IDLE)",
       "priceUsd": "0.0027",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc12d099be31567add4e4e4d0d45691c3f58f5663",
@@ -36166,7 +36157,7 @@ var background = (function() {
       "name": "Auctus",
       "symbol": "(AUC)",
       "priceUsd": "0.0007",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x03806ce5ef69bd9780edfb04c29da1f23db96294",
@@ -36174,7 +36165,7 @@ var background = (function() {
       "name": "TESLA",
       "symbol": "(TSL)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x42069e779838929495ed0152ffc27145ce5c7f98",
@@ -36182,7 +36173,7 @@ var background = (function() {
       "name": "Spurdo",
       "symbol": "(SPURDO)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x425087bf4969f45818c225ae30f8560ce518582e",
@@ -36190,7 +36181,7 @@ var background = (function() {
       "name": "lifedog",
       "symbol": "(LFDOG)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2008e3057bd734e10ad13c9eae45ff132abc1722",
@@ -36198,7 +36189,7 @@ var background = (function() {
       "name": "Zebi Coin",
       "symbol": "(ZCO)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x6715515f5aa98e8bd3624922e1ba91e6f5fc4402",
@@ -36206,7 +36197,7 @@ var background = (function() {
       "name": "SSNC",
       "symbol": "(SSNC)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x298d492e8c1d909d3f63bc4a36c66c64acb3d695",
@@ -36214,7 +36205,7 @@ var background = (function() {
       "name": "PolkaBridge",
       "symbol": "(PBR)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1f7e5118521b550bb1a9b435727c003eb033fc51",
@@ -36222,7 +36213,7 @@ var background = (function() {
       "name": "Angola Coin",
       "symbol": "(AGLA)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x03dde9e5bb31ee40a471476e2fccf75c67921062",
@@ -36230,7 +36221,7 @@ var background = (function() {
       "name": "EML Token",
       "symbol": "(EML)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4604151d4c98d1eea200b0d6bffb79a2613182aa",
@@ -36238,7 +36229,7 @@ var background = (function() {
       "name": "Uno",
       "symbol": "(UNO)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x17c5ac827ec8c4ec55b6e572f6d22c151c302c2f",
@@ -36246,7 +36237,7 @@ var background = (function() {
       "name": "Dogenarii coin",
       "symbol": "(DOGENARII)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xf8e57ac2730d3088d98b79209739b0d5ba085a03",
@@ -36254,7 +36245,7 @@ var background = (function() {
       "name": "Optopia AI",
       "symbol": "(OPAI)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe60779cc1b2c1d0580611c526a8df0e3f870ec48",
@@ -36262,7 +36253,7 @@ var background = (function() {
       "name": "unshETHing_Token",
       "symbol": "(USH)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xeb2f5A4e1441dF330670Dc7B0cf4eaC0f7ab5fa5",
@@ -36270,7 +36261,7 @@ var background = (function() {
       "name": "hiFRIENDS",
       "symbol": "(hiFRIENDS)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfa05A73FfE78ef8f1a739473e462c54bae6567D9",
@@ -36278,7 +36269,7 @@ var background = (function() {
       "name": "Lunyr",
       "symbol": "(LUN)",
       "priceUsd": "0.0078",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0A913beaD80F321E7Ac35285Ee10d9d922659cB7",
@@ -36286,7 +36277,7 @@ var background = (function() {
       "name": "DOS Network Token",
       "symbol": "(DOS)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xed61755893418c11a0e1c3137147f93b956cb5c4",
@@ -36294,7 +36285,7 @@ var background = (function() {
       "name": "MOOD AI",
       "symbol": "(MOOD)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x07e3c70653548b04f0a75970c1f81b4cbbfb606f",
@@ -36302,7 +36293,7 @@ var background = (function() {
       "name": "Delta",
       "symbol": "(DLT)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xea7cc765ebc94c4805e3bff28d7e4ae48d06468a",
@@ -36310,7 +36301,7 @@ var background = (function() {
       "name": "NearPAD Token",
       "symbol": "(PAD)",
       "priceUsd": "0.0006",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xDF347911910b6c9A4286bA8E2EE5ea4a39eB2134",
@@ -36318,7 +36309,7 @@ var background = (function() {
       "name": "BOB Token",
       "symbol": "(BOB)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0cdf9acd87e940837ff21bb40c9fd55f68bba059",
@@ -36326,7 +36317,7 @@ var background = (function() {
       "name": "Public Mint",
       "symbol": "(MINT)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6c38f26EaeE4E1Bdf7d2B4D42467b7a8A6082F5a",
@@ -36334,7 +36325,7 @@ var background = (function() {
       "name": "ShiroNeko",
       "symbol": "(SHIRO)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x3ada3bf9a5c5c59523d6193381c0d14787070e54",
@@ -36342,7 +36333,7 @@ var background = (function() {
       "name": "Neva Network",
       "symbol": "(NEVA)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x896C767371e2d2255f1C33301D29E5577A7Aca11",
@@ -36350,7 +36341,7 @@ var background = (function() {
       "name": "Bulladotfun",
       "symbol": "(BULLA)",
       "priceUsd": "0.0011",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xEE06A81a695750E71a662B51066F2c74CF4478a0",
@@ -36358,7 +36349,7 @@ var background = (function() {
       "name": "decentral.games",
       "symbol": "(DG)",
       "priceUsd": "0.6413",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x95Ad53E32942C0cF9fD60208964782aF8BeDb709",
@@ -36366,7 +36357,7 @@ var background = (function() {
       "name": "Kuma",
       "symbol": "(KUMA)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x28b06cc07090bf86323b9617b6bc564db5ba4c4d",
@@ -36374,7 +36365,7 @@ var background = (function() {
       "name": "SurfBoard",
       "symbol": "(BOARD)",
       "priceUsd": "0.0009",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x63f584fa56e60e4d0fe8802b27c7e6e3b33e007f",
@@ -36382,7 +36373,7 @@ var background = (function() {
       "name": "ContentBox Token",
       "symbol": "(BOX)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xC0Eb85285d83217CD7c891702bcbC0FC401E2D9D",
@@ -36390,7 +36381,7 @@ var background = (function() {
       "name": "Hiveterminal Token",
       "symbol": "(HVN)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xC5bA042BF8832999b17c9036E8212f49DCE0501A",
@@ -36398,7 +36389,7 @@ var background = (function() {
       "name": "YOUR AI",
       "symbol": "(YOURAI)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe2353069f71a27bBbe66eEabfF05dE109c7d5E19",
@@ -36406,7 +36397,7 @@ var background = (function() {
       "name": "Bonsai3",
       "symbol": "(SEED)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2800144a491136d025b8dab17b11df2aa4e700ea",
@@ -36414,7 +36405,7 @@ var background = (function() {
       "name": "Abuwtiyuw",
       "symbol": "(ABU)",
       "priceUsd": "0.0191",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6ec8a24cabdc339a06a172f8223ea557055adaa5",
@@ -36422,7 +36413,7 @@ var background = (function() {
       "name": "Genaro X",
       "symbol": "(GNX)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x525536D71848f21B66da0d239546C50ee4c1A358",
@@ -36430,7 +36421,7 @@ var background = (function() {
       "name": "Crypto Task Force",
       "symbol": "(CTF)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x9b110Fda4E20DB18Ad7052f8468a455de7449eb6",
@@ -36438,7 +36429,7 @@ var background = (function() {
       "name": "Calvaria: Duels of Eternity",
       "symbol": "(RIA)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xed61d3e74e0dcd2d73dbd46ebb1bb19ba93bc482",
@@ -36446,7 +36437,7 @@ var background = (function() {
       "name": "Arbion AI",
       "symbol": "(ARAI)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9b79ea20a8258649401f8C58973281081D905b9F",
@@ -36454,7 +36445,7 @@ var background = (function() {
       "name": "Network3",
       "symbol": "(N3)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x286F851b049CcCE1419e09b6468dC3297F86A703",
@@ -36462,7 +36453,7 @@ var background = (function() {
       "name": "hiSEALS",
       "symbol": "(hiSEALS)",
       "priceUsd": "0.0006",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3405a1bd46b85c5c029483fbecf2f3e611026e45",
@@ -36470,7 +36461,7 @@ var background = (function() {
       "name": "WOWswap",
       "symbol": "(WOW)",
       "priceUsd": "0.0263",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3E66C9A569efcF704391B54Fd1eeBd8ca0556960",
@@ -36478,7 +36469,7 @@ var background = (function() {
       "name": "Fu Bao",
       "symbol": "(FUBAO)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6522f491Df42651cf5E6636B7261Adaa096d095F",
@@ -36486,7 +36477,7 @@ var background = (function() {
       "name": "Asap Sniper Bot",
       "symbol": "(ASAP)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5ff46696d6e4896137acb1628b06e28c10ee9634",
@@ -36494,7 +36485,7 @@ var background = (function() {
       "name": "Janny",
       "symbol": "(JANNY)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x3e34eabF5858a126cb583107E643080cEE20cA64",
@@ -36502,7 +36493,7 @@ var background = (function() {
       "name": "Linq",
       "symbol": "(LINQ)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xfe4ee5ea324cda81fef5973f3cfc0a213879f2b2",
@@ -36510,7 +36501,7 @@ var background = (function() {
       "name": "Meow",
       "symbol": "(MEOW)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd166b7D9824cc5359360B47389AbA9341cE12619",
@@ -36518,7 +36509,7 @@ var background = (function() {
       "name": "PhenX",
       "symbol": "(PNX)",
       "priceUsd": "0.0165",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x01aaC2b594F7bdBeC740F0F1AA22910EbB4B74Ab",
@@ -36526,7 +36517,7 @@ var background = (function() {
       "name": "Unio Coin",
       "symbol": "(UNIO)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x50dd9ce3e599c3209582f0429d6896ecc1dae732",
@@ -36534,7 +36525,7 @@ var background = (function() {
       "name": "uiui",
       "symbol": "(UI)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x36905fc93280f52362a1cbab151f25dc46742fb5",
@@ -36542,7 +36533,7 @@ var background = (function() {
       "name": "BTOCoin",
       "symbol": "(BTO)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3a92bd396aef82af98ebc0aa9030d25a23b11c6b",
@@ -36550,7 +36541,7 @@ var background = (function() {
       "name": "Tokenbox",
       "symbol": "(TBX)",
       "priceUsd": "0.0014",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5e7f20e72c21f6d0bf0a2814fd4164176401cf8e",
@@ -36558,7 +36549,7 @@ var background = (function() {
       "name": "Demeter",
       "symbol": "(DEO)",
       "priceUsd": "0.0026",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6d3f7af0ba8003a2de0335bccd957921380b2d9e",
@@ -36566,7 +36557,7 @@ var background = (function() {
       "name": "LimoncelloAI",
       "symbol": "(LIMON)",
       "priceUsd": "0.0016",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x41a3dba3d677e573636ba691a70ff2d606c29666",
@@ -36574,7 +36565,7 @@ var background = (function() {
       "name": "GoBlank Token",
       "symbol": "(BLANK)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0f6d4d4643A514132F84F4a270946dB3c7Cb701C",
@@ -36582,7 +36573,7 @@ var background = (function() {
       "name": "Lovely Finance",
       "symbol": "(LOVELY)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7f3edcdd180dbe4819bd98fee8929b5cedb3adeb",
@@ -36590,7 +36581,7 @@ var background = (function() {
       "name": "xToken",
       "symbol": "(XTK)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xbcc711e8ed39b3ca38364f4135571c9877155875",
@@ -36598,7 +36589,7 @@ var background = (function() {
       "name": "VIRTUE FINANCE",
       "symbol": "(VIRTUE)",
       "priceUsd": "0.0196",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd6F8AB9b0F0a06a87ec2599C97E8B867b0Fa7814",
@@ -36606,7 +36597,7 @@ var background = (function() {
       "name": "Dat Boi",
       "symbol": "(DATBOI)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x41dbecc1cdc5517c6f76f6a6e836adbee2754de3",
@@ -36614,7 +36605,7 @@ var background = (function() {
       "name": "MedToken",
       "symbol": "(MTN)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x871B7c4ec80caCE3372016c30Be62d8bc28bF65B",
@@ -36622,7 +36613,7 @@ var background = (function() {
       "name": "Project AEON",
       "symbol": "(AEON)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x106538cc16f938776c7c180186975bca23875287",
@@ -36630,7 +36621,7 @@ var background = (function() {
       "name": "BASv2",
       "symbol": "(BASv2)",
       "priceUsd": "0.0372",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1f8a626883d7724dbd59ef51cbd4bf1cf2016d13",
@@ -36638,7 +36629,7 @@ var background = (function() {
       "name": "Jigstack",
       "symbol": "(STAK)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8727c112c712c4a03371ac87a74dd6ab104af768",
@@ -36646,7 +36637,7 @@ var background = (function() {
       "name": "Jetcoin",
       "symbol": "(JET)",
       "priceUsd": "0.0012",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc834fa996fa3bec7aad3693af486ae53d8aa8b50",
@@ -36654,7 +36645,7 @@ var background = (function() {
       "name": "Convergence",
       "symbol": "(CONV)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0fd67b4ceb9b607ef206904ec73459c4880132c9",
@@ -36662,7 +36653,7 @@ var background = (function() {
       "name": "ShoeFy",
       "symbol": "(SHOE)",
       "priceUsd": "0.0011",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd49ff13661451313ca1553fd6954bd1d9b6e02b9",
@@ -36670,7 +36661,7 @@ var background = (function() {
       "name": "ElectrifyAsia",
       "symbol": "(ELEC)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2893A91B29b80aB62dEfFFF6Eb135f32DDA8e1D3",
@@ -36678,7 +36669,7 @@ var background = (function() {
       "name": "FORTIFY AI",
       "symbol": "(FAI)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9c2dc0c3cc2badde84b0025cf4df1c5af288d835",
@@ -36686,7 +36677,7 @@ var background = (function() {
       "name": "COR Token",
       "symbol": "(COR)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa1b014878d47c0836ed79163ddec55985adb7023",
@@ -36694,7 +36685,7 @@ var background = (function() {
       "name": "Dog Food Token",
       "symbol": "(OISHII)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xed2d13a70acbd61074fc56bd0d0845e35f793e5e",
@@ -36702,7 +36693,7 @@ var background = (function() {
       "name": "Planet Mojo",
       "symbol": "(MOJO)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd7075f79df19c279ba5a9eb04a00474c43a3d73e",
@@ -36710,7 +36701,7 @@ var background = (function() {
       "name": "Daifuku",
       "symbol": "(Daifuku)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x456fF1fbB87Ec74165a11460F9D1864775Dc227A",
@@ -36718,7 +36709,7 @@ var background = (function() {
       "name": "MOX AI",
       "symbol": "(MOXI)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x284C0A369613a83080CebDBf253e596A7fC7594C",
@@ -36726,7 +36717,7 @@ var background = (function() {
       "name": "Noob",
       "symbol": "(NOOB)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0e0989b1f9b8a38983c2ba8053269ca62ec9b195",
@@ -36734,7 +36725,7 @@ var background = (function() {
       "name": "Po.et",
       "symbol": "(POE)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x3757232b55e60da4a8793183ac030cfce4c3865d",
@@ -36742,7 +36733,7 @@ var background = (function() {
       "name": "YDragon",
       "symbol": "(YDR)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5d3a4F62124498092Ce665f865E0b38fF6F5FbEa",
@@ -36750,7 +36741,7 @@ var background = (function() {
       "name": "IDEAOLOGY",
       "symbol": "(IDEA)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcB8fb2438A805664cD8c3e640b85AC473DA5BE87",
@@ -36758,7 +36749,7 @@ var background = (function() {
       "name": "ClinTex CTI",
       "symbol": "(CTI)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2bba3cf6de6058cc1b4457ce00deb359e2703d7f",
@@ -36766,7 +36757,7 @@ var background = (function() {
       "name": "HashCoin",
       "symbol": "(HSC)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x30f271C9E86D2B7d00a6376Cd96A1cFBD5F0b9b3",
@@ -36774,7 +36765,7 @@ var background = (function() {
       "name": "Decentr",
       "symbol": "(DEC)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2E0E7DD22ad56705237A59759918E20267B111f2",
@@ -36782,7 +36773,7 @@ var background = (function() {
       "name": "SprotoStrategy",
       "symbol": "(SPRSTR)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0f79dff082b6f4324528f5ded2d6b8aa6d576277",
@@ -36790,7 +36781,7 @@ var background = (function() {
       "name": "Uncle Sam",
       "symbol": "(USAM)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x3e70f6806171873d17d4bfc984a6f9d20f5a9018",
@@ -36798,7 +36789,7 @@ var background = (function() {
       "name": "BrianArmstrongTrumpYellenGTA6",
       "symbol": "(COIN)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3136ef851592acf49ca4c825131e364170fa32b3",
@@ -36806,7 +36797,7 @@ var background = (function() {
       "name": "CoinFi",
       "symbol": "(COFI)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x30b593f8c3ab37615359B4E0E6df2e06d55bB55d",
@@ -36814,7 +36805,7 @@ var background = (function() {
       "name": "FXDX",
       "symbol": "(FXDX)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x41c21693e60fc1a5dbb7c50e54e7a6016aa44c99",
@@ -36822,7 +36813,7 @@ var background = (function() {
       "name": "SIMP",
       "symbol": "(SIMP)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3ef389f264e07fff3106a3926f2a166d1393086f",
@@ -36830,7 +36821,7 @@ var background = (function() {
       "name": "Sator (Wormhole)",
       "symbol": "(SAO)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xb4FBed161bEbcb37afB1Cb4a6F7cA18b977cCB25",
@@ -36838,7 +36829,7 @@ var background = (function() {
       "name": "DOGEswap",
       "symbol": "(DOGES)",
       "priceUsd": "0.8511",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8E0B3E3Cb4468B6aa07a64E69DEb72aeA8eddC6F",
@@ -36846,7 +36837,7 @@ var background = (function() {
       "name": "OpenAI Dog",
       "symbol": "(SANJI)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xC18B4C1e0b4d4d0F1e9627F25399F5073079Ac3D",
@@ -36854,7 +36845,7 @@ var background = (function() {
       "name": "BoohToken",
       "symbol": "(BOOH)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc4170fd71ECed3C80baDca77f4e12E8AaC1e3436",
@@ -36862,7 +36853,7 @@ var background = (function() {
       "name": "KmonCoin",
       "symbol": "(KMON)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf59c6767dfb5aa9e908cb8d1831d02e53312e8ff",
@@ -36870,7 +36861,7 @@ var background = (function() {
       "name": "EyzoAI",
       "symbol": "(EYZ)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf7554eac0bf20d702e69d08c425e817abb976aea",
@@ -36878,7 +36869,7 @@ var background = (function() {
       "name": "Make America Healthy Again",
       "symbol": "(MAHA)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x43044f861ec040db59a7e324c40507addb673142",
@@ -36886,7 +36877,7 @@ var background = (function() {
       "name": "Cap",
       "symbol": "(CAP)",
       "priceUsd": "0.1241",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xd347514c12d6ACbBec08ceeA127bC5e57DDb2847",
@@ -36894,7 +36885,7 @@ var background = (function() {
       "name": "Aver AI",
       "symbol": "(AVER)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2232F65655C7c41D8b6c8592Da3A0E32586273ea",
@@ -36902,7 +36893,7 @@ var background = (function() {
       "name": "DREYERX",
       "symbol": "(DRX)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xbf358f7023d6fd0d11ac284eb47b877c1af635aa",
@@ -36910,7 +36901,7 @@ var background = (function() {
       "name": "ArcheriumAi",
       "symbol": "(ARCA)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7c648C00a225a15fda0b3d285D898e23d599b1fE",
@@ -36918,7 +36909,7 @@ var background = (function() {
       "name": "Wrapped Avian",
       "symbol": "(wAVN)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9155ef3f1a5b5fb43a1bbeb198cc0a7daf482679",
@@ -36926,7 +36917,7 @@ var background = (function() {
       "name": "Onyx (∑, ∆)",
       "symbol": "(ONYX)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3e9c3dc19efe4271d1a65facfca55906045f7b08",
@@ -36934,7 +36925,7 @@ var background = (function() {
       "name": "Frogs",
       "symbol": "(Frogs)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xaf1eeb83c364ad9ffeb5f97f223c1705d4810033",
@@ -36942,7 +36933,7 @@ var background = (function() {
       "name": "MoneyArk Token",
       "symbol": "(Mark)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x922e2708462c7a3d014d8344f7c4d92b27ecf332",
@@ -36950,7 +36941,7 @@ var background = (function() {
       "name": "Neuroni.AI",
       "symbol": "(NEURONI)",
       "priceUsd": "0.004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4297394c20800e8a38a619a243e9bbe7681ff24e",
@@ -36958,7 +36949,7 @@ var background = (function() {
       "name": "Hot Cross Token",
       "symbol": "(HOTCROSS)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc0e10854ab40b2e59a5519c481161a090f1162a0",
@@ -36966,7 +36957,7 @@ var background = (function() {
       "name": "Cairo",
       "symbol": "(CAIRO)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x4a8f5f96d5436e43112c2fbc6a9f70da9e4e16d4",
@@ -36974,7 +36965,7 @@ var background = (function() {
       "name": "Internxt",
       "symbol": "(INXT)",
       "priceUsd": "0.0094",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x7C19ccadb685b873Bc7b99cD7308C00A9B9Bae7c",
@@ -36982,7 +36973,7 @@ var background = (function() {
       "name": "SafuLauncher",
       "symbol": "(SAFU)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9157e4b8b6b3b83297a6a7ecf2cdb486542c5136",
@@ -36990,7 +36981,7 @@ var background = (function() {
       "name": "Silensio",
       "symbol": "(SILEN)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x3B24ED67481A80609AF2F8913A45Da2049547CfD",
@@ -36998,7 +36989,7 @@ var background = (function() {
       "name": "Nodez",
       "symbol": "(NODE)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6dde4ffd6db302bc9a46850f61399e082f6c2122",
@@ -37006,7 +36997,7 @@ var background = (function() {
       "name": "inheritance Art",
       "symbol": "(iAI)",
       "priceUsd": "0.0137",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1580bfe88F772116FD59b042189746aF8F78F00D",
@@ -37014,7 +37005,7 @@ var background = (function() {
       "name": "Degen.Food",
       "symbol": "(DEGEN)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xC135A4bBf0D5005f4dB3b79B84e8861d22003752",
@@ -37022,7 +37013,7 @@ var background = (function() {
       "name": "Titan",
       "symbol": "(TITAN)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x5086bf358635b81d8c47c66d1c8b9e567db70c72",
@@ -37030,7 +37021,7 @@ var background = (function() {
       "name": "Re Protocol Deposit Token",
       "symbol": "(reUSD)",
       "priceUsd": "1.038",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xaa509b02b71782645d2b124e3b073c9ae5f971f5",
@@ -37038,7 +37029,7 @@ var background = (function() {
       "name": "Trackius.ai",
       "symbol": "(TKUS)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x2f65c4c067a9d65875ba60b078ac7c17d522fcca",
@@ -37046,7 +37037,7 @@ var background = (function() {
       "name": "TaxSolutions AI",
       "symbol": "(TSAI)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x9b9647431632af44be02ddd22477ed94d14aacaa",
@@ -37054,7 +37045,7 @@ var background = (function() {
       "name": "KOK Coin",
       "symbol": "(KOK)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4b41a481a7a3e0396751aa49bee970b842fdaede",
@@ -37062,7 +37053,7 @@ var background = (function() {
       "name": "KYRA",
       "symbol": "(KYRA)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xD3C68968137317a57a9bAbeacC7707Ec433548B4",
@@ -37070,7 +37061,7 @@ var background = (function() {
       "name": "Phavercoin",
       "symbol": "(SOCIAL)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa2b8e02ce95B54362F8DB7273015478dD725d7e7",
@@ -37078,7 +37069,7 @@ var background = (function() {
       "name": "MEME CUP",
       "symbol": "(MEMECUP)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x624d520bab2e4ad83935fa503fb130614374e850",
@@ -37086,7 +37077,7 @@ var background = (function() {
       "name": "smartshare token",
       "symbol": "(SSP)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 4
     },
     {
       "id": "0xbf776e4fca664d791c4ee3a71e2722990e003283",
@@ -37094,7 +37085,7 @@ var background = (function() {
       "name": "SMTYToken",
       "symbol": "(SMTY)",
       "priceUsd": "0.0018",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x001823D353A2D71AD744599390cBB2f8240aFda9",
@@ -37102,7 +37093,7 @@ var background = (function() {
       "name": "cherrypicksAI",
       "symbol": "(CHERRY)",
       "priceUsd": "0.0011",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8185bc4757572da2a610f887561c32298f1a5748",
@@ -37110,7 +37101,7 @@ var background = (function() {
       "name": "Aluna",
       "symbol": "(ALN)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6b5204B0Be36771253Cc38e88012E02B752f0f36",
@@ -37118,7 +37109,7 @@ var background = (function() {
       "name": "Zunami Token",
       "symbol": "(ZUN)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xDc300854B0EF52650057158E8a33AFE703525539",
@@ -37126,7 +37117,7 @@ var background = (function() {
       "name": "Bet More",
       "symbol": "(BMR)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x8a40c222996f9f3431f63bf80244c36822060f12",
@@ -37134,7 +37125,7 @@ var background = (function() {
       "name": "Finxflo",
       "symbol": "(FXF)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x48129b305A94D68cE4773CA1F0b55782ac735eAc",
@@ -37142,7 +37133,7 @@ var background = (function() {
       "name": "Sudo Labs",
       "symbol": "(SUDO)",
       "priceUsd": "0.0085",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x26a604DFFE3ddaB3BEE816097F81d3C4a2A4CF97",
@@ -37150,7 +37141,7 @@ var background = (function() {
       "name": "CorionX utility token",
       "symbol": "(CORX)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x2e95cea14dd384429eb3c4331b776c4cfbb6fcd9",
@@ -37158,7 +37149,7 @@ var background = (function() {
       "name": "Throne",
       "symbol": "(THN)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x340d7adda2a709e488faf443612ca69eac063a80",
@@ -37166,7 +37157,7 @@ var background = (function() {
       "name": "wenlambo",
       "symbol": "(wenlambo)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1DE5e000C41C8d35b9f1f4985C23988f05831057",
@@ -37174,7 +37165,7 @@ var background = (function() {
       "name": "BonFi",
       "symbol": "(BNF)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf2c5780e2DDA407781c0C5ECCC9320D5988eA0A6",
@@ -37182,7 +37173,7 @@ var background = (function() {
       "name": "Decentra Ecosystem",
       "symbol": "(DCE)",
       "priceUsd": "0.0078",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x8be8B0DDe627dD6be9A4b7fCADd04899aabDB2B1",
@@ -37190,7 +37181,7 @@ var background = (function() {
       "name": "Rand Token",
       "symbol": "(RND)",
       "priceUsd": "0.0013",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x142F4330Ab3edA738CB373791c2e99cC325BED20",
@@ -37198,7 +37189,7 @@ var background = (function() {
       "name": "Secured On Blockchain",
       "symbol": "(SOB)",
       "priceUsd": "0.0077",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x5de597849cf72c72f073e9085bdd0dadd8e6c199",
@@ -37206,7 +37197,7 @@ var background = (function() {
       "name": "FBX Token",
       "symbol": "(FBX)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7995ab36bb307afa6a683c24a25d90dc1ea83566",
@@ -37214,7 +37205,7 @@ var background = (function() {
       "name": "HitchainCoin",
       "symbol": "(HIT)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0xca0e7269600d353f70b14ad118a49575455c0f2f",
@@ -37222,7 +37213,7 @@ var background = (function() {
       "name": "AMLT",
       "symbol": "(AMLT)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xa350da05405cc204e551c4eed19c3039646528d5",
@@ -37230,7 +37221,7 @@ var background = (function() {
       "name": "Blocksport Token",
       "symbol": "(BSPT)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5218E472cFCFE0b64A064F055B43b4cdC9EfD3A6",
@@ -37238,7 +37229,7 @@ var background = (function() {
       "name": "UnFederalReserveToken",
       "symbol": "(eRSDL)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xE8B1e79D937c648Ce1fE96e6739ddb2714058a18",
@@ -37246,7 +37237,7 @@ var background = (function() {
       "name": "ColonizeMars",
       "symbol": "(GTM)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x31b2c59d760058cfe57e59472e7542f776d987fb",
@@ -37254,7 +37245,7 @@ var background = (function() {
       "name": "EDEN",
       "symbol": "(EDEN)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x14da7b27b2e0fedefe0a664118b0c9bc68e2e9af",
@@ -37262,7 +37253,7 @@ var background = (function() {
       "name": "Blockchain Cuties Universe Governance Token",
       "symbol": "(BCUG)",
       "priceUsd": "0.0106",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x59e9261255644c411afdd00bd89162d09d862e38",
@@ -37270,7 +37261,7 @@ var background = (function() {
       "name": "ETHA",
       "symbol": "(ETHA)",
       "priceUsd": "0.0008",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x32c1b3c43317cba8185d65227a54ae416dacc338",
@@ -37278,7 +37269,7 @@ var background = (function() {
       "name": "Vaultec",
       "symbol": "(VLT)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x83984d6142934bb535793a82adb0a46ef0f66b6d",
@@ -37286,7 +37277,7 @@ var background = (function() {
       "name": "REMME",
       "symbol": "(REM)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 4
     },
     {
       "id": "0x7fa7df4996ac59f398476892cfb195ed38543520",
@@ -37294,7 +37285,7 @@ var background = (function() {
       "name": "WAGYUSWAP.app",
       "symbol": "(WAG)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc7bba5b765581efb2cdd2679db5bea9ee79b201f",
@@ -37302,7 +37293,7 @@ var background = (function() {
       "name": "Gems",
       "symbol": "(GEM)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4168BbC34BaEa34e55721809911bcA5baAEF6ba6",
@@ -37310,7 +37301,7 @@ var background = (function() {
       "name": "CEREAL",
       "symbol": "(CEP)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9fda7ceec4c18008096c2fe2b85f05dc300f94d0",
@@ -37318,7 +37309,7 @@ var background = (function() {
       "name": "PolyGaj Token",
       "symbol": "(GAJ)",
       "priceUsd": "0.0034",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xee1edd77f16b7867e026a4d32ef45dac852da61f",
@@ -37326,7 +37317,7 @@ var background = (function() {
       "name": "LunaFi",
       "symbol": "(LFI)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf90924B4064D88fdf9189D6FfD737ED85C01B9B7",
@@ -37334,7 +37325,7 @@ var background = (function() {
       "name": "GameFinity",
       "symbol": "(GFN)",
       "priceUsd": "0.0065",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x149d8290f653deb8e34c037d239d3d8eee9de5ad",
@@ -37342,7 +37333,7 @@ var background = (function() {
       "name": "KING",
       "symbol": "(KING)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xec12e2d7acd850fe3953d1dbf860f523914654a7",
@@ -37350,7 +37341,7 @@ var background = (function() {
       "name": "Mirada AI",
       "symbol": "(MIRX)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5C2d8B2c6c0289aa514F42E0b5423F20b99177AC",
@@ -37358,7 +37349,7 @@ var background = (function() {
       "name": "MegaOnEth",
       "symbol": "(Mega)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x3b21418081528845a6df4e970bd2185545b712ba",
@@ -37366,7 +37357,7 @@ var background = (function() {
       "name": "CHI",
       "symbol": "(CHI)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x16594930D16f3970e1a4317c6016555cb2e7b7Fc",
@@ -37374,7 +37365,7 @@ var background = (function() {
       "name": "TokenBot",
       "symbol": "(TKB)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x786F4782d1A5c602Ea30Bc4A95154110B9e231ea",
@@ -37382,7 +37373,7 @@ var background = (function() {
       "name": "ShezmuBTC",
       "symbol": "(ShezBTC)",
       "priceUsd": "122,886.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x188fb5f5ae5bbe4154d5778f2bbb2fb985c94d25",
@@ -37390,7 +37381,7 @@ var background = (function() {
       "name": "OpenBlox Token",
       "symbol": "(OBX)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xBEEF01060047522408756E0000A90ce195A70000",
@@ -37398,7 +37389,7 @@ var background = (function() {
       "name": "Aperture",
       "symbol": "(APTR)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 6
     },
     {
       "id": "0x3d162937217758225776937d713ffb2f81a0c147",
@@ -37406,7 +37397,7 @@ var background = (function() {
       "name": "HyperQuantum",
       "symbol": "(HQ)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0xCdeee767beD58c5325f68500115d4B722b3724EE",
@@ -37414,7 +37405,7 @@ var background = (function() {
       "name": "Carbon",
       "symbol": "(CRBN)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xaB5A80F79aB4e6C88690cA47Ced199D4093249F8",
@@ -37422,7 +37413,7 @@ var background = (function() {
       "name": "Finder AI",
       "symbol": "(FINDER)",
       "priceUsd": "0.0059",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x5900a453d0507be16fe91fef5d1edd5f8816dd20",
@@ -37430,7 +37421,7 @@ var background = (function() {
       "name": "Ditto",
       "symbol": "(DITTO)",
       "priceUsd": "0.0005",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xbc61e13ca6830fc7f035fd0e90a01cd08be6dcaa",
@@ -37438,7 +37429,7 @@ var background = (function() {
       "name": "SHOOT",
       "symbol": "(SHOOT)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x94d863173ee77439e4292284ff13fad54b3ba182",
@@ -37446,7 +37437,7 @@ var background = (function() {
       "name": "Akropolis Delphi",
       "symbol": "(ADEL)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xde7e34ad87bfc5d5906f334661110eb438af718b",
@@ -37454,7 +37445,7 @@ var background = (function() {
       "name": "OceanFund",
       "symbol": "(OF)",
       "priceUsd": "0.0049",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x42b91f1d05afea671a2da3c780eda2abf0a2a366",
@@ -37462,7 +37453,7 @@ var background = (function() {
       "name": "Mineable",
       "symbol": "(MNB)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0C7EcdB459111cd806e54ADC9Da1F4A03B43B64a",
@@ -37470,7 +37461,7 @@ var background = (function() {
       "name": "GrimGold",
       "symbol": "(GG)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9C4Cf40b5B5C3a58761683E65a87902130eB1b7C",
@@ -37478,7 +37469,7 @@ var background = (function() {
       "name": "Tate Stop",
       "symbol": "(TME)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x2c5ee6c29e933daf4def84a1b67e8a2f7daa5799",
@@ -37486,7 +37477,7 @@ var background = (function() {
       "name": "Anonium",
       "symbol": "(ANON)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x00e679ba63b509182c349f5614f0a07cdd0ce0c5",
@@ -37494,7 +37485,7 @@ var background = (function() {
       "name": "Damex Token",
       "symbol": "(DAMEX)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xdff4521ccede752314671b05bc4466f9dbcde804",
@@ -37502,7 +37493,7 @@ var background = (function() {
       "name": "HypeHUB",
       "symbol": "(HPE)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x054f76beED60AB6dBEb23502178C52d6C5dEbE40",
@@ -37510,7 +37501,7 @@ var background = (function() {
       "name": "DeFiner",
       "symbol": "(FIN)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1f7e7a030aEF0A0f600dE1350c23D30B73fC7270",
@@ -37518,7 +37509,7 @@ var background = (function() {
       "name": "Virtual Versions",
       "symbol": "(VV)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf34b1db61aca1a371fe97bad2606c9f534fb9d7d",
@@ -37526,7 +37517,7 @@ var background = (function() {
       "name": "Arbismart Token",
       "symbol": "(RBIS)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x62199b909fb8b8cf870f97bef2ce6783493c4908",
@@ -37534,7 +37525,7 @@ var background = (function() {
       "name": "pTokens BTC",
       "symbol": "(pBTC)",
       "priceUsd": "243.8719",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x86772b1409b61c639eaac9ba0acfbb6e238e5f83",
@@ -37542,7 +37533,7 @@ var background = (function() {
       "name": "Indexed",
       "symbol": "(NDX)",
       "priceUsd": "0.004",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xefb2beb3b6325855bc257bad9166bf2687c68cc1",
@@ -37550,7 +37541,7 @@ var background = (function() {
       "name": "METADECK",
       "symbol": "(MD)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xC005204856ee7035a13D8D7CdBbdc13027AFff90",
@@ -37558,7 +37549,7 @@ var background = (function() {
       "name": "MoneySwap",
       "symbol": "(MSWAP)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 0
     },
     {
       "id": "0xB8690004604b0352b3832408BA7e02Fe717e9cfD",
@@ -37566,7 +37557,7 @@ var background = (function() {
       "name": "Agently",
       "symbol": "(AGI)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x2Be8e422cb4A5A7f217a8F1b0658952a79132F28",
@@ -37574,7 +37565,7 @@ var background = (function() {
       "name": "Monkey Shit Inu",
       "symbol": "(MSI)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x7E331B55E4fbBa7Cb9C1Fc855eD0dAc2983E7798",
@@ -37582,7 +37573,7 @@ var background = (function() {
       "name": "KOI",
       "symbol": "(KOAI)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x259ce0cb3581995d40cbb03fd4badeaaba1edaff",
@@ -37590,7 +37581,7 @@ var background = (function() {
       "name": "Sphere",
       "symbol": "(SXS)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x25d29fa7cf5cd5a11102b793f1a0149546e026e4",
@@ -37598,7 +37589,7 @@ var background = (function() {
       "name": "ZON",
       "symbol": "(ZON)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x736ECc5237B31eDec6f1aB9a396FaE2416b1d96E",
@@ -37606,7 +37597,7 @@ var background = (function() {
       "name": "GASP",
       "symbol": "(GASP)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xE0396Ef787F8B0385F0e73D30Acf8b922B1761F1",
@@ -37614,7 +37605,7 @@ var background = (function() {
       "name": "OcNest AI",
       "symbol": "(OCAI)",
       "priceUsd": "0.0003",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x06576eb3b212d605b797dc15523d9dc9f4f66db4",
@@ -37622,7 +37613,7 @@ var background = (function() {
       "name": "The Crypto Prophecies",
       "symbol": "(TCP)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x05eC81610aB47A094502bAC0D7eC256f06a1c6f8",
@@ -37630,7 +37621,7 @@ var background = (function() {
       "name": "FantomStarter",
       "symbol": "(FS)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xed6bB4700Abd545575f0642Bb5EA8E0d3B24E9f3",
@@ -37638,7 +37629,7 @@ var background = (function() {
       "name": "Digital Files",
       "symbol": "(DIFI)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x96b14E64b53B9950d2a4D2292f8dc7d51a4f467A",
@@ -37646,7 +37637,7 @@ var background = (function() {
       "name": "Sport",
       "symbol": "(SPORT)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xcd1b51b87a8a7137d6421ba5a976225187a26777",
@@ -37654,7 +37645,7 @@ var background = (function() {
       "name": "LSD",
       "symbol": "(LSD)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf23114FA21AF278Fa342d980740cb8b89fC82105",
@@ -37662,7 +37653,7 @@ var background = (function() {
       "name": "Aragon Protocol",
       "symbol": "(ARG)",
       "priceUsd": "0.0024",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x943ed852dadb5c3938ecdc6883718df8142de4c8",
@@ -37670,7 +37661,7 @@ var background = (function() {
       "name": "FTI",
       "symbol": "(FTI)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb1f8302eE205bfE27514cD7185A3FC69BbbDB284",
@@ -37678,7 +37669,7 @@ var background = (function() {
       "name": "EchoLinkV8",
       "symbol": "(EKO)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xf921ae2dac5fa128dc0f6168bf153ea0943d2d43",
@@ -37686,7 +37677,7 @@ var background = (function() {
       "name": "Fire Protocol",
       "symbol": "(FIRE)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x4057db5bd9f67a566aa10e5587b1a964affc6a16",
@@ -37694,7 +37685,7 @@ var background = (function() {
       "name": "Truefeedback",
       "symbol": "(TFBX)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x5228a22e72ccc52d415ecfd199f99d0665e7733b",
@@ -37702,7 +37693,7 @@ var background = (function() {
       "name": "pTokens BTC",
       "symbol": "(pBTC)",
       "priceUsd": "244.47",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xDaab5E695bb0E8Ce8384ee56BA38fA8290618e52",
@@ -37710,7 +37701,7 @@ var background = (function() {
       "name": "Crypto Daily Token",
       "symbol": "(CRDT)",
       "priceUsd": "0.0002",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x679badc551626e01b23ceecefbc9b877ea18fc46",
@@ -37718,7 +37709,7 @@ var background = (function() {
       "name": "Ccore",
       "symbol": "(CCO)",
       "priceUsd": "0.001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xc96df921009b790dffca412375251ed1a2b75c60",
@@ -37726,7 +37717,7 @@ var background = (function() {
       "name": "Ormeus Coin",
       "symbol": "(ORME)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0xdB2F2bCCe3efa95EDA95a233aF45F3e0d4f00e2A",
@@ -37734,7 +37725,7 @@ var background = (function() {
       "name": "Aegis",
       "symbol": "(AGS)",
       "priceUsd": "0.0004",
-      "decimal": null
+      "decimal": 8
     },
     {
       "id": "0x5582a479f0c403e207d2578963ccef5d03ba636f",
@@ -37742,7 +37733,7 @@ var background = (function() {
       "name": "Salad",
       "symbol": "(SALD)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x9F9913853f749b3fE6D6D4e16a1Cc3C1656B6D51",
@@ -37750,7 +37741,7 @@ var background = (function() {
       "name": "BITTOKEN",
       "symbol": "(BITT)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x4463e6a3ded0dbe3f6e15bc8420dfc55e5fea830",
@@ -37758,7 +37749,7 @@ var background = (function() {
       "name": "TXA",
       "symbol": "(TXA)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xec681f28f4561c2a9534799aa38e0d36a83cf478",
@@ -37766,7 +37757,7 @@ var background = (function() {
       "name": "YVS.Finance",
       "symbol": "(YVS)",
       "priceUsd": "0.001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x69e8b9528CABDA89fe846C67675B5D73d463a916",
@@ -37774,7 +37765,7 @@ var background = (function() {
       "name": "OPEN Governance Token",
       "symbol": "(OPEN)",
       "priceUsd": "0.0001",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x329cf160f30d21006bcd24b67eade561e54cde4c",
@@ -37782,7 +37773,7 @@ var background = (function() {
       "name": "CareCoin",
       "symbol": "(CARE)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xaee433adebe0fbb88daa47ef0c1a513caa52ef02",
@@ -37790,7 +37781,7 @@ var background = (function() {
       "name": "PontoonToken",
       "symbol": "(TOON)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xed1273928ba97eed7b49e82c2f39d512d7591112",
@@ -37798,7 +37789,7 @@ var background = (function() {
       "name": "Nerd Token",
       "symbol": "(NERD)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xb30240d48c05a4b950c470e2d6aefc9117a50624",
@@ -37806,7 +37797,7 @@ var background = (function() {
       "name": "RubyToken",
       "symbol": "(RUBY)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x12Ed0641242e4C6c220e3ca8F616E9d5470AC99a",
@@ -37814,7 +37805,7 @@ var background = (function() {
       "name": "Earn Network",
       "symbol": "(EARN)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0xe8ff5c9c75deb346acac493c463c8950be03dfba",
@@ -37822,7 +37813,7 @@ var background = (function() {
       "name": "Vibe Coin",
       "symbol": "(VIBE)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x6c37bf4f042712c978a73e3fd56d1f5738dd7c43",
@@ -37830,7 +37821,7 @@ var background = (function() {
       "name": "Elementeum",
       "symbol": "(ELET)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x1a91B61e884Ddd93A0AA83CD6908A4bc07E6F3EB",
@@ -37838,7 +37829,7 @@ var background = (function() {
       "name": "ATHENE NETWORK",
       "symbol": "(ATN)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 9
     },
     {
       "id": "0x39013f961c378f02c2b82a6e1d31e9812786fd9d",
@@ -37846,7 +37837,7 @@ var background = (function() {
       "name": "Speed Mining Service",
       "symbol": "(SMS)",
       "priceUsd": "0.2198",
-      "decimal": null
+      "decimal": 3
     },
     {
       "id": "0x2c2f0ffbfa1b8b9c85400f1726e1bc0892e63d9f",
@@ -37854,7 +37845,7 @@ var background = (function() {
       "name": "Return Finance Lido stETH",
       "symbol": "(rfstETH)",
       "priceUsd": "0.1507",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x72896d5478ad86b14a6d4f6e7441740d4970083d",
@@ -37862,7 +37853,7 @@ var background = (function() {
       "name": "WrappedZCore",
       "symbol": "(WZCR)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     },
     {
       "id": "0x0de05f6447ab4d22c8827449ee4ba2d5c288379b",
@@ -37870,12 +37861,668 @@ var background = (function() {
       "name": "Ooki Token",
       "symbol": "(OOKI)",
       "priceUsd": "0.00",
-      "decimal": null
+      "decimal": 18
     }
   ];
   const Chains = [
-    { id: "ETH", name: "ETH", logIco: "", rpcUrl: "", baseCoin: "ETH" },
-    { id: "BSC", name: "BNB", logIco: "", rpcUrl: "", baseCoin: "BNB" }
+    {
+      "id": "0x1",
+      "baseCoin": "eth",
+      "logIco": "",
+      "name": "Ethereum",
+      "rpcUrl": "wss://ethereum-rpc.publicnode.com"
+    },
+    {
+      "id": "0x38",
+      "baseCoin": "bnb",
+      "logIco": "",
+      "name": "BSC",
+      "rpcUrl": "wss://bsc-rpc.publicnode.com"
+    },
+    {
+      "id": "0x89",
+      "baseCoin": "pol",
+      "logIco": "",
+      "name": "Polygon",
+      "rpcUrl": "wss://polygon-heimdall-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "sui-rpc",
+      "baseCoin": "sui",
+      "logIco": "",
+      "name": "Sui",
+      "rpcUrl": "wss://sui-rpc.publicnode.com"
+    },
+    {
+      "id": "0x2105",
+      "baseCoin": "base",
+      "logIco": "",
+      "name": "Base",
+      "rpcUrl": "wss://base-rpc.publicnode.com"
+    },
+    {
+      "id": "osmosis-1",
+      "baseCoin": "osmo",
+      "logIco": "",
+      "name": "Osmosis",
+      "rpcUrl": "wss://osmosis-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "0xA4B1",
+      "baseCoin": "arb",
+      "logIco": "",
+      "name": "Arbitrum",
+      "rpcUrl": "wss://arbitrum-nova-rpc.publicnode.com"
+    },
+    {
+      "id": "0xA86A",
+      "baseCoin": "avax",
+      "logIco": "",
+      "name": "Avalanche",
+      "rpcUrl": "wss://avalanche-c-chain-rpc.publicnode.com"
+    },
+    {
+      "id": "0x384",
+      "baseCoin": "sol",
+      "logIco": "",
+      "name": "Solana",
+      "rpcUrl": "wss://solana-rpc.publicnode.com"
+    },
+    {
+      "id": "injective-1",
+      "baseCoin": "inj",
+      "logIco": "",
+      "name": "Injective",
+      "rpcUrl": "wss://injective-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "0xA",
+      "baseCoin": "op",
+      "logIco": "",
+      "name": "Optimism",
+      "rpcUrl": "wss://optimism-rpc.publicnode.com"
+    },
+    {
+      "id": "0x171",
+      "baseCoin": "pls",
+      "logIco": "",
+      "name": "PulseChain",
+      "rpcUrl": "wss://pulsechain-rpc.publicnode.com"
+    },
+    {
+      "id": "pacific-1",
+      "baseCoin": "sei",
+      "logIco": "",
+      "name": "Sei",
+      "rpcUrl": "wss://sei-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "dydx-mainnet-1",
+      "baseCoin": "dydx",
+      "logIco": "",
+      "name": "dYdX",
+      "rpcUrl": "wss://dydx-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "0xE708",
+      "baseCoin": "linea",
+      "logIco": "",
+      "name": "Linea",
+      "rpcUrl": "wss://linea-rpc.publicnode.com"
+    },
+    {
+      "id": "0x19",
+      "baseCoin": "cronos",
+      "logIco": "",
+      "name": "Cronos",
+      "rpcUrl": "wss://cronos-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "0xCC",
+      "baseCoin": "opbnb",
+      "logIco": "",
+      "name": "opBNB",
+      "rpcUrl": "wss://opbnb-rpc.publicnode.com"
+    },
+    {
+      "id": "phoenix-1",
+      "baseCoin": "luna",
+      "logIco": "",
+      "name": "Terra",
+      "rpcUrl": "wss://terra-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "columbus-5",
+      "baseCoin": "lunc",
+      "logIco": "",
+      "name": "Terra Classic",
+      "rpcUrl": "wss://terra-classic-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "secret-4",
+      "baseCoin": "orai",
+      "logIco": "",
+      "name": "Oraichain",
+      "rpcUrl": "wss://oraichain-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "0x13E31",
+      "baseCoin": "blast",
+      "logIco": "",
+      "name": "Blast",
+      "rpcUrl": "wss://blast-rpc.publicnode.com"
+    },
+    {
+      "id": "0x92",
+      "baseCoin": "s",
+      "logIco": "",
+      "name": "Sonic",
+      "rpcUrl": "wss://sonic-rpc.publicnode.com:443"
+    },
+    {
+      "id": "0x64",
+      "baseCoin": "gno",
+      "logIco": "",
+      "name": "Gnosis",
+      "rpcUrl": "wss://gnosis-rpc.publicnode.com"
+    },
+    {
+      "id": "kaiyo-1",
+      "baseCoin": "kuji",
+      "logIco": "",
+      "name": "Kujira",
+      "rpcUrl": "wss://kujira-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "0x82",
+      "baseCoin": "uni",
+      "logIco": "",
+      "name": "Unichain",
+      "rpcUrl": "wss://unichain-rpc.publicnode.com"
+    },
+    {
+      "id": "kava_2222-10",
+      "baseCoin": "kava",
+      "logIco": "",
+      "name": "Kava",
+      "rpcUrl": "wss://kava-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "cosmoshub-4",
+      "baseCoin": "atom",
+      "logIco": "",
+      "name": "Cosmos",
+      "rpcUrl": "wss://cosmos-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "0x138de",
+      "baseCoin": "bera",
+      "logIco": "",
+      "name": "Berachain",
+      "rpcUrl": "wss://berachain-rpc.publicnode.com"
+    },
+    {
+      "id": "neutron-1",
+      "baseCoin": "ntrn",
+      "logIco": "",
+      "name": "Neutron",
+      "rpcUrl": "wss://neutron-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "0x82750",
+      "baseCoin": "scroll",
+      "logIco": "",
+      "name": "Scroll",
+      "rpcUrl": "wss://scroll-rpc.publicnode.com"
+    },
+    {
+      "id": "0x1388",
+      "baseCoin": "mnt",
+      "logIco": "",
+      "name": "Mantle",
+      "rpcUrl": "wss://mantle-rpc.publicnode.com"
+    },
+    {
+      "id": "0x504",
+      "baseCoin": "glmr",
+      "logIco": "",
+      "name": "Moonbeam",
+      "rpcUrl": "wss://moonbeam-rpc.publicnode.com"
+    },
+    {
+      "id": "coreum-mainnet-1",
+      "baseCoin": "core",
+      "logIco": "",
+      "name": "Coreum",
+      "rpcUrl": "wss://coreum-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "0x28C58",
+      "baseCoin": "taiko",
+      "logIco": "",
+      "name": "Taiko",
+      "rpcUrl": "wss://taiko-rpc.publicnode.com"
+    },
+    {
+      "id": "0x2329",
+      "baseCoin": "evmos",
+      "logIco": "",
+      "name": "Evmos",
+      "rpcUrl": "wss://evmos-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "0x15B38",
+      "baseCoin": "chz",
+      "logIco": "",
+      "name": "Chiliz",
+      "rpcUrl": "wss://chiliz-rpc.publicnode.com"
+    },
+    {
+      "id": "celestia",
+      "baseCoin": "tia",
+      "logIco": "",
+      "name": "Celestia",
+      "rpcUrl": "wss://celestia-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "0xa4ec",
+      "baseCoin": "celo",
+      "logIco": "",
+      "name": "Celo",
+      "rpcUrl": "wss://celo-rpc.publicnode.com"
+    },
+    {
+      "id": "polkadot-rpc",
+      "baseCoin": "dot",
+      "logIco": "",
+      "name": "Polkadot",
+      "rpcUrl": "wss://polkadot-rpc.publicnode.com"
+    },
+    {
+      "id": "haqq_11235-1",
+      "baseCoin": "islm",
+      "logIco": "",
+      "name": "HAQQ",
+      "rpcUrl": "wss://haqq-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "0xfc",
+      "baseCoin": "frxETH",
+      "logIco": "",
+      "name": "Fraxtal",
+      "rpcUrl": "wss://fraxtal-rpc.publicnode.com:443"
+    },
+    {
+      "id": "0x44C",
+      "baseCoin": "dym",
+      "logIco": "",
+      "name": "Dymension",
+      "rpcUrl": "wss://dymension-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "0x505",
+      "baseCoin": "movr",
+      "logIco": "",
+      "name": "Moonriver",
+      "rpcUrl": "wss://moonriver-rpc.publicnode.com"
+    },
+    {
+      "id": "peaq-mainnet-rpc",
+      "baseCoin": "peaq",
+      "logIco": "",
+      "name": "Peaq",
+      "rpcUrl": "wss://peaq-rpc.publicnode.com"
+    },
+    {
+      "id": "bbn-1",
+      "baseCoin": "baby",
+      "logIco": "",
+      "name": "Babylon",
+      "rpcUrl": "wss://babylon-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "kusama-rpc",
+      "baseCoin": "ksm",
+      "logIco": "",
+      "name": "Kusama",
+      "rpcUrl": "wss://kusama-rpc.publicnode.com"
+    },
+    {
+      "id": "0x74C",
+      "baseCoin": "sone",
+      "logIco": "",
+      "name": "Soneium",
+      "rpcUrl": "wss://soneium-rpc.publicnode.com"
+    },
+    {
+      "id": "juno-1",
+      "baseCoin": "juno",
+      "logIco": "",
+      "name": "Juno",
+      "rpcUrl": "wss://juno-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "0x440",
+      "baseCoin": "metis",
+      "logIco": "",
+      "name": "Metis",
+      "rpcUrl": "wss://metis-rpc.publicnode.com:443"
+    },
+    {
+      "id": "stargaze-1",
+      "baseCoin": "stars",
+      "logIco": "",
+      "name": "Stargaze",
+      "rpcUrl": "wss://stargaze-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "stride-1",
+      "baseCoin": "strd",
+      "logIco": "",
+      "name": "Stride",
+      "rpcUrl": "wss://stride-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "crypto-org-chain-mainnet-1",
+      "baseCoin": "cro",
+      "logIco": "",
+      "name": "Cronos PoS Chain",
+      "rpcUrl": "wss://cronos-pos-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "akashnet-2",
+      "baseCoin": "akt",
+      "logIco": "",
+      "name": "Akash Network",
+      "rpcUrl": "wss://akash-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "elys-1",
+      "baseCoin": "elys",
+      "logIco": "",
+      "name": "Elys Network",
+      "rpcUrl": "wss://elys-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "chihuahua-1",
+      "baseCoin": "huahua",
+      "logIco": "",
+      "name": "Chihuahua",
+      "rpcUrl": "wss://chihuahua-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "0x13A7",
+      "baseCoin": "somnia",
+      "logIco": "",
+      "name": "Somnia",
+      "rpcUrl": "wss://somnia-rpc.publicnode.com"
+    },
+    {
+      "id": "omniflixhub-1",
+      "baseCoin": "flix",
+      "logIco": "",
+      "name": "OmniFlix Network",
+      "rpcUrl": "wss://omniflix-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "cataclysm-1",
+      "baseCoin": "nibi",
+      "logIco": "",
+      "name": "Nibiru",
+      "rpcUrl": "wss://nibiru-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "cassiospc-1",
+      "baseCoin": "saga",
+      "logIco": "",
+      "name": "Saga",
+      "rpcUrl": "wss://saga-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "mantle-1",
+      "baseCoin": "mntl",
+      "logIco": "",
+      "name": "AssetMantle",
+      "rpcUrl": "wss://asset-mantle-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "sentinelhub-2",
+      "baseCoin": "dvpn",
+      "logIco": "",
+      "name": "Sentinel",
+      "rpcUrl": "wss://sentinel-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "migaloo-1",
+      "baseCoin": "whale",
+      "logIco": "",
+      "name": "Migaloo",
+      "rpcUrl": "wss://migaloo-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "teritori-1",
+      "baseCoin": "tori",
+      "logIco": "",
+      "name": "Teritori",
+      "rpcUrl": "wss://teritori-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "tenet_1559-1",
+      "baseCoin": "tenet",
+      "logIco": "",
+      "name": "Tenet",
+      "rpcUrl": "wss://tenet-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "irishub-1",
+      "baseCoin": "iris",
+      "logIco": "",
+      "name": "IRISnet",
+      "rpcUrl": "wss://iris-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "axelar-dojo-1",
+      "baseCoin": "axl",
+      "logIco": "",
+      "name": "Axelar",
+      "rpcUrl": "wss://axelar-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "pirin-1",
+      "baseCoin": "nls",
+      "logIco": "",
+      "name": "Nolus",
+      "rpcUrl": "wss://nolus-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "core-1",
+      "baseCoin": "xprt",
+      "logIco": "",
+      "name": "Persistence",
+      "rpcUrl": "wss://persistence-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "atomone-mainnet",
+      "baseCoin": "atone",
+      "logIco": "",
+      "name": "AtomOne",
+      "rpcUrl": "wss://atomone-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "fetchhub-4",
+      "baseCoin": "fet",
+      "logIco": "",
+      "name": "Fetch.ai",
+      "rpcUrl": "wss://fetch-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "shentu-2.2",
+      "baseCoin": "ctk",
+      "logIco": "",
+      "name": "Shentu",
+      "rpcUrl": "wss://shentu-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "avail-rpc",
+      "baseCoin": "avail",
+      "logIco": "",
+      "name": "Avail",
+      "rpcUrl": "wss://avail-rpc.publicnode.com"
+    },
+    {
+      "id": "sifchain-1",
+      "baseCoin": "rowan",
+      "logIco": "",
+      "name": "Sifchain",
+      "rpcUrl": "wss://sifchain-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "0x534e5f474f45524c49",
+      "baseCoin": "stark",
+      "logIco": "",
+      "name": "Starknet",
+      "rpcUrl": "wss://starknet-rpc.publicnode.com"
+    },
+    {
+      "id": "reb_1111-1",
+      "baseCoin": "rebus",
+      "logIco": "",
+      "name": "Rebus",
+      "rpcUrl": "wss://rebus-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "quicksilver-2",
+      "baseCoin": "qck",
+      "logIco": "",
+      "name": "Quicksilver",
+      "rpcUrl": "wss://quicksilver-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "lava-1",
+      "baseCoin": "lava",
+      "logIco": "",
+      "name": "Lava Network",
+      "rpcUrl": "wss://lava-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "comdex-1",
+      "baseCoin": "cmdx",
+      "logIco": "",
+      "name": "Comdex",
+      "rpcUrl": "wss://comdex-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "bitcanna-1",
+      "baseCoin": "bcna",
+      "logIco": "",
+      "name": "BitCanna",
+      "rpcUrl": "wss://bitcanna-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "regen-1",
+      "baseCoin": "regen",
+      "logIco": "",
+      "name": "Regen",
+      "rpcUrl": "wss://regen-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "0x39",
+      "baseCoin": "sys",
+      "logIco": "",
+      "name": "Syscoin",
+      "rpcUrl": "wss://syscoin-evm-rpc.publicnode.com"
+    },
+    {
+      "id": "titan-1",
+      "baseCoin": "atolo",
+      "logIco": "",
+      "name": "RIZON",
+      "rpcUrl": "wss://rizon-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "passage-1",
+      "baseCoin": "pasg",
+      "logIco": "",
+      "name": "Passage",
+      "rpcUrl": "wss://passage-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "lumera-mainnet-1",
+      "baseCoin": "ulume",
+      "logIco": "",
+      "name": "Lumera",
+      "rpcUrl": "wss://lumera-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "0x25",
+      "baseCoin": "xpla",
+      "logIco": "",
+      "name": "XPLA",
+      "rpcUrl": "wss://xpla-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "cheqd-mainnet-1",
+      "baseCoin": "cheq",
+      "logIco": "",
+      "name": "Cheqd",
+      "rpcUrl": "wss://cheqd-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "bitway-mainnet",
+      "baseCoin": "bitway",
+      "logIco": "",
+      "name": "Bitway",
+      "rpcUrl": "wss://bitway-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "vota-ash",
+      "baseCoin": "dora",
+      "logIco": "",
+      "name": "Dora Factory",
+      "rpcUrl": "wss://dora-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "sgn-3",
+      "baseCoin": "celr",
+      "logIco": "",
+      "name": "Celer Network",
+      "rpcUrl": "wss://celer-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "analog-rpc",
+      "baseCoin": "anlog",
+      "logIco": "",
+      "name": "Analog",
+      "rpcUrl": "wss://analog-rpc.publicnode.com"
+    },
+    {
+      "id": "panacea-3",
+      "baseCoin": "med",
+      "logIco": "",
+      "name": "Medibloc",
+      "rpcUrl": "wss://medibloc-rpc.publicnode.com:443/websocket"
+    },
+    {
+      "id": "0x142D",
+      "baseCoin": "ftn",
+      "logIco": "",
+      "name": "Bahamut",
+      "rpcUrl": "wss://bahamut-rpc.publicnode.com"
+    },
+    {
+      "id": "manta-atlantic-mainnet-rpc",
+      "baseCoin": "manta",
+      "logIco": "",
+      "name": "Manta",
+      "rpcUrl": "wss://manta-atlantic-rpc.publicnode.com"
+    },
+    {
+      "id": "0x4e454152",
+      "baseCoin": "aurora",
+      "logIco": "",
+      "name": "Aurora",
+      "rpcUrl": "wss://aurora-rpc.publicnode.com"
+    }
   ];
   const list = [
     // Native ES errors https://262.ecma-international.org/12.0/#sec-well-known-intrinsic-objects
@@ -39214,20 +39861,20 @@ var background = (function() {
   const contractMap = /* @__PURE__ */ new Map();
   const chainsMap = /* @__PURE__ */ new Map();
   const chainMap = /* @__PURE__ */ new Map();
+  for (let chain of Chains) {
+    chainsMap.set(chain.id, chain);
+  }
   const abi = [
-    "function decimals() view returns (string)",
-    "function symbol() view returns (string)",
-    "function balanceOf(address addr) view returns (uint)",
-    "function transfer(address to, uint amount) returns (bool)",
-    "event Transfer(address indexed from, address indexed to, uint amount)"
+    "function decimals() view returns (uint8)",
+    // "function symbol() view returns (string)",
+    // "function balanceOf(address addr) view returns (uint)",
+    // "function transfer(address to, uint amount) returns (bool)",
+    "event Transfer(address indexed from, address indexed to, uint256 value)"
   ];
   const definition = defineBackground(() => {
-    console.log("Hello background!", { id: browser.runtime.id });
     let currentChain = null;
-    for (let chain of Chains) {
-      chainsMap.set(chain.id, chain);
-    }
     function initWeb3(chain) {
+      console.log(chain);
       let provider = chainMap.get(chain.id);
       if (provider === void 0 || provider === null) {
         provider = new WebSocketProvider(chain.rpcUrl);
@@ -39238,10 +39885,10 @@ var background = (function() {
         }
       }
       initSubEvent(provider).then().catch((e) => {
-        console.log(e);
+        console.log("---1---->" + e);
       });
       initSubTransaction(provider).then().catch((e) => {
-        console.log(e);
+        console.log("---2---->" + e);
       });
       currentChain = chain;
       return true;
@@ -39250,71 +39897,92 @@ var background = (function() {
       await sendMessage("chainMessage", chainTraMessage);
     }
     async function initSubEvent(provider) {
+      let i = 0;
       for (let token of Tokens) {
+        if (i > 20) {
+          break;
+        }
         let contract = new Contract(token.id, abi, provider);
         contractMap.set(token.id, contract);
         if (token.decimal === null) {
           token.decimal = await getTokenDecimals(token.id);
         }
-        contract.on(contract.filters.Transfer, (from, to, amount, event) => {
-          let transactionHash = event.log.transactionHash;
-          let thatToken = token;
-          let name = thatToken.name;
-          const amount1 = parseUnits$1(amount, thatToken.decimal);
-          console.log(`${transactionHash} ${from} => ${to}: ${amount1} ${name}`);
-          sendChainTransaction({
-            tx: transactionHash,
-            from,
-            to,
-            amount: amount1.toString(),
-            tokenId: token.id,
-            tokenName: token.name,
-            tokenIco: token.tokenIco,
-            tokenToUsd: token.priceUsd,
-            chainName: currentChain?.name
-          });
+        contract.on("Transfer", async (from, to, value, event) => {
+          try {
+            let transactionHash = event.log.transactionHash;
+            let thatToken = token;
+            let name = thatToken.name;
+            console.log(from, from, to, value, event, token);
+            const amount = formatUnits(value, thatToken.decimal);
+            console.log(`${transactionHash} ${from} => ${to}: ${amount} ${name}`);
+            await sendChainTransaction({
+              tx: transactionHash,
+              from,
+              to,
+              amount: amount.toString(),
+              tokenId: token.id,
+              tokenName: token.name,
+              tokenIco: token.tokenIco,
+              tokenToUsd: token.priceUsd,
+              chainName: currentChain?.name
+            });
+          } catch (e) {
+            console.error(e);
+          }
         }).catch((e) => {
-          console.log(e);
+          console.error(e);
         });
+        i++;
       }
     }
     async function initSubTransaction(provider) {
-      provider.on("", async (txHash) => {
-        let transaction = await provider.getTransaction(txHash);
-        if (transaction === null) {
-          return;
+      provider.on("pending", async (txHash) => {
+        try {
+          let transaction = await provider.getTransaction(txHash);
+          if (transaction === null) {
+            return;
+          }
+          let hash2 = transaction.hash;
+          let to = transaction?.to;
+          let from = transaction?.from;
+          let data = transaction?.data;
+          let value = transaction?.value;
+          let amount = formatEther(value);
+          if (data.toLowerCase() !== "0x" || value === 0n || to === null || to === void 0) {
+            return;
+          }
+          console.log(`${hash2} ${from} => ${to}: ${amount} ETH`);
+          await sendChainTransaction({
+            tx: hash2,
+            from,
+            to,
+            amount,
+            tokenId: currentChain?.baseCoin,
+            tokenName: currentChain?.baseCoin,
+            tokenIco: "",
+            tokenToUsd: "",
+            chainName: currentChain?.name
+          });
+        } catch (e) {
+          console.log(e);
         }
-        let hash2 = transaction.hash;
-        let to = transaction?.to;
-        let from = transaction?.from;
-        let data = transaction?.data;
-        let value = transaction?.value;
-        let amount = formatEther(value);
-        if (data.toLowerCase() !== "0x" || value === 0n || to === null || to === void 0) {
-          return;
-        }
-        console.log(`${hash2} ${from} => ${to}: ${amount} ETH`);
-        await sendChainTransaction({
-          tx: hash2,
-          from,
-          to,
-          amount,
-          tokenId: currentChain?.baseCoin,
-          tokenName: currentChain?.baseCoin,
-          tokenIco: "",
-          tokenToUsd: "",
-          chainName: currentChain?.name
-        });
       }).catch((e) => {
         console.log(e);
       });
     }
     async function getTokenDecimals(tokenId) {
-      let contract = contractMap.get(tokenId);
-      if (contract === void 0 || contract === null) {
+      try {
+        let contract = contractMap.get(tokenId);
+        if (contract === void 0 || contract === null) {
+          return 18;
+        }
+        let newVar = await contract.decimals();
+        console.log(newVar.typeof());
+        return newVar;
+      } catch (e) {
+        console.error(e);
         return 18;
       }
-      return await contract.decimals();
     }
     storage.getItem("local:selectChainId").then((chainId) => {
       console.log(chainId);
@@ -39337,6 +40005,7 @@ var background = (function() {
   });
   function initPlugins() {
   }
+  const browser = browser$1;
   var _MatchPattern = class {
     constructor(matchPattern) {
       if (matchPattern === "<all_urls>") {

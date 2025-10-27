@@ -1,63 +1,81 @@
 <script lang="ts" setup>
-import {Chain, Chains} from "@/components/chains";
+import {Chain, Chains, ChainTransaction} from "@/components/chains";
 import {storage} from '#imports';
-import {sendMessage} from "@/components/messaging";
+import {sendMessage, onMessage} from "@/components/messaging";
+
+const transactionList = ref(new Array<ChainTransaction>());
+onMessage('chainMessage', chainTransaction => {
+  let data = chainTransaction.data as ChainTransaction;
+  let value = transactionList.value;
+  if (value.length>50) {
+    value.slice(0,50);
+  }
+  value.push(data);
+});
 
 const chainsMap = new Map<string, Chain>();
 for (let chain of Chains) {
-  chainsMap.set(chain.id,chain)
+  chainsMap.set(chain.id, chain)
 }
 
-const selectChainName =ref('');
-storage.getItem<string>('local:selectChainId').then((chainId)=>{
-  selectChainName.value=chainId as string;
+const selectChainName = ref('');
+storage.getItem<string>('local:selectChainId').then((chainId) => {
+  if (chainId) {
+    let chain = chainsMap.get(chainId);
+    selectChainName.value = chain?.name as string;
+  }
 });
-const chainsList =ref(Chains);
+const chainsList = ref(Chains);
 
-function selectChainChange(e: Event){
+function selectChainChange(e: Event) {
   const target = e.target as HTMLSelectElement;
   const chainId: string = target.value;
   let chain = chainsMap.get(chainId);
-  storage.setItem('local:selectChainId', chainId).then(e=>{
-    selectChainName.value= chain?.name as string;
-    sendMessage('selectChainChange',chain as Chain)
+  storage.setItem('local:selectChainId', chainId).then(e => {
+    selectChainName.value = chain?.name as string;
+    sendMessage('selectChainChange', chain as Chain)
   })
 
 }
+
 const intervalRef = ref();
 
-function addChangeColor(){
+function addChangeColor() {
 
   if (intervalRef.value !== null) {
     clearInterval(intervalRef.value)
   }
 
-  let interval = setInterval(()=>{
+  let interval = setInterval(() => {
     let selectChainP = document.getElementById('selectChainName') as HTMLParagraphElement | null;
-    if (selectChainP == null){
+    if (selectChainP == null) {
       return
     }
     if (selectChainP.innerHTML === '') {
       return
     }
     let color = selectChainP.style.color;
-    if (color === 'chartreuse'){
-      selectChainP.style.color='#4a6cf7';
-    }else {
-      selectChainP.style.color='chartreuse'
+    if (color === 'chartreuse') {
+      selectChainP.style.color = '#4a6cf7';
+    } else {
+      selectChainP.style.color = 'chartreuse'
     }
-  },500);
+  }, 500);
   intervalRef.value = interval;
 
   return interval;
 }
 
+addChangeColor();
 
+const activeTab = ref(1);
 
+function changeTab(tab: number) {
+  activeTab.value = tab;
+}
 
 
 </script>
-
 
 
 <template>
@@ -65,52 +83,45 @@ function addChangeColor(){
   <div class="container">
     <div class="header">
       <h1>EVM区块监听器</h1>
-      <p id="selectChainName">{{selectChainName}}</p>
+      <p id="selectChainName">{{ selectChainName }}</p>
     </div>
 
     <div class="tabs">
-      <div class="tab active" data-tab="tab1">即时交易</div>
-      <div class="tab" data-tab="tab2">设置金额过滤</div>
-      <div class="tab" data-tab="tab3">查询历史</div>
+      <div class="tab" :class="{active:activeTab===1}" data-tab="tab1" @click="changeTab(1)">即时交易</div>
+      <div class="tab" :class="{active:activeTab===2}" data-tab="tab2" @click="changeTab(2)">设置金额过滤</div>
+      <div class="tab" :class="{active:activeTab===3}" data-tab="tab3" @click="changeTab(3)">查询历史</div>
     </div>
 
     <div class="content">
       <!-- 标签页1：下拉框和卡片列表 -->
-      <div class="tab-content active" id="tab1">
+      <div class="tab-content" :class="{active:activeTab===1}" id="tab1">
         <div class="filter-section">
           <label class="filter-label">监听的链</label>
           <select class="custom-select" id="selectChain" @change="selectChainChange">
-            <option v-for="chain in chainsList"  :value="chain.id">{{chain.name}}</option>
+            <option v-for="chain in chainsList" :value="chain.id">{{ chain.name }}</option>
           </select>
         </div>
 
         <div class="card-list">
-          <div class="card">
+
+          <div class="card" v-for="txItem in transactionList">
             <div class="card-header">
-              <div class="card-title">现代UI设计指南</div>
-              <div class="card-badge">设计</div>
+              <div class="card-title">交易HASH:{{txItem.tx}}}</div>
+              <div class="card-badge">链:{{txItem.chainName}}</div>
             </div>
             <div class="card-content">
-              包含最新的设计趋势和UI组件，帮助您创建出色的用户界面。
+              发送方:{{txItem.from}}<br/>
+              接收方:{{txItem.to}}<br/>
+              金额:{{txItem.amount}}-{{txItem.tokenName}}<br/>
+              合约地址/基础币:{{txItem.tokenId}}
             </div>
           </div>
-
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title">响应式布局框架</div>
-              <div class="card-badge">开发</div>
-            </div>
-            <div class="card-content">
-              一套完整的响应式布局解决方案，支持多种屏幕尺寸和设备。
-            </div>
-          </div>
-
-
         </div>
+
       </div>
 
       <!-- 标签页2：设置表单 -->
-      <div class="tab-content" id="tab2">
+      <div class="tab-content" :class="{active:activeTab===2}" id="tab2">
         <form class="settings-form">
           <div class="form-group">
             <label class="form-label">用户名</label>
@@ -160,7 +171,7 @@ function addChangeColor(){
       </div>
 
       <!-- 标签页3：卡片流和搜索表单 -->
-      <div class="tab-content" id="tab3">
+      <div class="tab-content" :class="{active:activeTab===3}" id="tab3">
         <div class="search-section">
           <form class="search-form">
             <input type="text" class="search-input" placeholder="搜索内容...">
@@ -213,11 +224,7 @@ function addChangeColor(){
 </template>
 
 
-
 <style scoped>
-
-
-
 
 
 </style>

@@ -12,7 +12,8 @@
     "zip": "wxt zip",
     "zip:firefox": "wxt zip -b firefox",
     "compile": "vue-tsc --noEmit",
-    "postinstall": "wxt prepare"
+    "postinstall": "wxt prepare",
+    "gen": "node ./gen/GenChainList.ts"
   },
   "dependencies": {
     "@webext-core/messaging": "^2.3.0",
